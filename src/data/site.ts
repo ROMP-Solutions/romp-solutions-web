@@ -5,6 +5,9 @@
  * Finální texty dodá Tony. U projektů se neuvádí, kdo co dělal (přání Tonyho 2026-11-29).
  * Kontakty (e-mail, telefon) zatím chybí → na stránce se nezobrazí (žádné zástupné kontakty).
  *
+ * Cílovka = lidé, kteří chtějí web / e-shop, ne vývojáři (feedback 2026-11-29): žádné názvy technologií, frameworků
+ * ani GitHub; místo toho co zákazník dostane. Technické názvy jen ty, které zákazník zná (Shoptet, Shopify, Discord).
+ *
  * Nadpisy: *slovo* = druhý tón nadpisu (tenký řez + jiná barva), viz rich() v src/components/Home.astro.
  */
 
@@ -27,7 +30,8 @@ type Project = {
   url?: string;
   domain?: string;
   shot?: 'apecka' | 'kellman' | 'pankravata' | 'sladovna';
-  stack: string[];
+  /** štítky = co web / projekt umí pro zákazníka, ne technologie (feedback 2026-11-29: „působí to pro vývojáře“) */
+  tags: string[];
   text: string;
 };
 
@@ -36,7 +40,7 @@ const cs = {
   path: '/',
   name: 'ROMP Solutions',
   title: 'ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace',
-  description: 'Prezentační weby řízené scrollem, doplňky pro Shoptet a Shopify, integrace a automatizace. Rychlé, změřené, v češtině i angličtině.',
+  description: 'Prezentační weby s animacemi na míru, doplňky pro Shoptet a Shopify, integrace a automatizace. Rychlé, změřené, v češtině i angličtině.',
   langSwitch: { href: '/en/', label: 'EN', description: 'přepnout do angličtiny', lang: 'en' },
   // feedback 2026-11-29: „klidný režim“ nikdo nemusí znát → co tlačítko dělá (aria-pressed = zapnuto)
   calmLabel: 'Bez animací',
@@ -50,7 +54,7 @@ const cs = {
   hero: {
     /** dvě části nadpisu po stranách loga (desktop), na mobilu pod logem; | = konec řádku na desktopu */
     title: ['Weby,|e-shopy', 'a integrace|*na míru.*'],
-    lead: 'Scroll weby, doplňky pro Shoptet a Shopify, integrace a automatizace.',
+    lead: 'Weby, které si lidé zapamatují, doplňky pro e-shopy na Shoptetu a Shopify a propojení systémů, které ušetří ruční práci.',
     scrollHint: 'Scrollujte',
   },
   services: {
@@ -60,10 +64,10 @@ const cs = {
     items: [
       {
         n: '01',
-        title: 'Scroll weby na míru',
-        text: 'Prezentační web, který vypráví příběh firmy, služby nebo produktu. Návrh, texty s vámi, animace a nasazení.',
+        title: 'Weby na míru',
+        text: 'Prezentační web, který vypráví příběh firmy, služby nebo produktu a ožívá, jak návštěvník posouvá stránku. Návrh, texty s vámi, animace i spuštění.',
         forWho: 'Pro firmy a živnostníky, kteří chtějí web, který si lidé zapamatují a který vede k poptávce.',
-        list: ['Animace řízené scrollem a 3D prvky', 'Struktura a texty webu připravené s vámi', 'Rychlost a přístupnost změřená před spuštěním', 'Čeština a angličtina, hosting i doména'],
+        list: ['Animace při posouvání stránky a 3D prvky', 'Struktura a texty webu připravené s vámi', 'Rychlé načtení i na mobilu, ověřené před spuštěním', 'Čeština a angličtina, hosting i doména'],
       },
       {
         n: '02',
@@ -78,7 +82,7 @@ const cs = {
         text: 'Propojíme, co vaše firma používá: web, e-shop, Discord nebo vlastní aplikaci. Když se něco dělá ručně a pořád dokola, hledáme, jak to zautomatizovat.',
         forWho: 'Pro firmy, které potřebují propojit systémy, aplikaci na míru nebo zbavit lidi opakované práce.',
         // doklady z portfolia: MADMONQ (Discord bot), Blendscan (Android + Azure), CV obou majitelů (API, React)
-        list: ['Discord boti (pro MADMONQ ho udržujeme dodnes)', 'Napojení webů a e-shopů na externí služby a API', 'Aplikace s vlastním backendem (Android a Azure pro Blendlens)', 'Webové aplikace v Reactu a konzultace před začátkem'],
+        list: ['Discord boti (pro MADMONQ ho udržujeme dodnes)', 'Napojení webu nebo e-shopu na další služby, které používáte', 'Mobilní aplikace včetně serverové části (pro Blendlens)', 'Webové aplikace na míru a konzultace před začátkem'],
       },
     ],
   },
@@ -89,19 +93,19 @@ const cs = {
     lead: 'Netvrdíme, že umíme rychlé weby s animacemi. Právě jeden scrollujete.',
     happenedTitle: 'Co se právě stalo',
     happened: [
-      'Text jste viděli dřív než logo. 3D scéna se načetla až potom a běží mimo hlavní vlákno prohlížeče, takže stránku nebrzdí.',
-      'Animace v sekcích se řídí vaším scrollem, ne časovačem. Zastavíte se a zastaví se i ona.',
+      'Text jste viděli dřív než logo. Animace loga se načetla až potom a na pozadí, takže stránku nezdržela.',
+      'Animace se řídí tím, jak posouváte stránku, ne časovačem. Zastavíte se a zastaví se i ona.',
       'Obsah zůstane celý i bez animací. Vyzkoušejte si to:',
     ],
     toggle: { off: 'Vypnout animace', on: 'Zapnout animace', system: 'Animace máte vypnuté v systému' },
     // čísla z brány tohoto webu (npm run gate, screens/localhost/gate.md); aktualizovat po každém měření, jen ověřená
     metricsTitle: 'Naměřeno na tomto webu',
-    // zdroj: screens/localhost/gate.md 2026-11-29 (CZ 99 · 100 · 100 · 100, EN 100 · …; 826 KB po scrollu; CLS 0) – horší z obou stránek
-    metricsSource: 'Měřeno 29. 11. 2026 na mobilu: Google Lighthouse 13.6 (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
+    // zdroj: screens/localhost/gate.md 2026-11-29 20:53 (CZ i EN 100 · 100 · 100 · 100; 827 KB po scrollu; CLS 0) – horší z obou stránek
+    metricsSource: 'Měřeno 29. 11. 2026 na mobilu nástrojem Google Lighthouse (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
     metrics: [
-      { value: '99', unit: '/100', label: 'výkon v Google Lighthouse na mobilu. Přístupnost, osvědčené postupy i SEO 100/100.' },
+      { value: '100', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače taky 100/100.' },
       { value: '0,8', unit: 'MB', label: 'stáhne mobil za celý web až po patičku. Méně než jedna fotka z telefonu.' },
-      { value: '0', unit: '', label: 'poskočení obsahu při scrollu celou stránkou. Nic vám neuteče pod prstem.' },
+      { value: '0', unit: '', label: 'poskočení obsahu, když posouváte celou stránkou. Nic vám neuteče pod prstem.' },
     ],
   },
   projects: {
@@ -114,23 +118,23 @@ const cs = {
     botApp: 'APP',
     botName: 'MadmonqGuard 2.0',
     items: [
-      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', stack: ['Astro', 'GSAP', 'three.js'], text: 'Osobní web řízený scrollem s 3D objektem, který provází celou stránkou. Na mobilu 0,26 MB po celém scrollu.' },
-      { name: 'Kouzelník Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', stack: ['Laravel'], text: 'Web kouzelníka a moderátora: programy pro firemní akce, svatby i dětské oslavy, fotky, videa a reference.' },
-      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', stack: ['Laravel'], text: 'Barevný web dětského kouzelníka a baviče: programy, galerie fotek a videí a objednání vystoupení.' },
-      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', stack: ['Symfony', 'Twig'], text: 'Web restaurace v Chrudimi napojený na jídelní a polední lístek.' },
-      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', stack: ['Discord', 'JavaScript'], text: 'Discord bot, který hlídá a automatizuje komunitu značky MADMONQ a který udržujeme dodnes.' },
-      { name: 'Blendscan', kind: 'row', url: 'https://blendlens.com', domain: 'blendlens.com', stack: ['Kotlin', 'Jetpack Compose', 'Azure'], text: 'Android aplikace pro AR studio Blendlens s backendem v Azure.' },
-      { name: 'MCDM', kind: 'row', url: 'https://github.com/Rountman/mcdm-edu-platform', domain: 'GitHub', stack: ['React', 'Python'], text: 'Vzdělávací platforma pro vícekriteriální rozhodování.' },
+      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', tags: ['Animace při posouvání', '3D objekt', 'Rychlý i na mobilu'], text: 'Osobní web, kde návštěvníka celou stránkou provází 3D objekt, který se mění, jak posouvá. Mobil celý web stáhne za 0,26 MB.' },
+      { name: 'Kouzelník Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', tags: ['Programy pro každou akci', 'Fotky a videa', 'Reference'], text: 'Web kouzelníka a moderátora: programy pro firemní akce, svatby i dětské oslavy, fotky, videa a reference.' },
+      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Galerie fotek a videí', 'Objednání vystoupení'], text: 'Barevný web dětského kouzelníka a baviče: programy, galerie fotek a videí a objednání vystoupení.' },
+      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Polední menu', 'Jídelní lístek'], text: 'Web restaurace v Chrudimi, kde se polední menu i jídelní lístek mění na jednom místě.' },
+      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automatizace'], text: 'Discord bot, který hlídá a automatizuje komunitu značky MADMONQ a který udržujeme dodnes.' },
+      { name: 'Blendscan', kind: 'row', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobilní aplikace', 'Serverová část v cloudu'], text: 'Aplikace pro Android pro studio rozšířené reality Blendlens, včetně serverové části.' },
+      // MCDM (studentská platforma na GitHubu) vyřazena 2026-11-29: pro zákazníka slabá reference
     ] as Project[],
   },
   team: {
     n: '04',
     kicker: 'Tým',
-    title: 'Dva vývojáři, *jedna firma.*',
-    lead: 'Žádný prostředník mezi vámi a kódem. Píšete přímo těm, kdo web staví.',
+    title: 'Dva lidé, *žádný prostředník.*',
+    lead: 'Nejste číslo v agentuře. Píšete přímo těm, kdo váš web navrhují a staví.',
     people: [
-      { name: 'Antonín Pecka', photo: 'antonin' as const, role: 'Full-stack vývojář', text: 'Webové aplikace v Reactu a TypeScriptu, scroll weby a 3D. Začínal v C# a .NET, dnes staví weby od návrhu po nasazení.', skills: ['React', 'TypeScript', 'three.js', 'C# / .NET'], links: [{ label: 'apecka.com', href: 'https://apecka.com' }, { label: 'GitHub', href: 'https://github.com/Rountman' }] },
-      { name: 'Šimon Hrdý', photo: 'simon' as const, role: 'Full-stack vývojář', text: 'E-shopy a doplňky pro Shoptet, React a Next.js, PHP a Symfony. Přístupná rozhraní do posledního pixelu, na webu i v mobilu.', skills: ['Shoptet', 'Next.js', 'Symfony', 'Laravel'], links: [{ label: 'simonhrdy.com', href: 'https://simonhrdy.com' }, { label: 'GitHub', href: 'https://github.com/simonhrdy' }] },
+      { name: 'Antonín Pecka', photo: 'antonin' as const, role: 'Weby s animacemi a webové aplikace', text: 'Navrhuje a staví weby, které ožívají při posouvání, i webové aplikace na míru. Postará se o celou cestu od prvního návrhu po spuštění.', skills: ['Prezentační weby s animacemi', '3D na webu', 'Webové aplikace na míru', 'Napojení na další služby'], links: [{ label: 'apecka.com', href: 'https://apecka.com' }] },
+      { name: 'Šimon Hrdý', photo: 'simon' as const, role: 'E-shopy a doplňky pro Shoptet', text: 'Staví e-shopy a doplňky pro Shoptet, weby i webové aplikace. Hlídá, aby vše fungovalo a dobře vypadalo na počítači i v mobilu, do posledního pixelu.', skills: ['E-shopy na Shoptetu', 'Doplňky pro Shoptet', 'Weby a webové aplikace', 'Mobilní verze a přístupnost'], links: [{ label: 'simonhrdy.com', href: 'https://simonhrdy.com' }] },
     ],
   },
   process: {
@@ -140,8 +144,8 @@ const cs = {
     getsLabel: 'Dostanete',
     steps: [
       { title: 'Poptávka a hovor', text: 'Napíšete, co potřebujete. Ozveme se, probereme cíl, rozsah a termín a pošleme odhad ceny.', gets: ['Odhad ceny a termínu', 'Jasně popsaný rozsah práce'] },
-      { title: 'Návrh', text: 'Připravíme storyboard: co se při scrollu děje v každé sekci, barvy, písma a texty. Nic se nestaví bez vašeho souhlasu.', gets: ['Storyboard všech sekcí', 'Barvy, písma a texty ke schválení'] },
-      { title: 'Stavba', text: 'Stavíme sekci po sekci. Každá projde měřením rychlosti, přístupnosti a mobilu, než jde dál.', gets: ['Průběžné ukázky na testovací adrese', 'Čísla z měření u každé sekce'] },
+      { title: 'Návrh', text: 'Připravíme návrh celého webu: co se v které části stránky děje, barvy, písma a texty. Nic se nestaví bez vašeho souhlasu.', gets: ['Návrh všech částí webu', 'Barvy, písma a texty ke schválení'] },
+      { title: 'Stavba', text: 'Stavíme část po části. Každou zkontrolujeme na rychlost a na mobilu, než jdeme dál.', gets: ['Průběžné ukázky na testovací adrese', 'Kontrola rychlosti a mobilu u každé části'] },
       { title: 'Spuštění a péče', text: 'Nasadíme web na hosting, připojíme doménu a předáme vše potřebné. Úpravy a rozšíření řešíme i potom.', gets: ['Web na vaší doméně', 'Předané přístupy a stručný návod'] },
     ],
   },
@@ -150,14 +154,14 @@ const cs = {
     kicker: 'Kontakt',
     title: 'Máte projekt? *Napište nám.*',
     lead: 'Popište, co potřebujete. Odpovíme do dvou pracovních dnů.',
-    points: ['Odhad ceny a termínu zdarma', 'Píšete přímo vývojářům', 'Česky i anglicky'],
+    points: ['Odhad ceny a termínu zdarma', 'Píšete přímo těm, kdo web staví', 'Česky i anglicky'],
     form: {
       name: 'Jméno',
       email: 'E-mail',
       phone: 'Telefon (nepovinné)',
       service: 'O co máte zájem',
       services: [
-        { title: 'Scroll web', text: 'Prezentace na míru' },
+        { title: 'Web na míru', text: 'Prezentace firmy nebo služby' },
         { title: 'Shoptet / Shopify', text: 'Doplněk nebo úprava' },
         { title: 'IT / jiné', text: 'Aplikace, bot, automatizace' },
       ],
@@ -186,7 +190,7 @@ const en: Content = {
   path: '/en/',
   name: 'ROMP Solutions',
   title: 'ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations',
-  description: 'Scroll-driven presentation websites, Shoptet and Shopify add-ons, integrations and automation. Fast, measured, in Czech and English.',
+  description: 'Custom animated presentation websites, Shoptet and Shopify add-ons, integrations and automation. Fast, measured, in Czech and English.',
   langSwitch: { href: '/', label: 'CZ', description: 'switch to Czech', lang: 'cs' },
   calmLabel: 'Reduce motion',
   nav: [
@@ -198,7 +202,7 @@ const en: Content = {
   logoAlt: 'ROMP Solutions – home',
   hero: {
     title: ['Websites,|stores', 'and integrations|*made to fit.*'],
-    lead: 'Scroll websites, Shoptet and Shopify add-ons, integrations and automation.',
+    lead: 'Websites people remember, add-ons for Shoptet and Shopify stores and connected systems that save you manual work.',
     scrollHint: 'Scroll',
   },
   services: {
@@ -208,10 +212,10 @@ const en: Content = {
     items: [
       {
         n: '01',
-        title: 'Custom scroll websites',
-        text: 'A presentation website that tells the story of your company, service or product. Design, copy together with you, animation and launch.',
+        title: 'Custom websites',
+        text: 'A presentation website that tells the story of your company, service or product and comes alive as visitors scroll. Design, copy together with you, animation and launch.',
         forWho: 'For companies and freelancers who want a website people remember and that leads to an enquiry.',
-        list: ['Scroll-driven animation and 3D', 'Structure and copy prepared with you', 'Speed and accessibility measured before launch', 'Czech and English, hosting and domain'],
+        list: ['Animation as you scroll and 3D elements', 'Structure and copy prepared with you', 'Fast loading on mobile too, checked before launch', 'Czech and English, hosting and domain'],
       },
       {
         n: '02',
@@ -225,7 +229,7 @@ const en: Content = {
         title: 'Integrations, automation and IT',
         text: 'We connect what your company uses: website, online store, Discord or your own app. When something is done by hand over and over, we look for a way to automate it.',
         forWho: 'For companies that need connected systems, a custom app or less repetitive work.',
-        list: ['Discord bots (we still maintain the one for MADMONQ)', 'Connecting websites and stores to external services and APIs', 'Apps with their own backend (Android and Azure for Blendlens)', 'React web apps and consultation before we start'],
+        list: ['Discord bots (we still maintain the one for MADMONQ)', 'Connecting your website or store to the other services you use', 'Mobile apps including the server side (for Blendlens)', 'Custom web apps and consultation before we start'],
       },
     ],
   },
@@ -236,15 +240,15 @@ const en: Content = {
     lead: 'We don’t just claim we build fast websites with motion. You are scrolling one right now.',
     happenedTitle: 'What just happened',
     happened: [
-      'You saw the text before the logo. The 3D scene loaded afterwards and runs off the browser’s main thread, so it never slows the page down.',
-      'The animations in the sections follow your scroll, not a timer. Stop scrolling and they stop too.',
+      'You saw the text before the logo. The logo animation loaded afterwards, in the background, so it didn’t hold the page up.',
+      'The animations follow how you scroll, not a timer. Stop scrolling and they stop too.',
       'All content stays without the animation. Try it yourself:',
     ],
     toggle: { off: 'Turn animation off', on: 'Turn animation on', system: 'Animation is off in your system settings' },
     metricsTitle: 'Measured on this website',
-    metricsSource: 'Measured on mobile on 29 Nov 2026: Google Lighthouse 13.6 (median of 3 runs), downloaded data and layout shift over a full scroll.',
+    metricsSource: 'Measured on mobile on 29 Nov 2026 with Google Lighthouse (median of 3 runs), downloaded data and layout shift over a full scroll.',
     metrics: [
-      { value: '99', unit: '/100', label: 'performance in Google Lighthouse on mobile. Accessibility, best practices and SEO 100/100.' },
+      { value: '100', unit: '/100', label: 'points for speed on mobile as measured by Google. People don’t leave a fast website before it loads. Accessibility and search engine score are 100/100 too.' },
       { value: '0.8', unit: 'MB', label: 'downloaded on mobile for the whole website, down to the footer. Less than one phone photo.' },
       { value: '0', unit: '', label: 'content jumps while scrolling the whole page. Nothing moves away under your finger.' },
     ],
@@ -259,23 +263,22 @@ const en: Content = {
     botApp: 'APP',
     botName: 'MadmonqGuard 2.0',
     items: [
-      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', stack: ['Astro', 'GSAP', 'three.js'], text: 'A scroll-driven personal website with a 3D object that travels through the page. 0.26 MB on mobile after a full scroll.' },
-      { name: 'Magician Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', stack: ['Laravel'], text: 'Website of a magician and host: shows for corporate events, weddings and kids’ parties, photos, videos and reviews.' },
-      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', stack: ['Laravel'], text: 'A colourful website for a children’s magician and entertainer: shows, photo and video galleries and booking.' },
-      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', stack: ['Symfony', 'Twig'], text: 'Website of a restaurant in Chrudim, connected to the daily and regular menu.' },
-      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', stack: ['Discord', 'JavaScript'], text: 'A Discord bot that guards and automates the MADMONQ brand community, still maintained by us.' },
-      { name: 'Blendscan', kind: 'row', url: 'https://blendlens.com', domain: 'blendlens.com', stack: ['Kotlin', 'Jetpack Compose', 'Azure'], text: 'Android app for the AR studio Blendlens with an Azure backend.' },
-      { name: 'MCDM', kind: 'row', url: 'https://github.com/Rountman/mcdm-edu-platform', domain: 'GitHub', stack: ['React', 'Python'], text: 'Educational platform for multi-criteria decision making.' },
+      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', tags: ['Animation as you scroll', '3D object', 'Fast on mobile'], text: 'A personal website where a 3D object guides visitors through the page and changes as they scroll. A phone downloads the whole site in 0.26 MB.' },
+      { name: 'Magician Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', tags: ['Shows for every event', 'Photos and videos', 'Reviews'], text: 'Website of a magician and host: shows for corporate events, weddings and kids’ parties, photos, videos and reviews.' },
+      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Photo and video gallery', 'Show booking'], text: 'A colourful website for a children’s magician and entertainer: shows, photo and video galleries and booking.' },
+      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Daily menu', 'Food menu'], text: 'Website of a restaurant in Chrudim where the daily menu and the regular menu are updated in one place.' },
+      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automation'], text: 'A Discord bot that guards and automates the MADMONQ brand community, still maintained by us.' },
+      { name: 'Blendscan', kind: 'row', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobile app', 'Cloud server side'], text: 'Android app for the augmented reality studio Blendlens, including the server side.' },
     ],
   },
   team: {
     n: '04',
     kicker: 'Team',
-    title: 'Two developers, *one company.*',
-    lead: 'Nobody in between you and the code. You talk directly to the people who build it.',
+    title: 'Two people, *no middleman.*',
+    lead: 'You are not a ticket number at an agency. You talk directly to the people who design and build your website.',
     people: [
-      { name: 'Antonín Pecka', photo: 'antonin', role: 'Full-stack developer', text: 'Web apps in React and TypeScript, scroll websites and 3D. Started with C# and .NET, now builds websites from design to deployment.', skills: ['React', 'TypeScript', 'three.js', 'C# / .NET'], links: [{ label: 'apecka.com', href: 'https://apecka.com' }, { label: 'GitHub', href: 'https://github.com/Rountman' }] },
-      { name: 'Šimon Hrdý', photo: 'simon', role: 'Full-stack developer', text: 'Shoptet stores and add-ons, React and Next.js, PHP and Symfony. Accessible, pixel-perfect interfaces on web and mobile.', skills: ['Shoptet', 'Next.js', 'Symfony', 'Laravel'], links: [{ label: 'simonhrdy.com', href: 'https://simonhrdy.com' }, { label: 'GitHub', href: 'https://github.com/simonhrdy' }] },
+      { name: 'Antonín Pecka', photo: 'antonin', role: 'Animated websites and web apps', text: 'Designs and builds websites that come alive as you scroll, and custom web apps. Takes care of the whole journey from the first draft to launch.', skills: ['Animated presentation websites', '3D on the web', 'Custom web apps', 'Connecting other services'], links: [{ label: 'apecka.com', href: 'https://apecka.com' }] },
+      { name: 'Šimon Hrdý', photo: 'simon', role: 'Online stores and Shoptet add-ons', text: 'Builds online stores and add-ons for Shoptet, websites and web apps. Makes sure everything works and looks right on desktop and mobile, down to the last pixel.', skills: ['Stores on Shoptet', 'Shoptet add-ons', 'Websites and web apps', 'Mobile and accessibility'], links: [{ label: 'simonhrdy.com', href: 'https://simonhrdy.com' }] },
     ],
   },
   process: {
@@ -285,8 +288,8 @@ const en: Content = {
     getsLabel: 'You get',
     steps: [
       { title: 'Enquiry and call', text: 'Tell us what you need. We get back to you, talk through goals, scope and timing, and send a price estimate.', gets: ['Price and timing estimate', 'A clearly described scope'] },
-      { title: 'Design', text: 'We prepare a storyboard: what happens in each section as you scroll, colours, fonts and copy. Nothing gets built without your approval.', gets: ['A storyboard of every section', 'Colours, fonts and copy to approve'] },
-      { title: 'Build', text: 'We build section by section. Each one is measured for speed, accessibility and mobile before we move on.', gets: ['Ongoing previews on a test address', 'Measurements for every section'] },
+      { title: 'Design', text: 'We prepare a design of the whole website: what happens in each part of the page, colours, fonts and copy. Nothing gets built without your approval.', gets: ['A design of every part of the site', 'Colours, fonts and copy to approve'] },
+      { title: 'Build', text: 'We build part by part. Each one is checked for speed and on mobile before we move on.', gets: ['Ongoing previews on a test address', 'Speed and mobile check for every part'] },
       { title: 'Launch and care', text: 'We deploy the site, connect your domain and hand over everything you need. Changes and extensions are welcome afterwards too.', gets: ['The website on your domain', 'Handed-over access and a short guide'] },
     ],
   },
@@ -295,14 +298,14 @@ const en: Content = {
     kicker: 'Contact',
     title: 'Got a project? *Write to us.*',
     lead: 'Describe what you need. We reply within two working days.',
-    points: ['Free price and timing estimate', 'You talk directly to developers', 'Czech or English'],
+    points: ['Free price and timing estimate', 'You talk directly to the people who build it', 'Czech or English'],
     form: {
       name: 'Name',
       email: 'Email',
       phone: 'Phone (optional)',
       service: 'What are you interested in',
       services: [
-        { title: 'Scroll website', text: 'A custom presentation' },
+        { title: 'Custom website', text: 'Company or service presentation' },
         { title: 'Shoptet / Shopify', text: 'An add-on or a change' },
         { title: 'IT / other', text: 'App, bot, automation' },
       ],

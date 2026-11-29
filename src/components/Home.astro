@@ -134,7 +134,7 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
             <div class="work-meta">
               <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
               <p>{p.text}</p>
-              <p class="tags">{p.stack.map((s) => <span>{s}</span>)}</p>
+              <p class="tags">{p.tags.map((s) => <span>{s}</span>)}</p>
             </div>
           </article>
         ))}
@@ -150,12 +150,12 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
             </div>
             <p class="dc-name">{t.projects.botName} <span class="dc-app">{t.projects.botApp}</span></p>
             <p class="dc-status"><span class="dc-status-dot"></span>{t.projects.botOnline}</p>
-            <p class="dc-tags">{bot.stack.slice(0, 2).map((s) => <span>{s}</span>)}</p>
+            <p class="dc-tags">{bot.tags.slice(0, 2).map((s) => <span>{s}</span>)}</p>
           </div>
           <div class="work-meta">
             <h3>{bot.url ? <a class="work-link" href={bot.url}>{bot.name}</a> : bot.name}</h3>
             <p>{bot.text}</p>
-            <p class="tags">{bot.stack.map((s) => <span>{s}</span>)}</p>
+            <p class="tags">{bot.tags.map((s) => <span>{s}</span>)}</p>
           </div>
         </article>
       )}
@@ -165,7 +165,7 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
           <li class="row">
             <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
             <p>{p.text}</p>
-            <p class="tags">{p.stack.map((s) => <span>{s}</span>)}</p>
+            <p class="tags">{p.tags.map((s) => <span>{s}</span>)}</p>
             {p.domain && <p class="row-domain" aria-hidden="true">{p.domain}</p>}
           </li>
         ))}

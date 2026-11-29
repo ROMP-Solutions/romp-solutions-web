@@ -9,7 +9,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 1. web: tokeny, písma, obsah CZ/EN, všechny sekce, 3D logo | 6d759e8 | 12:04 | 13:12 | ~68 min (agent; 3× plná brána à 13 min) | __ h |
 | 2. přepracování podle Tonyho: hero, logo (kapka → proudy), obsah, projekty, tým, postup, redesign „geometrie z loga“, výkon | 37884c4 | 13:12 | 16:50 | ~3,5 h (agent; 8× plná brána à 14 min, ladění TBT) | __ h |
 | 3. konec loga od středu, výrazné CTA, služby hned za herem (integrace do služby 03), bez pásek, nový nadpis hera, nápis „omp Solutions“ za logem, hlavička, karta bota, dobarvení nohy kruhem, nápověda ke scrollu | 19273b8 | 16:50 | 19:05 | ~55 min (agent; 1× plná brána) | __ h |
-| 4. přesná červená ve 3D, záře v pozadí (bgglow), vzdušnější hlavička, „Bez animací“, hero bez CTA | (tento) | 21:10 | 21:55 | ~45 min (agent; 1× plná brána) | __ h |
+| 4. přesná červená ve 3D, záře v pozadí (bgglow), vzdušnější hlavička, „Bez animací“, hero bez CTA | 3362be2 | 21:10 | 21:55 | ~45 min (agent; 1× plná brána) | __ h |
+| 5. texty pro zákazníky, ne pro vývojáře (štítky přínosu místo technologií, tým bez GitHubu, bez MCDM) | (tento) | 21:55 | 22:30 | ~35 min (agent; 1× plná brána) | __ h |
 
 ## Hotovo
 - **Tokeny** (`tokens.css`): barvy přesně z loga `#16171B` / `#F4F3EF` / `#FF3355` + odvozené; kontrasty v komentáři.
@@ -60,6 +61,13 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
   s textem „Bez animací“ / „Reduce motion“ (dřív „Klidný režim“ – nebylo jasné, co znamená).
 - **Hero bez tlačítka „Poptat web“** (feedback: nejdřív informace; CTA je v hlavičce a v kontaktu).
 
+### 5. kolo: texty pro zákazníky (2026-11-29)
+Feedback „působí to pro vývojáře“ uznaný (BRIEF: malé firmy, živnostníci, e-shopy). V `site.ts` (CZ i EN): štítky
+projektů = co web umí (pole `stack` → `tags`), ne technologie; tým: role a dovednosti jako s čím pomůže, bez GitHubu;
+MCDM (studentská platforma na GitHubu) vyřazen; služby, Ukázka a Postup bez „API“, „backend“, „hlavní vlákno“,
+„storyboard“, „scroll web“ (→ „web na míru“, „animace při posouvání“). Čísla v Ukázce: výkon 100/100 (brána 21:16).
+Pořád pracovní texty (`TODO text`) – finální dodá Tony.
+
 ### Kandidát do starteru: bgglow
 Atmosférická záře v pozadí řízená hranicemi sekcí: fixní vrstva za obsahem, prvky obíhají po elipse, poloha
 podle scrollu mezi středy sekcí (`main > section`), smootherstep (stojí uprostřed sekce, letí v přechodu),
@@ -108,7 +116,10 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 3. `/en/` | 99 · 100 · 100 · 100 | 86 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
 | 4. `/` | 100 · 100 · 100 · 100 | 80 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 12,9 obr. | PROŠLO |
 | 4. `/en/` | 100 · 100 · 100 · 100 | 60 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
+| 5. `/` | 100 · 100 · 100 · 100 | 87 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,0 obr. | PROŠLO |
+| 5. `/en/` | 100 · 100 · 100 · 100 | 11 / 150 ms | 753 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
 
+Úkol 5: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí, brána 13 min 9 s, GPU ano.
 Úkol 4: CLS při scrollu 0, 0 chyb konzole, bez JS 0 skrytých, probe registry / cls / header / calm / fonts OK,
 invariants OK (23 varování pokrytí), doba brány 13 min 8 s, GPU ano.
 Úkol 3: vše OK, invariants 18 varování pokrytí, doba brány 13,5 min. Build s `BASE_PATH=/romp-solutions-web/` ověřen
@@ -120,8 +131,7 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
 
 ## Zbývá
 - **Texty** od Tonyho (všechny `TODO text` v `src/data/site.ts`), **kontakty** (e-mail, telefon).
-  Feedback zvenku (2026-11-29): web působí „pro vývojáře“ (štítky technologií u projektů, dovednosti a GitHub u týmu,
-  „API“, „backend“, „hlavní vlákno“). Rozhodnout s Tonym, jak texty přeložit do přínosu pro zákazníka.
+  Při psaní finálních textů držet cílovku: přínos pro zákazníka, ne technologie (5. kolo).
 - **Formulář:** napojení (Web3Forms / Formspree / vlastní backend), pak změnit zprávu `notConnected`.
 - **Repozitář:** `https://github.com/ROMP-Solutions/romp-solutions-web` (založil Tony), větev `main`, push 2026-11-29.
   Projektová stránka → web na `https://romp-solutions.github.io/romp-solutions-web/`. Nastavit v repu (Tony):

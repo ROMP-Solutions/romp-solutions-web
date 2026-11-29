@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4401/",
   "host": "localhost",
-  "date": "2026-11-29T20:40:03.268Z",
+  "date": "2026-11-29T21:03:17.186Z",
   "quick": false,
   "points": [
     0,
@@ -27,10 +27,10 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1326,
+      "loadMs": 797,
       "lcp": {
-        "ms": 576,
-        "el": "SPAN.ln"
+        "ms": 540,
+        "el": "P.hero-lead"
       },
       "consent": null,
       "gate": null,
@@ -38,7 +38,7 @@
       "errors": [],
       "transferKB": {
         "atLoad": 412,
-        "afterScroll": 816,
+        "afterScroll": 817,
         "requests": [
           {
             "u": "http://localhost:4401/",
@@ -243,7 +243,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0001,
+        "load": 0.0015,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -254,8 +254,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 11637,
-        "screens": 12.93,
+        "scrollHeight": 11690,
+        "screens": 12.99,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -267,17 +267,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 20.9,
+            "startPct": 20.8,
             "screens": 1.74,
             "cls": "card"
           },
           {
-            "startPct": 20.9,
+            "startPct": 20.8,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 20.9,
+            "startPct": 20.8,
             "screens": 1.68,
             "cls": "card"
           }
@@ -309,8 +309,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 11637,
-        "screens": 12.93,
+        "scrollHeight": 11690,
+        "screens": 12.99,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -322,17 +322,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 20.9,
+            "startPct": 20.8,
             "screens": 1.74,
             "cls": "card"
           },
           {
-            "startPct": 20.9,
+            "startPct": 20.8,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 20.9,
+            "startPct": 20.8,
             "screens": 1.68,
             "cls": "card"
           }
@@ -394,9 +394,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 762,
+      "loadMs": 739,
       "lcp": {
-        "ms": 92,
+        "ms": 128,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -635,25 +635,25 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12515,
-        "screens": 14.83,
+        "scrollHeight": 12643,
+        "screens": 14.98,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.6,
+            "startPct": 6.7,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.6,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.6,
+            "startPct": 6.7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -685,25 +685,25 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12515,
-        "screens": 14.83,
+        "scrollHeight": 12643,
+        "screens": 14.98,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.6,
+            "startPct": 6.7,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.6,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.6,
+            "startPct": 6.7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -756,10 +756,10 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 647,
+      "loadMs": 642,
       "lcp": {
-        "ms": 128,
-        "el": "SPAN.ln"
+        "ms": 156,
+        "el": "P.hero-lead"
       },
       "consent": null,
       "gate": null,
@@ -964,7 +964,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0001,
+        "load": 0,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -975,8 +975,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 9939,
-        "screens": 11.04,
+        "scrollHeight": 9992,
+        "screens": 11.1,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1009,8 +1009,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 9939,
-        "screens": 11.04,
+        "scrollHeight": 9992,
+        "screens": 11.1,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1059,10 +1059,10 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 595,
+      "loadMs": 593,
       "lcp": {
-        "ms": 181,
-        "el": "H1.hero-title"
+        "ms": 3636,
+        "el": "P"
       },
       "consent": null,
       "gate": null,
@@ -1070,7 +1070,7 @@
       "errors": [],
       "transferKB": {
         "atLoad": 269,
-        "afterScroll": 713,
+        "afterScroll": 714,
         "requests": [
           {
             "u": "http://localhost:4401/",
@@ -1286,25 +1286,25 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12515,
-        "screens": 14.83,
+        "scrollHeight": 12643,
+        "screens": 14.98,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.6,
+            "startPct": 6.7,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.6,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.6,
+            "startPct": 6.7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -1336,25 +1336,25 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12515,
-        "screens": 14.83,
+        "scrollHeight": 12643,
+        "screens": 14.98,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.6,
+            "startPct": 6.7,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.6,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.6,
+            "startPct": 6.7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -1405,7 +1405,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 618,
+      "loadMs": 638,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1584,7 +1584,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 148,
+        "checked": 144,
         "hidden": [],
         "skipped": [
           {
@@ -1670,17 +1670,12 @@
           {
             "el": "div.dc",
             "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordJavaScr"
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
           },
           {
             "el": "p.row-domain",
             "why": "aria-hidden",
             "text": "blendlens.com"
-          },
-          {
-            "el": "p.row-domain",
-            "why": "aria-hidden",
-            "text": "GitHub"
           },
           {
             "el": "p.sec-n",
@@ -1801,8 +1796,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 9939,
-        "screens": 11.04,
+        "scrollHeight": 9992,
+        "screens": 11.1,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1851,7 +1846,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 693,
+      "loadMs": 618,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1904,14 +1899,14 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
+            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
+            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
@@ -2017,14 +2012,14 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
+            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
+            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
@@ -2058,7 +2053,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 148,
+        "checked": 144,
         "hidden": [],
         "skipped": [
           {
@@ -2144,17 +2139,12 @@
           {
             "el": "div.dc",
             "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordJavaScr"
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
           },
           {
             "el": "p.row-domain",
             "why": "aria-hidden",
             "text": "blendlens.com"
-          },
-          {
-            "el": "p.row-domain",
-            "why": "aria-hidden",
-            "text": "GitHub"
           },
           {
             "el": "p.sec-n",
@@ -2241,8 +2231,8 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12475,
-        "screens": 14.78,
+        "scrollHeight": 12527,
+        "screens": 14.84,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -2275,8 +2265,8 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12350,
-        "screens": 14.63,
+        "scrollHeight": 12505,
+        "screens": 14.82,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -2325,9 +2315,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1138,
+      "loadMs": 1168,
       "lcp": {
-        "ms": 548,
+        "ms": 576,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2541,7 +2531,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0,
+        "load": 0.0015,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -2552,8 +2542,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 11839,
-        "screens": 13.15,
+        "scrollHeight": 11856,
+        "screens": 13.17,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -2565,17 +2555,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 20.5,
+            "startPct": 20.4,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 20.4,
             "screens": 1.78,
             "cls": "card"
           },
           {
-            "startPct": 20.5,
-            "screens": 1.78,
-            "cls": "card"
-          },
-          {
-            "startPct": 20.5,
+            "startPct": 20.4,
             "screens": 1.68,
             "cls": "card"
           }
@@ -2607,8 +2597,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 11839,
-        "screens": 13.15,
+        "scrollHeight": 11856,
+        "screens": 13.17,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -2620,17 +2610,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 20.5,
+            "startPct": 20.4,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 20.4,
             "screens": 1.78,
             "cls": "card"
           },
           {
-            "startPct": 20.5,
-            "screens": 1.78,
-            "cls": "card"
-          },
-          {
-            "startPct": 20.5,
+            "startPct": 20.4,
             "screens": 1.68,
             "cls": "card"
           }
@@ -2692,9 +2682,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 710,
+      "loadMs": 735,
       "lcp": {
-        "ms": 84,
+        "ms": 140,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -2933,25 +2923,25 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12724,
-        "screens": 15.08,
+        "scrollHeight": 12843,
+        "screens": 15.22,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.8,
+            "startPct": 6.9,
+            "screens": 1.71,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.9,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
+            "startPct": 6.9,
             "screens": 1.69,
             "cls": "card"
           }
@@ -2983,25 +2973,25 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12724,
-        "screens": 15.08,
+        "scrollHeight": 12843,
+        "screens": 15.22,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.8,
+            "startPct": 6.9,
+            "screens": 1.71,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.9,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
+            "startPct": 6.9,
             "screens": 1.69,
             "cls": "card"
           }
@@ -3054,9 +3044,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 676,
+      "loadMs": 691,
       "lcp": {
-        "ms": 140,
+        "ms": 152,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -3131,6 +3121,13 @@
             "m": "image/avif"
           },
           {
+            "u": "http://localhost:4401/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
             "u": "http://localhost:4401/assets/pankravata.2gOvU7lV_qzSnK.avif",
             "c": "obrázky",
             "kb": 195,
@@ -3141,13 +3138,6 @@
             "u": "http://localhost:4401/assets/sladovna.CGeneeCr_1RUWL4.avif",
             "c": "obrázky",
             "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4401/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
             "t": "Image",
             "m": "image/avif"
           }
@@ -3273,8 +3263,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10167,
-        "screens": 11.3,
+        "scrollHeight": 10218,
+        "screens": 11.35,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -3307,8 +3297,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10167,
-        "screens": 11.3,
+        "scrollHeight": 10218,
+        "screens": 11.35,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -3357,9 +3347,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 780,
+      "loadMs": 825,
       "lcp": {
-        "ms": 183,
+        "ms": 234,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3378,6 +3368,13 @@
             "m": "text/html; charset=utf-8"
           },
           {
+            "u": "http://localhost:4401/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
             "u": "http://localhost:4401/assets/site.RlbrGPp9.css",
             "c": "CSS",
             "kb": 8,
@@ -3392,11 +3389,11 @@
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4401/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "font",
-            "m": "font/woff2"
+            "u": "http://localhost:4401/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4401/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
@@ -3411,13 +3408,6 @@
             "kb": 19,
             "t": "font",
             "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4401/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "script",
-            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4401/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
@@ -3471,9 +3461,9 @@
         ],
         "byTypeKB": {
           "document": 8,
+          "font": 182,
           "stylesheet": 8,
           "script": 70,
-          "font": 182,
           "image": 445
         },
         "byCategoryKB": {
@@ -3584,25 +3574,25 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12724,
-        "screens": 15.08,
+        "scrollHeight": 12843,
+        "screens": 15.22,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.8,
+            "startPct": 6.9,
+            "screens": 1.71,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.9,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
+            "startPct": 6.9,
             "screens": 1.69,
             "cls": "card"
           }
@@ -3634,25 +3624,25 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12724,
-        "screens": 15.08,
+        "scrollHeight": 12843,
+        "screens": 15.22,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.8,
+            "startPct": 6.9,
+            "screens": 1.71,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.9,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
+            "startPct": 6.9,
             "screens": 1.69,
             "cls": "card"
           }
@@ -3703,7 +3693,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 602,
+      "loadMs": 633,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -3882,7 +3872,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 148,
+        "checked": 144,
         "hidden": [],
         "skipped": [
           {
@@ -3968,17 +3958,12 @@
           {
             "el": "div.dc",
             "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordJavaScr"
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
           },
           {
             "el": "p.row-domain",
             "why": "aria-hidden",
             "text": "blendlens.com"
-          },
-          {
-            "el": "p.row-domain",
-            "why": "aria-hidden",
-            "text": "GitHub"
           },
           {
             "el": "p.sec-n",
@@ -4065,8 +4050,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 9997,
-        "screens": 11.11,
+        "scrollHeight": 10031,
+        "screens": 11.15,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4099,8 +4084,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10167,
-        "screens": 11.3,
+        "scrollHeight": 10218,
+        "screens": 11.35,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4149,7 +4134,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 597,
+      "loadMs": 603,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4202,14 +4187,14 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
+            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
+            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
@@ -4315,14 +4300,14 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
+            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4401/assets/simon.ab87lnuI_Zvd67r.avif",
+            "u": "http://localhost:4401/assets/antonin.v32cw7Au_g4h9r.avif",
             "c": "obrázky",
             "kb": 9,
             "t": "Image",
@@ -4356,7 +4341,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 148,
+        "checked": 144,
         "hidden": [],
         "skipped": [
           {
@@ -4442,17 +4427,12 @@
           {
             "el": "div.dc",
             "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordJavaScr"
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
           },
           {
             "el": "p.row-domain",
             "why": "aria-hidden",
             "text": "blendlens.com"
-          },
-          {
-            "el": "p.row-domain",
-            "why": "aria-hidden",
-            "text": "GitHub"
           },
           {
             "el": "p.sec-n",
@@ -4539,8 +4519,8 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12512,
-        "screens": 14.82,
+        "scrollHeight": 12591,
+        "screens": 14.92,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4573,8 +4553,8 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12559,
-        "screens": 14.88,
+        "scrollHeight": 12731,
+        "screens": 15.08,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4629,8 +4609,8 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 754,
-        "tbtMs": 60,
+        "lcpMs": 753,
+        "tbtMs": 11,
         "cls": 0,
         "weightKB": 411
       },
@@ -4642,23 +4622,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 754,
-          "tbtMs": 86,
+          "tbtMs": 0,
           "cls": 0,
           "weightKB": 411,
-          "fetched": "2026-11-29T20:44:48.176Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 100,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 60,
-          "cls": 0,
-          "weightKB": 411,
-          "fetched": "2026-11-29T20:45:02.598Z",
+          "fetched": "2026-11-29T21:08:01.942Z",
           "version": "13.6.0"
         },
         {
@@ -4668,10 +4635,23 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 30,
+          "tbtMs": 64,
           "cls": 0,
           "weightKB": 411,
-          "fetched": "2026-11-29T20:45:17.069Z",
+          "fetched": "2026-11-29T21:08:16.941Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 100,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 753,
+          "tbtMs": 11,
+          "cls": 0,
+          "weightKB": 411,
+          "fetched": "2026-11-29T21:08:31.240Z",
           "version": "13.6.0"
         }
       ]
@@ -4680,27 +4660,27 @@
       "flags": "--headless=new --disable-gpu",
       "median": {
         "runs": 1,
-        "perf": 99,
+        "perf": 100,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 1379,
-        "tbtMs": 69,
+        "lcpMs": 753,
+        "tbtMs": 59,
         "cls": 0,
         "weightKB": 269
       },
       "runs": [
         {
           "gpu": false,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 1379,
-          "tbtMs": 69,
+          "lcpMs": 753,
+          "tbtMs": 59,
           "cls": 0,
           "weightKB": 269,
-          "fetched": "2026-11-29T20:45:31.362Z",
+          "fetched": "2026-11-29T21:08:45.937Z",
           "version": "13.6.0"
         }
       ],
@@ -4722,22 +4702,22 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 754,
-        "tbtMs": 80,
+        "tbtMs": 87,
         "cls": 0,
         "weightKB": 412
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 100,
+          "perf": 97,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 758,
-          "tbtMs": 56,
+          "lcpMs": 754,
+          "tbtMs": 188,
           "cls": 0,
           "weightKB": 412,
-          "fetched": "2026-11-29T20:41:58.984Z",
+          "fetched": "2026-11-29T21:05:12.059Z",
           "version": "13.6.0"
         },
         {
@@ -4746,11 +4726,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 88,
+          "lcpMs": 755,
+          "tbtMs": 87,
           "cls": 0,
           "weightKB": 412,
-          "fetched": "2026-11-29T20:42:13.464Z",
+          "fetched": "2026-11-29T21:05:26.787Z",
           "version": "13.6.0"
         },
         {
@@ -4759,11 +4739,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 80,
+          "lcpMs": 753,
+          "tbtMs": 0,
           "cls": 0,
           "weightKB": 412,
-          "fetched": "2026-11-29T20:42:27.828Z",
+          "fetched": "2026-11-29T21:05:41.328Z",
           "version": "13.6.0"
         }
       ]
@@ -4772,27 +4752,27 @@
       "flags": "--headless=new --disable-gpu",
       "median": {
         "runs": 1,
-        "perf": 99,
+        "perf": 100,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 1377,
-        "tbtMs": 66,
+        "lcpMs": 755,
+        "tbtMs": 0,
         "cls": 0,
         "weightKB": 270
       },
       "runs": [
         {
           "gpu": false,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 1377,
-          "tbtMs": 66,
+          "lcpMs": 755,
+          "tbtMs": 0,
           "cls": 0,
           "weightKB": 270,
-          "fetched": "2026-11-29T20:42:42.670Z",
+          "fetched": "2026-11-29T21:05:55.898Z",
           "version": "13.6.0"
         }
       ],
@@ -4801,7 +4781,7 @@
   },
   "history": [
     {
-      "date": "2026-11-29T20:40:03.268Z",
+      "date": "2026-11-29T21:03:17.186Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4812,7 +4792,7 @@
       ]
     },
     {
-      "date": "2026-11-29T20:40:03.268Z",
+      "date": "2026-11-29T21:03:17.186Z",
       "modes": [
         "desktop",
         "mobile",

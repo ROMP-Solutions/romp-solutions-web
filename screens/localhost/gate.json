@@ -1,31 +1,31 @@
 {
-  "date": "2026-11-29T20:53:06.760Z",
-  "totalMs": 787723,
+  "date": "2026-11-29T21:16:21.126Z",
+  "totalMs": 788881,
   "times": {
-    "build": 3889,
-    "analyze /": 170023,
-    "analyze /en/": 168786,
-    "preloader /": 3696,
-    "preloader /en/": 3682,
-    "probe registry": 15378,
-    "probe cls": 45766,
-    "probe header": 112797,
-    "probe calm": 68282,
-    "probe fonts": 25189,
-    "probe invariants": 170211
+    "build": 4589,
+    "analyze /": 169385,
+    "analyze /en/": 170070,
+    "preloader /": 3658,
+    "preloader /en/": 3681,
+    "probe registry": 14703,
+    "probe cls": 45961,
+    "probe header": 113414,
+    "probe calm": 68116,
+    "probe fonts": 25228,
+    "probe invariants": 170049
   },
   "rows": [
     {
       "page": "/",
       "type": "web",
       "lh": "100 · 100 · 100 · 100",
-      "tbt": "80 / 150 ms",
+      "tbt": "87 / 150 ms",
       "lcp": "754 ms h1.hero-title > span.ht",
       "errs": 0,
       "cls": 0,
       "nojs": "0 skrytých",
       "weight": "827 / 6144 KB (plna)",
-      "budget": "piny 0/2, řízený 6.3/10 obr., délka 12.93 obr.",
+      "budget": "piny 0/2, řízený 6.3/10 obr., délka 12.99 obr.",
       "preloader": "OK",
       "ok": true,
       "fails": []
@@ -34,13 +34,13 @@
       "page": "/en/",
       "type": "web",
       "lh": "100 · 100 · 100 · 100",
-      "tbt": "60 / 150 ms",
-      "lcp": "754 ms h1.hero-title > span.ht",
+      "tbt": "11 / 150 ms",
+      "lcp": "753 ms h1.hero-title > span.ht",
       "errs": 0,
       "cls": 0,
       "nojs": "0 skrytých",
       "weight": "827 / 6144 KB (plna)",
-      "budget": "piny 0/2, řízený 6.3/10 obr., délka 13.15 obr.",
+      "budget": "piny 0/2, řízený 6.3/10 obr., délka 13.17 obr.",
       "preloader": "OK",
       "ok": true,
       "fails": []
@@ -50,38 +50,38 @@
     {
       "name": "registry",
       "ok": true,
-      "ms": 15378,
+      "ms": 14703,
       "detail": ""
     },
     {
       "name": "cls",
       "ok": true,
-      "ms": 45766,
+      "ms": 45961,
       "detail": ""
     },
     {
       "name": "header",
       "ok": true,
-      "ms": 112797,
+      "ms": 113414,
       "detail": ""
     },
     {
       "name": "calm",
       "ok": true,
-      "ms": 68282,
+      "ms": 68116,
       "detail": ""
     },
     {
       "name": "fonts",
       "ok": true,
-      "ms": 25189,
+      "ms": 25228,
       "detail": ""
     },
     {
       "name": "invariants",
       "ok": true,
-      "ms": 170211,
-      "detail": "(varování pokrytí 23)"
+      "ms": 170049,
+      "detail": "(varování pokrytí 18)"
     }
   ],
   "sitemap": {
