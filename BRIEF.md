@@ -17,7 +17,7 @@
 > Pak: konec loga bez pruhů (noha se vyplní od středu); výraznější CTA; Integrace jako sekce pryč – priorita weby →
 > Shoptet → integrace (služba 03 s doklady), za herem rovnou služby; šikmé pásky s textem pryč.
 > **Úpravy 2026-11-29 (4. kolo, Tony + feedback zvenku):** červená ve 3D přesně jako v logu; červená z loga létá
-> v pozadí jako rozmazané záře (zleva doprava a zpět u každé sekce, ne tekoucí vlna); vzdušnější hlavička bez
+> v pozadí jako souvislá rozmazaná čára – „had“ zleva doprava a zpět u každé sekce až dolů (ne tekoucí vlna); vzdušnější hlavička bez
 > rámečků; „Klidný režim“ → „Bez animací“; v heru bez tlačítka „Poptat web“ (nejdřív informace, CTA je v hlavičce).
 
 ## 0. Zařazení
@@ -67,7 +67,7 @@ finální obsah. Jazyky: CZ (výchozí, `/`) a EN (`/en/`), přepínač `LangSwi
 | proces | časová osa: 4 kroky vedle sebe (mobil pod sebou), červená osa se narýsuje scrollem (Tony: sticky příběh byl moc dlouhý) | běžný tok | `data-rule` |
 | kontakt | červený šikmý panel „Máte projekt? Napište nám.“ + formulář poptávky | běžný tok | bez efektu |
 | patička | finální 2D logo, kontakty, jazyk | běžný tok | – |
-| pozadí (celá stránka) | dvě červené rozmazané záře na elipse: u každé sekce stojí na jedné straně, v přechodu přeletí na druhou; v heru skryté | scroll celé stránky, bez sticky | prototyp `bgglow` (`src/site-effects/bgglow.ts`) |
+| pozadí (celá stránka) | „had“: souvislá rozmazaná červená čára, u každé sekce u jednoho kraje, v přechodu esíčko na druhý, kreslí se se scrollem (hlava v ~62 % okna); začíná za herem | scroll celé stránky, bez sticky | prototyp `snake` (`src/site-effects/snake.ts`) |
 
 Hlavní moment: složení 3D loga v heru · Součet pinů: 0 (max. 2) · Řízený scroll celkem: ~5,5 obrazovky (max. 10).
 

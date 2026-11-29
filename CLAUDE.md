@@ -8,8 +8,12 @@ Web vzniklý ze `scroll-starter` (`.starter-version`). **Nejdřív čti `BRIEF.m
   `data-reveal` (okna projektů), `data-reveal="circle"` (tým);
   paralaxa sloupců týmu a kreslení osy postupu = CSS scroll-driven v `site.css` (pod `.cv` sekcemi nesmí být ScrollTrigger);
   **prototyp webu `src/site-effects/logo3d/`** (3D logo v heru, kandidát do starteru, popis ve slovníku v `index.ts`);
-  **prototyp `src/site-effects/bgglow.ts`** (červené záře v pozadí přelétají po elipse zleva doprava a zpět u každé
-  sekce `main > section`; fixní vrstva `[data-glow]` z-index 0, jen transform / opacity; kandidát do starteru).
+  **prototyp `src/site-effects/snake.ts`** („had“ v pozadí: souvislá rozmazaná červená čára, u každé sekce
+  `main > section` u jednoho kraje, v přechodu esíčko na druhý; kreslí se se scrollem – `.snake-cover` jede CSS
+  scroll timeline; vrstva `[data-snake]` v `<main>` z-index −1, overflow: clip; kandidát do starteru);
+  **prototyp `src/site-effects/calm-anchor.ts`** (přepnutí „Bez animací“ drží na místě přesný prvek, na který se
+  uživatel dívá – knihovna vrací jen na začátek sekce; kotva nikdy uvnitř sticky / paralaxy; kandidát do starteru).
+- Pozadí sekcí bez tvrdých hran: tmavší pás Ukázky (`.slant::before`) přesahuje sekci a maska ho rozpustí do pozadí.
 - Stránky: `/` (CZ) a `/en/` (EN), obě z `src/components/Home.astro`, obsah `src/data/site.ts` (`content.cs`, `content.en`).
   Logo: jediný zdroj geometrie `src/site-effects/logo3d/logo.ts` (originál `src/assets/logo/romp-doplnek.svg`);
   barvy značky `#16171B` / `#F4F3EF` / `#FF3355` v `tokens.css` – červená musí sedět přesně, i ve 3D: červené díly

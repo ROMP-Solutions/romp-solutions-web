@@ -1,7 +1,7 @@
 ---
 /**
  * Úvodní stránka ROMP Solutions (CZ i EN, obsah z src/data/site.ts). Storyboard v BRIEF.md §4:
- * záře v pozadí (src/site-effects/bgglow) · hero (3D logo uprostřed, src/site-effects/logo3d) → služby (stack) → ukázka (přepínač
+ * had v pozadí (src/site-effects/snake) · hero (3D logo uprostřed, src/site-effects/logo3d) → služby (stack) → ukázka (přepínač
  * animací) → projekty (reveal, náhledy s posunem screenshotu) → tým (CSS paralaxa + reveal circle) → postup (časová osa)
  * → kontakt. Pod sekcemi s content-visibility (.cv) není žádný ScrollTrigger:
  * jejich pozice by se počítaly ze zástupné výšky (probe calm); pohyb tam řeší CSS scroll-driven animace. Mezi sticky scénami vždy běžný obsah.
@@ -28,7 +28,7 @@ const photos = { antonin, simon } as const;
 const fmt = ['avif', 'webp'] as ('avif' | 'webp')[];
 const works = t.projects.items.filter((p) => p.kind === 'scroll' || p.kind === 'still');
 const bot = t.projects.items.find((p) => p.kind === 'bot');
-const rows = t.projects.items.filter((p) => p.kind === 'row');
+const app = t.projects.items.find((p) => p.kind === 'app');
 const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
 /** nadpis se dvěma tóny: *slovo* → <em> (text z dat je náš, přesto escapovaný) */
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -44,10 +44,20 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
     <a class="site-cta" href={t.cta.href}>{t.cta.label}</a>
   </Fragment>
 
-  <!-- záře v pozadí: červená z loga přelétá při scrollu zleva doprava a zpět u každé sekce (src/site-effects/bgglow.ts) -->
-  <div class="glow-field" data-glow aria-hidden="true"><i class="glow" data-glow-blob></i><i class="glow glow-b" data-glow-blob></i></div>
-
   <main>
+    <!-- had v pozadí: souvislá rozmazaná červená čára, u každé sekce spíš u jednoho kraje, mezi sekcemi oblouk na
+         druhý, až přes patičku; odkrývá se se scrollem (src/site-effects/snake.ts, styly .snake v site.css) -->
+    <div class="snake" data-snake aria-hidden="true">
+      <div class="snake-reveal">
+        <div class="snake-hold">
+          <svg class="snake-svg" data-snake-svg fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="snake-a" data-snake-path />
+            <path class="snake-b" data-snake-path />
+            <path class="snake-c" data-snake-path />
+          </svg>
+        </div>
+      </div>
+    </div>
     <!-- HERO: logo uprostřed (desktop sticky 110svh, CSS .motion), nadpis po stranách; LCP = h1 -->
     <header class="hero" data-logo3d>
       <div class="hero-sticky wrap">
@@ -160,16 +170,31 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
         </article>
       )}
 
-      <ul class="rows" role="list">
-        {rows.map((p) => (
-          <li class="row">
-            <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
-            <p>{p.text}</p>
-            <p class="tags">{p.tags.map((s) => <span>{s}</span>)}</p>
-            {p.domain && <p class="row-domain" aria-hidden="true">{p.domain}</p>}
-          </li>
-        ))}
-      </ul>
+      <!-- mobilní aplikace: zrcadlově ke kartě bota (text vlevo, telefon vpravo); telefon = jen motiv AR skenování
+           (hledáček, drátěná kostka, skenovací linka), žádné vymyšlené UI aplikace -->
+      {app && (
+        <article class="work work-app">
+          <div class="work-meta">
+            <h3>{app.url ? <a class="work-link" href={app.url}>{app.name}</a> : app.name}</h3>
+            <p>{app.text}</p>
+            <p class="tags">{app.tags.map((s) => <span>{s}</span>)}</p>
+            {app.domain && <p class="app-domain" aria-hidden="true">{app.domain}</p>}
+          </div>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <span class="phone-notch"></span>
+              <span class="phone-finder"></span>
+              <svg class="phone-cube" viewBox="0 0 100 100" fill="none" stroke-linejoin="round">
+                <path d="M50 14 84 32 84 70 50 88 16 70 16 32Z" />
+                <path d="M16 32 50 50 84 32M50 50V88" />
+                <path class="phone-cube-back" d="M50 14V52M16 70 50 52 84 70" />
+              </svg>
+              <span class="phone-scan"></span>
+              <span class="phone-shutter"></span>
+            </div>
+          </div>
+        </article>
+      )}
     </section>
 
     <!-- TÝM: dva sloupce jedou při scrollu jinou rychlostí (CSS scroll-driven, site.css), portréty se odkryjí kruhem -->
@@ -189,7 +214,6 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
             <p class="role">{m.role}</p>
             <p class="person-text">{m.text}</p>
             <ul class="skills" role="list">{m.skills.map((s) => <li>{s}</li>)}</ul>
-            <p class="links">{m.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
           </article>
         ))}
       </div>
@@ -281,11 +305,19 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
 
 <script>
   import { initLogo3d } from '../site-effects/logo3d';
-  import { initBgGlow } from '../site-effects/bgglow';
+  import { initSnake } from '../site-effects/snake';
+  import { initCalmAnchor } from '../site-effects/calm-anchor';
   import { isCalm, setCalm } from '../scripts/calm';
   import { MQ } from '../scripts/bp';
   try { initLogo3d(); } catch (e) { console.error('[logo3d] init selhal:', e); }
-  try { initBgGlow(); } catch (e) { console.error('[bgglow] init selhal:', e); }
+  // had až po načtení a v nečinnosti: v první obrazovce není a jeho první rasterizace nemá zdržet první vykreslení (TBT)
+  {
+    const go = () => { try { initSnake(); } catch (e) { console.error('[snake] init selhal:', e); } };
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2000 }) : setTimeout(go, 200));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  }
+  // přepnutí „Bez animací“ nechá uživatele na stejném místě (přesná kotva místo začátku sekce)
+  try { initCalmAnchor(); } catch (e) { console.error('[calm-anchor] init selhal:', e); }
 
   // content-visibility (.cv, site.css) jen na start: první vykreslení a první layout (vynucený ScrollTriggerem při
   // inicializaci efektů) jsou bez obsahu dolních sekcí → kratší dlouhé úlohy (TBT). Po načtení se .cv odebírá po jedné

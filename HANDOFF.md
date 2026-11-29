@@ -10,7 +10,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 2. přepracování podle Tonyho: hero, logo (kapka → proudy), obsah, projekty, tým, postup, redesign „geometrie z loga“, výkon | 37884c4 | 13:12 | 16:50 | ~3,5 h (agent; 8× plná brána à 14 min, ladění TBT) | __ h |
 | 3. konec loga od středu, výrazné CTA, služby hned za herem (integrace do služby 03), bez pásek, nový nadpis hera, nápis „omp Solutions“ za logem, hlavička, karta bota, dobarvení nohy kruhem, nápověda ke scrollu | 19273b8 | 16:50 | 19:05 | ~55 min (agent; 1× plná brána) | __ h |
 | 4. přesná červená ve 3D, záře v pozadí (bgglow), vzdušnější hlavička, „Bez animací“, hero bez CTA | 3362be2 | 21:10 | 21:55 | ~45 min (agent; 1× plná brána) | __ h |
-| 5. texty pro zákazníky, ne pro vývojáře (štítky přínosu místo technologií, tým bez GitHubu, bez MCDM) | (tento) | 21:55 | 22:30 | ~35 min (agent; 1× plná brána) | __ h |
+| 5. texty pro zákazníky, ne pro vývojáře (štítky přínosu místo technologií, tým bez GitHubu, bez MCDM) | 42dbe63 | 21:55 | 22:30 | ~35 min (agent; 1× plná brána) | __ h |
+| 6. „had“ v pozadí (oblá trasa až přes patičku, tlumený), plynulý přechod pozadí Ukázky, přepnutí „Bez animací“ bez skoku, karta Blendscan s telefonem, bez linek mezi sekcemi a bez odkazů v Týmu | (tento) | 22:35 | 23:45 | ~2 h (agent; 2× plná brána – 1. NEPROŠLA na TBT hada, 6× zastavená kvůli dalším úpravám) | __ h |
 
 ## Hotovo
 - **Tokeny** (`tokens.css`): barvy přesně z loga `#16171B` / `#F4F3EF` / `#FF3355` + odvozené; kontrasty v komentáři.
@@ -53,10 +54,7 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
   (F0 0,04) + odlesky prostředí + záblesk emisivity 1,3 při dosednutí → kanál R přetekl, G / B rostly. Červené díly
   jsou teď `metalness: 1` (odlesk v barvě dílu), čelo nohy černý kov + emisivní barva. Změřeno na snímku s GPU:
   čelo před #FF5B70, teď #FF3355 (stejné jako text „na míru.“). Stále jeden typ materiálu (žádný nový shader).
-- **Záře v pozadí** (`src/site-effects/bgglow.ts`, markup `[data-glow]` v `Home.astro`, styly `.glow-field` v
-  `site.css`): dvě červené záře (radiální gradient) na elipse; u každé sekce stojí na jedné straně, v přechodu
-  přeletí na druhou (dolním obloukem tam, horním zpět). V heru skryté. Šikmý pás Ukázky je poloprůhledný, aby záře
-  prosvítala. Patička má `z-index: 1` (nad vrstvou záře).
+- **Záře v pozadí** (v 6. kole nahrazena „hadem“, viz níže).
 - **Hlavička:** jazyk a přepínač animací bez rámečků, větší rozestupy, dělicí čára za navigací; přepínač = vypínač
   s textem „Bez animací“ / „Reduce motion“ (dřív „Klidný režim“ – nebylo jasné, co znamená).
 - **Hero bez tlačítka „Poptat web“** (feedback: nejdřív informace; CTA je v hlavičce a v kontaktu).
@@ -68,14 +66,46 @@ MCDM (studentská platforma na GitHubu) vyřazen; služby, Ukázka a Postup bez 
 „storyboard“, „scroll web“ (→ „web na míru“, „animace při posouvání“). Čísla v Ukázce: výkon 100/100 (brána 21:16).
 Pořád pracovní texty (`TODO text`) – finální dodá Tony.
 
-### Kandidát do starteru: bgglow
-Atmosférická záře v pozadí řízená hranicemi sekcí: fixní vrstva za obsahem, prvky obíhají po elipse, poloha
-podle scrollu mezi středy sekcí (`main > section`), smootherstep (stojí uprostřed sekce, letí v přechodu),
-dotahování 1 − e^(−6·dt); reduced / klidný režim = stojí; bez JS skrytá. Jen transform / opacity, měření sekcí
-jen při změně velikosti (ResizeObserver na `<main>`). Brána: CLS 0, TBT 80 / 60 ms, Perf 100. Nešlo složit
-z existujících efektů: `data-speed` je paralaxa prvku v toku, ne prvek pevný v okně řízený hranicemi sekcí.
-Pro starter: `data-glow` s počtem zářích, barvou (token) a tvarem dráhy v parametrech; probe (kontrast textu nad
-září, žádný pohyb v reduced).
+### 6. kolo: „had“ v pozadí (2026-11-29, Tony)
+Tony chtěl místo dvou září jednu souvislou čáru, která jede jako had zleva doprava a zpět až dolů.
+`src/site-effects/snake.ts` + `[data-snake]` v `Home.astro` (první prvek `<main>`) + `.snake` v `site.css`.
+Trasa = Catmull-Rom přes body u střídajících se krajů s pevnými pseudonáhodnými odchylkami (oblá, ne dokonale
+pravidelná), vede přes patičku (patička z-index 2 nad ním) a za ní odjede za okraj. Tlumená (průhlednost tahů
+0,025 / 0,04 / 0,075). Had leží nad pozadím sekcí (pás Ukázky z-index −2), aby ho hrana pásu neusekla.
+- **Pás Ukázky bez hrany:** `.slant::before` přesahuje sekci o `--blend` a maska ho plynule rozpustí (dřív šikmý
+  ořez s tvrdou hranou mezi `--bg` a `--bg-deep`).
+- **Blendscan = karta mobilní aplikace** (`kind: 'app'`, Tony vybral variantu „telefon přes celou šířku“): zrcadlově
+  ke kartě bota, text vlevo, stylizovaný telefon vpravo (CSS + SVG: hledáček, drátěná kostka, skenovací linka, při
+  najetí náklon a projetí linky; žádné vymyšlené UI). Řádky (`kind: 'row'`) zrušené. Zástupné výšky `.cv` přeměřené.
+- **Bez dělicích linek mezi sekcemi** (Tým, Postup); linky zůstaly jen uvnitř obsahu (seznamy v kartách, Ukázka).
+- **Tým bez odkazů na osobní weby** (Tony); apecka.com zůstává jen jako reference v projektech.
+- **„Bez animací“ bez skoku** (`src/site-effects/calm-anchor.ts`): knihovna po přepnutí vracela na začátek
+  nejbližší sekce → skok až 863 px (desktop) / 138–452 px (mobil). Teď se drží přesný prvek (kliknuté tlačítko
+  v Ukázce, nebo text u horní třetiny okna) v každém snímku, dokud se layout neusadí; změřeno 0–1 px na 6 polohách
+  desktop i mobil, oběma směry. Kotva nikdy uvnitř sticky / paralaxy (hero, karty služeb, tým, okna) – text sticky
+  karty na scroll nereaguje a korekce stránku odvezla; pojistka ukončí držení, když prvek na posun nereaguje.
+  Lenis (desktop s animacemi) po znovuvytvoření dojížděl ke starému cíli a korekce přebíjel → před korekcí
+  syntetický pointerdown prostředním tlačítkem (Lenis na něj volá `reset()`; instance knihovny není zvenku dostupná).
+
+### Kandidát do starteru: přesná kotva klidného režimu
+`motion/index.ts` kotví jen sekci (`nearestSection`). Pro starter: kotvit prvek u horní třetiny okna mimo sticky /
+paralaxu (nebo kliknuté tlačítko), držet ho po snímcích až do `settled`, Lenis resetovat přes instanci (`lenis.reset()`
+nebo `scrollTo(…, { immediate: true })`) místo syntetické události; probe: skok obsahu po přepnutí ≤ 2 px.
+
+**Výkon hada:** rozmazaná vrstva přes celou stránku v plném rozlišení = dlouhá úloha 180–620 ms kolem prvního
+vykreslení (brána: `/` TBT 706 ms, Perf 83 – NEPROŠLO; bez hada 6–95 ms). Oprava: SVG ve čtvrtinovém rozlišení
+(`LOWRES` v `snake.ts`) zvětšené `scale(4)`, blur 22 px / 4; init až po `load` v nečinnosti. Lighthouse `/`: TBT 16 / 23 /
+293 ms (výkyv stroje), brána PROŠLA (68 ms). **Pravidlo pro starter: velká rozmazaná vrstva = nízké rozlišení + zvětšení.**
+
+### Kandidát do starteru: snake
+Souvislá rozmazaná čára přes celou stránku řízená sekcemi: JS jen při změně velikosti (ResizeObserver na `<main>`)
+skládá SVG cestu (u každé sekce `main > section` u jednoho kraje s mírným obloukem do středu, mezi sekcemi
+kubické esíčko na druhý kraj). Kreslení se scrollem bez JS za běhu: zakrývací plocha v barvě pozadí s měkkým
+horním okrajem (hlava) jede `transform` v CSS animaci s `animation-timeline: scroll(root)` (rozsah z proměnných
+`--snake-from` / `--snake-to` = hlava v 62 % okna). Vrstva v `<main>` se `z-index: -1` a `overflow: clip` (nepřidá
+délku stránky). Bez podpory scroll timeline / reduced / klidný režim = celá čára stojí; bez JS nic. Nešlo složit
+z existujících efektů: `data-rule` kreslí rovnou čáru v jedné sekci. Pro starter: `data-snake` (strany, šířka,
+blur, poloha hlavy v parametrech) + probe (čára nezvětší stránku, v reduced bez pohybu).
 
 ### Portréty týmu (2026-11-29)
 `src/assets/team/antonin.png`, `simon.png` (960×960, průhledné): Real-ESRGAN x4 + GFPGAN 1.4 (podíl 0,7 / 0,6,
@@ -118,7 +148,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 4. `/en/` | 100 · 100 · 100 · 100 | 60 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
 | 5. `/` | 100 · 100 · 100 · 100 | 87 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,0 obr. | PROŠLO |
 | 5. `/en/` | 100 · 100 · 100 · 100 | 11 / 150 ms | 753 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
+| 6. `/` | 99 · 100 · 100 · 100 | 68 / 150 ms | 1535 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,4 obr. | PROŠLO |
+| 6. `/en/` | 100 · 100 · 100 · 100 | 12 / 150 ms | 753 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,6 obr. | PROŠLO |
 
+Úkol 6: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 21 varování pokrytí, brána 13 min 29 s, GPU ano.
+Po bráně jen číslo v Ukázce 100 → 99 (výsledek této brány, horší z obou stránek).
 Úkol 5: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí, brána 13 min 9 s, GPU ano.
 Úkol 4: CLS při scrollu 0, 0 chyb konzole, bez JS 0 skrytých, probe registry / cls / header / calm / fonts OK,
 invariants OK (23 varování pokrytí), doba brány 13 min 8 s, GPU ano.

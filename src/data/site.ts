@@ -21,12 +21,12 @@ const contact = {
 /**
  * Projekty z CV webů obou majitelů.
  * kind: 'scroll' = celostránkový screenshot, který se v rámečku posouvá (hover / fokus, na dotyku se scrollem);
- *       'still' = statický náhled; 'bot' = karta Discord bota; 'row' = řádek bez obrázku.
+ *       'still' = statický náhled; 'bot' = karta Discord bota; 'app' = karta mobilní aplikace (stylizovaný telefon).
  * shot: soubor v src/assets/projects/ (celostránkové screenshoty živých webů, pořídil agent 2026-11-29).
  */
 type Project = {
   name: string;
-  kind: 'scroll' | 'still' | 'bot' | 'row';
+  kind: 'scroll' | 'still' | 'bot' | 'app';
   url?: string;
   domain?: string;
   shot?: 'apecka' | 'kellman' | 'pankravata' | 'sladovna';
@@ -100,10 +100,10 @@ const cs = {
     toggle: { off: 'Vypnout animace', on: 'Zapnout animace', system: 'Animace máte vypnuté v systému' },
     // čísla z brány tohoto webu (npm run gate, screens/localhost/gate.md); aktualizovat po každém měření, jen ověřená
     metricsTitle: 'Naměřeno na tomto webu',
-    // zdroj: screens/localhost/gate.md 2026-11-29 20:53 (CZ i EN 100 · 100 · 100 · 100; 827 KB po scrollu; CLS 0) – horší z obou stránek
+    // zdroj: screens/localhost/gate.md 2026-11-29 22:43 (CZ 99 · 100 · 100 · 100, EN 100 · …; 829 KB po scrollu; CLS 0) – horší z obou stránek
     metricsSource: 'Měřeno 29. 11. 2026 na mobilu nástrojem Google Lighthouse (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
     metrics: [
-      { value: '100', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače taky 100/100.' },
+      { value: '99', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače taky 100/100.' },
       { value: '0,8', unit: 'MB', label: 'stáhne mobil za celý web až po patičku. Méně než jedna fotka z telefonu.' },
       { value: '0', unit: '', label: 'poskočení obsahu, když posouváte celou stránkou. Nic vám neuteče pod prstem.' },
     ],
@@ -123,7 +123,7 @@ const cs = {
       { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Galerie fotek a videí', 'Objednání vystoupení'], text: 'Barevný web dětského kouzelníka a baviče: programy, galerie fotek a videí a objednání vystoupení.' },
       { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Polední menu', 'Jídelní lístek'], text: 'Web restaurace v Chrudimi, kde se polední menu i jídelní lístek mění na jednom místě.' },
       { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automatizace'], text: 'Discord bot, který hlídá a automatizuje komunitu značky MADMONQ a který udržujeme dodnes.' },
-      { name: 'Blendscan', kind: 'row', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobilní aplikace', 'Serverová část v cloudu'], text: 'Aplikace pro Android pro studio rozšířené reality Blendlens, včetně serverové části.' },
+      { name: 'Blendscan', kind: 'app', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobilní aplikace', 'Serverová část v cloudu'], text: 'Aplikace pro Android pro studio rozšířené reality Blendlens, včetně serverové části.' },
       // MCDM (studentská platforma na GitHubu) vyřazena 2026-11-29: pro zákazníka slabá reference
     ] as Project[],
   },
@@ -133,8 +133,8 @@ const cs = {
     title: 'Dva lidé, *žádný prostředník.*',
     lead: 'Nejste číslo v agentuře. Píšete přímo těm, kdo váš web navrhují a staví.',
     people: [
-      { name: 'Antonín Pecka', photo: 'antonin' as const, role: 'Weby s animacemi a webové aplikace', text: 'Navrhuje a staví weby, které ožívají při posouvání, i webové aplikace na míru. Postará se o celou cestu od prvního návrhu po spuštění.', skills: ['Prezentační weby s animacemi', '3D na webu', 'Webové aplikace na míru', 'Napojení na další služby'], links: [{ label: 'apecka.com', href: 'https://apecka.com' }] },
-      { name: 'Šimon Hrdý', photo: 'simon' as const, role: 'E-shopy a doplňky pro Shoptet', text: 'Staví e-shopy a doplňky pro Shoptet, weby i webové aplikace. Hlídá, aby vše fungovalo a dobře vypadalo na počítači i v mobilu, do posledního pixelu.', skills: ['E-shopy na Shoptetu', 'Doplňky pro Shoptet', 'Weby a webové aplikace', 'Mobilní verze a přístupnost'], links: [{ label: 'simonhrdy.com', href: 'https://simonhrdy.com' }] },
+      { name: 'Antonín Pecka', photo: 'antonin' as const, role: 'Weby s animacemi a webové aplikace', text: 'Navrhuje a staví weby, které ožívají při posouvání, i webové aplikace na míru. Postará se o celou cestu od prvního návrhu po spuštění.', skills: ['Prezentační weby s animacemi', '3D na webu', 'Webové aplikace na míru', 'Napojení na další služby'] },
+      { name: 'Šimon Hrdý', photo: 'simon' as const, role: 'E-shopy a doplňky pro Shoptet', text: 'Staví e-shopy a doplňky pro Shoptet, weby i webové aplikace. Hlídá, aby vše fungovalo a dobře vypadalo na počítači i v mobilu, do posledního pixelu.', skills: ['E-shopy na Shoptetu', 'Doplňky pro Shoptet', 'Weby a webové aplikace', 'Mobilní verze a přístupnost'] },
     ],
   },
   process: {
@@ -248,7 +248,7 @@ const en: Content = {
     metricsTitle: 'Measured on this website',
     metricsSource: 'Measured on mobile on 29 Nov 2026 with Google Lighthouse (median of 3 runs), downloaded data and layout shift over a full scroll.',
     metrics: [
-      { value: '100', unit: '/100', label: 'points for speed on mobile as measured by Google. People don’t leave a fast website before it loads. Accessibility and search engine score are 100/100 too.' },
+      { value: '99', unit: '/100', label: 'points for speed on mobile as measured by Google. People don’t leave a fast website before it loads. Accessibility and search engine score are 100/100 too.' },
       { value: '0.8', unit: 'MB', label: 'downloaded on mobile for the whole website, down to the footer. Less than one phone photo.' },
       { value: '0', unit: '', label: 'content jumps while scrolling the whole page. Nothing moves away under your finger.' },
     ],
@@ -268,7 +268,7 @@ const en: Content = {
       { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Photo and video gallery', 'Show booking'], text: 'A colourful website for a children’s magician and entertainer: shows, photo and video galleries and booking.' },
       { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Daily menu', 'Food menu'], text: 'Website of a restaurant in Chrudim where the daily menu and the regular menu are updated in one place.' },
       { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automation'], text: 'A Discord bot that guards and automates the MADMONQ brand community, still maintained by us.' },
-      { name: 'Blendscan', kind: 'row', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobile app', 'Cloud server side'], text: 'Android app for the augmented reality studio Blendlens, including the server side.' },
+      { name: 'Blendscan', kind: 'app', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobile app', 'Cloud server side'], text: 'Android app for the augmented reality studio Blendlens, including the server side.' },
     ],
   },
   team: {
@@ -277,8 +277,8 @@ const en: Content = {
     title: 'Two people, *no middleman.*',
     lead: 'You are not a ticket number at an agency. You talk directly to the people who design and build your website.',
     people: [
-      { name: 'Antonín Pecka', photo: 'antonin', role: 'Animated websites and web apps', text: 'Designs and builds websites that come alive as you scroll, and custom web apps. Takes care of the whole journey from the first draft to launch.', skills: ['Animated presentation websites', '3D on the web', 'Custom web apps', 'Connecting other services'], links: [{ label: 'apecka.com', href: 'https://apecka.com' }] },
-      { name: 'Šimon Hrdý', photo: 'simon', role: 'Online stores and Shoptet add-ons', text: 'Builds online stores and add-ons for Shoptet, websites and web apps. Makes sure everything works and looks right on desktop and mobile, down to the last pixel.', skills: ['Stores on Shoptet', 'Shoptet add-ons', 'Websites and web apps', 'Mobile and accessibility'], links: [{ label: 'simonhrdy.com', href: 'https://simonhrdy.com' }] },
+      { name: 'Antonín Pecka', photo: 'antonin', role: 'Animated websites and web apps', text: 'Designs and builds websites that come alive as you scroll, and custom web apps. Takes care of the whole journey from the first draft to launch.', skills: ['Animated presentation websites', '3D on the web', 'Custom web apps', 'Connecting other services'] },
+      { name: 'Šimon Hrdý', photo: 'simon', role: 'Online stores and Shoptet add-ons', text: 'Builds online stores and add-ons for Shoptet, websites and web apps. Makes sure everything works and looks right on desktop and mobile, down to the last pixel.', skills: ['Stores on Shoptet', 'Shoptet add-ons', 'Websites and web apps', 'Mobile and accessibility'] },
     ],
   },
   process: {

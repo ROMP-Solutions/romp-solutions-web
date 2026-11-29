@@ -126,27 +126,56 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .site-header-cta { gap: 0.25rem; }
 }
 
-/* ───── záře v pozadí (src/site-effects/bgglow.ts): fixní vrstva za obsahem, dvě rozmazané červené záře obíhají po
-   elipse podle scrollu (zleva doprava a zpět u každé sekce). Radiální gradient místo filter: blur (levné, i mobil).
-   Bez JS skrytá; main (library.css) a patička leží nad ní. Jen transform / opacity z JS. */
-.glow-field { position: fixed; inset: 0; z-index: 0; display: none; overflow: hidden; pointer-events: none; opacity: 0; }
-.glow-field.glow-on { display: block; }
-.glow {
+/* ───── had v pozadí (src/site-effects/snake.ts): souvislá rozmazaná červená čára přes celou stránku i patičku.
+   Leží v <main> se z-index −1 (nad pozadím sekcí, např. šikmým pásem Ukázky se z-index −2, pod obsahem); výšku
+   (main + patička) nastavuje JS, patička má z-index 2 (nad hadem). Měkkost = 3 vrstvené tahy + blur (statická
+   vrstva, vykreslí se jednou). Odkrývání se scrollem: ořez .snake-reveal s měkkou maskou dole jede transformem
+   s hlavou, .snake-hold uvnitř stejným protipohybem stojí (2 CSS animace na scroll(root)). Bez podpory, v reduced motion
+   a klidném režimu (.motion chybí) bez animace = celá čára odkrytá. Bez JS (.snake-on chybí) nic. */
+.snake { position: absolute; top: 0; left: 0; right: 0; z-index: -1; display: none; overflow: clip; pointer-events: none; }
+.snake.snake-on { display: block; }
+.snake-reveal {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: clamp(26rem, 62vw, 60rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 51 85 / 0.34), rgb(255 51 85 / 0.2) 30%, rgb(255 51 85 / 0.08) 60%, rgb(255 51 85 / 0.02) 82%, transparent);
-  will-change: transform;
+  inset: 0;
+  overflow: clip;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28vh), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28vh), transparent);
 }
-.glow-b { width: clamp(18rem, 40vw, 38rem); opacity: 0.75; }
+.snake-hold { position: absolute; inset: 0; }
+/* čára je rozmazaná → kreslí se ve čtvrtinovém rozlišení (JS: width / height = rozměr / 4, viewBox plný) a 4× se
+   zvětší: rasterizuje se 16× méně pixelů (plné rozlišení = dlouhá úloha 180–620 ms kolem prvního vykreslení v
+   Lighthouse), blur se počítá na malé vrstvě (22 px / 4) – vypadá stejně */
+.snake-svg { position: absolute; top: 0; left: 0; overflow: visible; transform-origin: 0 0; transform: scale(4); filter: blur(5.5px); }
+.snake-svg path { stroke: var(--accent); }
+.snake-a { stroke-width: 170; opacity: 0.025; }
+.snake-b { stroke-width: 90; opacity: 0.04; }
+.snake-c { stroke-width: 34; opacity: 0.075; }
 @media (max-width: 899.98px) {
-  .glow { width: 120vw; }
-  .glow-b { width: 80vw; }
+  .snake-svg { filter: blur(3px); }
+  .snake-a { stroke-width: 80; }
+  .snake-b { stroke-width: 44; }
+  .snake-c { stroke-width: 18; }
 }
-.footer { z-index: 1; }
+@supports (animation-timeline: scroll()) {
+  .motion .snake-reveal, .motion .snake-hold {
+    will-change: transform;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+  }
+  .motion .snake-reveal { animation-name: snake-reveal; }
+  .motion .snake-hold { animation-name: snake-hold; }
+}
+@keyframes snake-reveal {
+  from { transform: translateY(calc(var(--snake-from, 0px) - var(--snake-h, 0px))); }
+  to { transform: translateY(calc(var(--snake-to, 0px) - var(--snake-h, 0px))); }
+}
+@keyframes snake-hold {
+  from { transform: translateY(calc(var(--snake-h, 0px) - var(--snake-from, 0px))); }
+  to { transform: translateY(calc(var(--snake-h, 0px) - var(--snake-to, 0px))); }
+}
+.footer { z-index: 2; }
 
 /* ───── typografie ───── */
 h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
@@ -187,37 +216,40 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .tags span, .skills li { display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; color: var(--fg); }
 /* seříznutý roh vpravo dole (ve sklonu tahu) – karty, okna projektů, formulář */
 .cut { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut) * 0.7) 100%, 0 100%); }
-/* šikmé pozadí přes celou šířku okna (sekce zůstává ve .wrap, pozadí je ::before) */
-.slant { position: relative; isolation: isolate; }
+/* tmavší pozadí sekce přes celou šířku okna (sekce zůstává ve .wrap, pozadí je ::before). Bez tvrdé hrany
+   (Tony 2026-11-29: „ať se barvy slijí a není vidět přechod“): přesahuje sekci o --blend nahoru i dolů a maska ho
+   tam plynule rozpustí do pozadí stránky; mírně šikmý sklon gradientu drží náznak šikmého tahu z loga.
+   Bez isolation: pozadí (z-index −2) leží v kontextu <main> pod hadem (z-index −1), aby ho pás neusekl. */
+.slant { position: relative; --blend: clamp(8rem, 22vh, 16rem); }
 .slant::before {
   content: '';
   position: absolute;
-  inset: 0 calc(50% - 50vw);
-  z-index: -1;
-  /* poloprůhledné, aby záře v pozadí (bgglow) prosvítala i šikmým pásem */
-  background: color-mix(in srgb, var(--bg-deep) 72%, transparent);
-  clip-path: polygon(0 var(--slope), 100% 0, 100% calc(100% - var(--slope)), 0 100%);
+  inset: calc(-1 * var(--blend)) calc(50% - 50vw);
+  z-index: -2;
+  background: var(--bg-deep);
+  -webkit-mask-image: linear-gradient(178deg, transparent, #000 calc(var(--blend) * 2), #000 calc(100% - var(--blend) * 2), transparent);
+  mask-image: linear-gradient(178deg, transparent, #000 calc(var(--blend) * 2), #000 calc(100% - var(--blend) * 2), transparent);
   pointer-events: none;
 }
 
 /* ───── výkon: sekce bez JS měření (ukázka, projekty, tým, postup, kontakt, patička) se mimo okno nevykreslují (content-visibility). První vykreslení dlouhé
    stránky a první layout vynucený ScrollTriggerem byly dlouhé úlohy (TBT). Zástupná výška ≈ skutečná výška
-   (výška obsahu bez paddingu, změřeno 2026-11-29 po redesignu: mobil 390–412 px / desktop 1280–1440 px); po prvním vykreslení si ji prohlížeč pamatuje
+   (výška obsahu bez paddingu, změřeno 2026-11-29 po kartě Blendscan: mobil 390–412 px / desktop 1280–1440 px); po prvním vykreslení si ji prohlížeč pamatuje
    (auto). Třídu .cv odebírá Home.astro po načtení po jedné sekci při nečinnosti (při první interakci hned) → celá
    stránka vykreslená, délka stálá. Pod .cv sekcemi nesmí být efekt se ScrollTriggerem (pozice ze zástupné výšky); tým a osa postupu proto
    používají CSS scroll-driven animace. Při velké změně obsahu sekce výšky přeměřit. */
 .cv { content-visibility: auto; }
 .showcase.cv { contain-intrinsic-size: auto 1240px; }
-.projects.cv { contain-intrinsic-size: auto 3070px; }
+.projects.cv { contain-intrinsic-size: auto 3340px; }
 .contact.cv { contain-intrinsic-size: auto 1600px; }
 .team.cv { contain-intrinsic-size: auto 1390px; }
 .process.cv { contain-intrinsic-size: auto 1420px; }
 .footer.cv { contain-intrinsic-size: auto 194px; }
 @media (min-width: 900px) {
   .showcase.cv { contain-intrinsic-size: auto 900px; }
-  .projects.cv { contain-intrinsic-size: auto 2350px; }
+  .projects.cv { contain-intrinsic-size: auto 2700px; }
   .contact.cv { contain-intrinsic-size: auto 840px; }
-  .team.cv { contain-intrinsic-size: auto 1060px; }
+  .team.cv { contain-intrinsic-size: auto 1020px; }
   .process.cv { contain-intrinsic-size: auto 600px; }
   .footer.cv { contain-intrinsic-size: auto 124px; }
 }
@@ -393,9 +425,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 /* celá karta je odkaz: roztažený ::after nad oknem i textem */
 .work-link { color: inherit; text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat; transition: background-size 0.35s; }
 .work-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.work:hover .work-link, .row:hover .work-link, .work-link:focus-visible { background-size: 100% 2px; }
+.work:hover .work-link, .work-link:focus-visible { background-size: 100% 2px; }
 .work-link:focus-visible { outline: none; }
-.work:has(.work-link:focus-visible) .work-meta, .row:has(.work-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+.work:has(.work-link:focus-visible) .work-meta { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* karta Discord bota (MADMONQ): na šikmém pásu; Discord vzhled karty zůstává (avatar se zeleným stavem online) */
 /* celá karta na plném pozadí se seříznutým rohem (jako okna projektů); text uvnitř nepřeteče */
@@ -418,22 +450,55 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .motion .work-bot:hover .dc-dot::after { animation: dc-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
 @keyframes dc-ping { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
 
-.rows { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; }
-.row { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; padding: 1.25rem 0.75rem; border-top: 1px solid var(--line); transition: background 0.3s; }
-.row:last-child { border-bottom: 1px solid var(--line); }
-.row:hover { background: var(--surface); }
-.row h3 { font-size: var(--t-md); }
-.row > p:not(.tags) { color: var(--muted); }
-.row-domain { font-size: var(--t-sm); color: var(--muted); }
+/* karta mobilní aplikace (Blendscan): zrcadlově ke kartě bota, text vlevo, stylizovaný telefon vpravo.
+   Telefon je jen motiv AR skenování (hledáček, drátěná kostka v červené, skenovací linka); při najetí se nakloní
+   a linka projede displej (jen .motion, transform). */
+.work-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
+.work-app .work-meta p:not(.tags) { max-width: 46ch; }
+.app-domain { margin-top: 1rem; font-size: var(--t-sm); color: var(--muted); }
+.phone { justify-self: center; width: min(13rem, 60vw); aspect-ratio: 9 / 18.5; padding: 0.55rem; border-radius: 2.1rem; background: #2b2d31; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  /* jemná mřížka (prostor kamery) na tmavém displeji */
+  background:
+    linear-gradient(rgba(244, 243, 239, 0.05) 1px, transparent 1px) 0 0 / 100% 1.6rem,
+    linear-gradient(90deg, rgba(244, 243, 239, 0.05) 1px, transparent 1px) 0 0 / 1.6rem 100%,
+    radial-gradient(120% 80% at 50% 45%, #22242a, #121316);
+}
+.phone-notch { position: absolute; top: 0.6rem; left: 50%; width: 4.2rem; height: 1.1rem; border-radius: 999px; background: #0b0c0e; translate: -50% 0; }
+/* hledáček: čtyři rohy (gradienty v rozích) */
+.phone-finder {
+  position: absolute;
+  inset: 26% 14%;
+  --c: rgba(244, 243, 239, 0.75);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / 1.4rem 2px, linear-gradient(var(--c), var(--c)) 0 0 / 2px 1.4rem,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 1.4rem 2px, linear-gradient(var(--c), var(--c)) 100% 0 / 2px 1.4rem,
+    linear-gradient(var(--c), var(--c)) 0 100% / 1.4rem 2px, linear-gradient(var(--c), var(--c)) 0 100% / 2px 1.4rem,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 1.4rem 2px, linear-gradient(var(--c), var(--c)) 100% 100% / 2px 1.4rem;
+  background-repeat: no-repeat;
+}
+.phone-cube { position: absolute; top: 34%; left: 50%; width: 46%; translate: -50% 0; stroke: var(--accent); stroke-width: 2.5; }
+.phone-cube-back { stroke-dasharray: 4 4; opacity: 0.55; }
+.phone-scan { position: absolute; left: 10%; right: 10%; top: 30%; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); box-shadow: 0 0 14px 2px rgb(255 51 85 / 0.45); }
+.phone-shutter { position: absolute; bottom: 1.2rem; left: 50%; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 3px solid rgba(244, 243, 239, 0.8); translate: -50% 0; }
+.phone-shutter::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--fg); }
+.motion .work-app:hover .phone { transform: rotate(2deg) translateY(-6px); }
+.motion .work-app:hover .phone-scan { animation: phone-scan 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+@keyframes phone-scan { from { transform: translateY(0); } to { transform: translateY(13rem); } }
 @media (max-width: 899.98px) {
   .works { grid-template-columns: 1fr; }
   .work:nth-child(even) { margin-top: 0; }
   .work-bot { grid-template-columns: 1fr; background: var(--surface); }
-  .row { grid-template-columns: 1fr; gap: 0.5rem; padding-inline: 0; }
+  .work-app { grid-template-columns: 1fr; }
+  .work-app .phone { order: -1; width: min(11rem, 50vw); }
 }
 
 /* ───── tým: portréty v kruhu, sloupce jedou jinou rychlostí (data-speed) ───── */
-.team { padding-block: clamp(4rem, 10vw, 8rem) clamp(5rem, 12vw, 10rem); border-top: 1px solid var(--line); position: relative; isolation: isolate; }
+.team { padding-block: clamp(4rem, 10vw, 8rem) clamp(5rem, 12vw, 10rem); position: relative; isolation: isolate; }
 /* jediná červená v sekci: velmi měkká záře přes celou šířku okna, portréty samy jsou bez akcentu */
 .team::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none;
   background: radial-gradient(70% 55% at 60% 45%, rgb(255 51 85 / 0.06), transparent 75%); }
@@ -446,8 +511,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .person .role { margin-top: 0.5rem; color: var(--accent); font-weight: 600; }
 .person-text { max-width: 44ch; margin-top: 1rem; font-size: var(--t-md); color: var(--muted); }
 .skills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0 0; padding: 0; }
-.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 @media (max-width: 899.98px) {
   .people { grid-template-columns: 1fr; }
   .person:nth-child(2) { margin-top: 0; }
@@ -472,7 +535,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 
 /* ───── postup: časová osa (bez sticky). Desktop 4 sloupce, nahoře osa s body ve tvaru tahu, červená linka se
    narýsuje scrollem (data-rule); mobil: osa svisle vlevo (statická), kroky pod sebou ───── */
-.process { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+/* sekce bez dělicích linek (Tony 2026-11-29): oddělení nese mezera, nadpis s odznakem a pozadí */
+.process { padding-block: clamp(4rem, 10vw, 8rem); }
 .timeline { position: relative; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .timeline-axis { position: absolute; top: 0.55rem; left: 0; right: 0; height: 2px; background: var(--line); }
 .timeline-line { width: 100%; height: 100%; background: var(--accent); transform-origin: left; }
