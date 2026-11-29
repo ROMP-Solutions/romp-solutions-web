@@ -1,0 +1,73 @@
+---
+// Knihovna (npm run starter:update ho přepíše): hlava stránky, písma z src/config/fonts.ts (patří webu),
+// hlavička z SiteHeader.astro (šablona webu), styly: tokens.css (web) → library.css (knihovna) → site.css (web).
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/tokens.css';
+import '../styles/library.css';
+import '../styles/site.css';
+import { withBase } from '../lib/url';
+import { face, fallbackFace } from '../lib/fonts';
+import { FONTS, FALLBACKS, PRELOAD } from '../config/fonts';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  /** absolutní nebo z public/ (např. 'og.jpg'); bez něj se og:image nevypisuje */
+  ogImage?: string;
+  /** testovací stránky (fixtures): noindex, mimo sitemapu */
+  noindex?: boolean;
+  /** text přepínače klidného režimu v hlavičce */
+  calmLabel?: string;
+}
+const { title, description, lang = 'cs', ogImage, noindex = false, calmLabel } = Astro.props;
+const abs = (path: string) => new URL(withBase(path), Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const fontFaces = [...FONTS.map(face), ...FALLBACKS.map((f) => fallbackFace(f, FONTS))].join('\n');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={/^https?:/.test(ogImage) ? ogImage : abs(ogImage)} />}
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <!-- písmo hera (LCP) -->
+    {PRELOAD.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <style is:global set:html={fontFaces}></style>
+    <!-- skrýt intro prvky ještě před prvním vykreslením (jen pokud se bude animovat) -->
+    <script is:inline>
+      // klidný režim (scripts/calm.ts): uložený stav ještě před prvním vykreslením; calm = jako reduced motion
+      (function () {
+        var calm = false;
+        try { calm = localStorage.getItem('motion') === 'calm'; } catch (e) {}
+        if (calm) document.documentElement.dataset.motion = 'calm';
+        if (!calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      })();
+    </script>
+  </head>
+  <body>
+    <SiteHeader calmLabel={calmLabel}><slot name="logo" slot="logo" /><slot name="nav" slot="nav" /><slot name="cta" slot="cta" /></SiteHeader>
+    <slot />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      import { initCore } from '../scripts/core';
+      import { initChrome, initLangSwitch, restoreHash } from '../scripts/chrome';
+      import { initCalmToggle } from '../scripts/calm';
+      // každá vrstva zvlášť: chyba jedné nezastaví ostatní (efekty uvnitř initMotion izoluje runEffect)
+      const layers: [string, () => void][] = [
+        ['chrome', initChrome], ['lang-switch', initLangSwitch], ['calm', initCalmToggle], ['motion', initMotion], ['core', initCore], ['restore-hash', restoreHash],
+      ];
+      for (const [name, init] of layers) {
+        try { init(); } catch (e) { console.error(`[init] „${name}“ selhalo:`, e); }
+      }
+    </script>
+  </body>
+</html>

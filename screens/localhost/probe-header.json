@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29T11:02:45.256Z",
+  "runs": {
+    " desktop 1440×900": {
+      "steps": 5,
+      "worst": null,
+      "over5Stuck": [],
+      "passingUnderInfo": 0,
+      "core3dMaxPctOfHeader": 0,
+      "errors": []
+    },
+    " mobil 390×844": {
+      "steps": 6,
+      "worst": null,
+      "over5Stuck": [],
+      "passingUnderInfo": 3,
+      "core3dMaxPctOfHeader": 0,
+      "errors": []
+    },
+    " mobil 360×740": {
+      "steps": 6,
+      "worst": null,
+      "over5Stuck": [],
+      "passingUnderInfo": 3,
+      "core3dMaxPctOfHeader": 0,
+      "errors": []
+    }
+  },
+  "fails": []
+}

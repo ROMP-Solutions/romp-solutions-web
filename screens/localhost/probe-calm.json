@@ -1,0 +1,220 @@
+{
+  "date": "2026-11-29T11:02:54.706Z",
+  "pages": {
+    "/ desktop": {
+      "start": {
+        "triggers": 0,
+        "pinSpacers": 0,
+        "height": 2005,
+        "screens": 2.23
+      },
+      "cycles": [
+        {
+          "on": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 2005,
+            "screens": 2.23,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": true,
+            "pressed": "true",
+            "motionClass": false
+          },
+          "off": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 2005,
+            "screens": 2.23,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": false,
+            "pressed": "false",
+            "motionClass": true,
+            "startsMaxDiff": 0
+          }
+        },
+        {
+          "on": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 2005,
+            "screens": 2.23,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": true,
+            "pressed": "true",
+            "motionClass": false
+          },
+          "off": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 2005,
+            "screens": 2.23,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": false,
+            "pressed": "false",
+            "motionClass": true,
+            "startsMaxDiff": 0
+          }
+        },
+        {
+          "on": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 2005,
+            "screens": 2.23,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": true,
+            "pressed": "true",
+            "motionClass": false
+          },
+          "off": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 2005,
+            "screens": 2.23,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": false,
+            "pressed": "false",
+            "motionClass": true,
+            "startsMaxDiff": 0
+          }
+        }
+      ],
+      "reload": {
+        "calm": true,
+        "motion": false,
+        "triggers": 0
+      },
+      "errors": []
+    },
+    "/ mobile": {
+      "start": {
+        "triggers": 0,
+        "pinSpacers": 0,
+        "height": 1904,
+        "screens": 2.26
+      },
+      "cycles": [
+        {
+          "on": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 1904,
+            "screens": 2.26,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": true,
+            "pressed": "true",
+            "motionClass": false
+          },
+          "off": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 1904,
+            "screens": 2.26,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": false,
+            "pressed": "false",
+            "motionClass": true,
+            "startsMaxDiff": 0
+          }
+        },
+        {
+          "on": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 1904,
+            "screens": 2.26,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": true,
+            "pressed": "true",
+            "motionClass": false
+          },
+          "off": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 1904,
+            "screens": 2.26,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": false,
+            "pressed": "false",
+            "motionClass": true,
+            "startsMaxDiff": 0
+          }
+        },
+        {
+          "on": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 1904,
+            "screens": 2.26,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": true,
+            "pressed": "true",
+            "motionClass": false
+          },
+          "off": {
+            "triggers": 0,
+            "pinSpacers": 0,
+            "height": 1904,
+            "screens": 2.26,
+            "section": "nabidka",
+            "drift": 0,
+            "calm": false,
+            "pressed": "false",
+            "motionClass": true,
+            "startsMaxDiff": 0
+          }
+        }
+      ],
+      "reload": {
+        "calm": true,
+        "motion": false,
+        "triggers": 0
+      },
+      "errors": []
+    }
+  },
+  "system": {
+    "pressed": "true",
+    "disabled": true,
+    "title": "Zapnuto systémem: omezení pohybu je nastavené v zařízení.",
+    "desc": "Zapnuto systémem: omezení pohybu je nastavené v zařízení.",
+    "hidden": false
+  },
+  "nojs": {
+    "hidden": true,
+    "display": "none",
+    "cta": true
+  },
+  "button desktop": {
+    "w": 110,
+    "h": 44,
+    "focused": true,
+    "ring": {
+      "style": "solid",
+      "width": "3px",
+      "fv": true
+    }
+  },
+  "button mobile": {
+    "w": 110,
+    "h": 44,
+    "focused": true,
+    "ring": {
+      "style": "solid",
+      "width": "3px",
+      "fv": true
+    }
+  },
+  "fails": []
+}

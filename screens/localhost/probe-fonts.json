@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29T11:03:31.948Z",
+  "delayMs": 3000,
+  "label": "",
+  "runs": {
+    " desktop": {
+      "clsLoadReference": 0,
+      "clsLoadSlowFont": 0.0242,
+      "slowShifts": [
+        {
+          "v": 0.0242,
+          "t": 4202,
+          "src": [
+            "H1"
+          ]
+        }
+      ],
+      "fontsReadyMs": {
+        "reference": 87,
+        "slow": 4210
+      },
+      "fontRequestsDelayed": 2,
+      "triggers": 0,
+      "startsBeforeVsAfterFontsMaxPx": 0,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    },
+    " mobile": {
+      "clsLoadReference": 0,
+      "clsLoadSlowFont": 0.0062,
+      "slowShifts": [
+        {
+          "v": 0.0062,
+          "t": 3476,
+          "src": [
+            "H1",
+            "P.hero-lead"
+          ]
+        }
+      ],
+      "fontsReadyMs": {
+        "reference": 74,
+        "slow": 3483
+      },
+      "fontRequestsDelayed": 2,
+      "triggers": 0,
+      "startsBeforeVsAfterFontsMaxPx": 0,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    }
+  },
+  "ok": true,
+  "fails": []
+}

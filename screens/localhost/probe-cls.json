@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-29T11:02:38.167Z",
+  "step": 40,
+  "limit": 0.01,
+  "pages": {
+    " desktop": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [],
+      "errors": []
+    },
+    " mobile": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [],
+      "errors": []
+    }
+  },
+  "ok": true,
+  "fails": []
+}

@@ -1,0 +1,43 @@
+/* Styly webu (patří webu, starter:update na ně nesahá). Knihovna je v library.css, tokeny v tokens.css. */
+
+/* hlavička (components/SiteHeader.astro): fixed vpravo nahoře, bez vlivu na layout; výška + 8 px = --header-h */
+.site-header {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.site-header-cta:empty { display: none; }
+.site-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* úvodní stránka (templates/site/index.astro) */
+.hero { min-height: min(100svh, 56rem); display: flex; flex-direction: column; justify-content: flex-end; padding-block: calc(var(--header-h) + 2rem) 4rem; }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: var(--t-hero); line-height: 0.95; max-width: 12ch; }
+.hero-lead { max-width: 42ch; margin-top: 1.25rem; font-size: var(--t-md); color: var(--muted); }
+.hero-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; color: var(--accent); font-weight: 600; }
+.section { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+.section h2 { font-family: var(--display); font-weight: 800; font-size: var(--t-xl); margin-bottom: 1rem; }
+.hero-points { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 2rem; color: var(--muted); }
+.hero-points b { display: block; color: var(--fg); }
+.section-lead { max-width: 60ch; color: var(--muted); }
+.section-items { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
+.section-items h3 { font-family: var(--display); font-weight: 700; font-size: var(--t-lg); margin-bottom: 0.5rem; }
+.section-items p { color: var(--muted); }
+.contact { display: grid; gap: 0.5rem; margin: 1.5rem 0 0; }
+.contact div { display: flex; gap: 1rem; }
+.contact dt { min-width: 9rem; color: var(--muted); }
+.contact dd { margin: 0; }

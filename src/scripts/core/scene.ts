@@ -1,0 +1,263 @@
+import {
+  ACESFilmicToneMapping,
+  Color,
+  Mesh,
+  MeshPhysicalMaterial,
+  PerspectiveCamera,
+  PMREMGenerator,
+  PointLight,
+  Scene,
+  SphereGeometry,
+  Vector3,
+  WebGLRenderer,
+  MathUtils,
+} from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import type { MaterialPreset } from '../motion/schema';
+import { getShape } from './shapes';
+import type { ShapeSpec, Target } from './anchors';
+
+/**
+ * Three.js scéna 3D jádra. Běží ve workeru (worker.ts) na OffscreenCanvas, takže parse three.js, kontext,
+ * kompilace shaderů, PMREM i výpočet tvarů neblokují hlavní vlákno. Stav (cíl kotvy, scroll, myš, velikost)
+ * posílá index.ts zprávou 'state'.
+ *
+ * Tvary: registr shapes.ts, všechny ze stejné SphereGeometry (stejný počet vrcholů) → morph = lineární mix pozic.
+ * Vlastní tvar webu se registruje v shapes.ts (počítá se tady ve workeru, registrace v jiném modulu by sem nedošla).
+ * Materiály: předvolby CORE.materials (glass | chrome | matte), barva = --core-color webu; mezi kotvami se čísla
+ * prolínají. Funkce shaderu (transmission, clearcoat) se určí jednou ze všech materiálů na stránce, aby se program
+ * během scrollu nepřekompiloval; na mobilu se transmission nezapne vůbec (transmissionMobile, výchozí 0 →
+ * žádný transmission render target; sklo = clearcoat + opacity + prostředí).
+ * Příklad mimo výchozí: iridescentní sklo s barevnými světly z CV (iridescence 1, iridescenceIOR 1.8,
+ * iridescenceThicknessRange [100, 1400], světla 0x6f8cff a 0xff8fd0) – jako vlastní předvolba webu.
+ *
+ * Kreslí se JEN PŘI ZMĚNĚ (nový stav, dojezd lerpu); bez samovolné rotace – otáčení je navázané na scroll,
+ * myš jen na desktopu (posílá ji index.ts). Pauza při skrytém tabu. DPR max. 1.5 mobil / 2 desktop.
+ */
+
+export type SceneApi = { message: (m: Msg) => void };
+type Init = { canvas: OffscreenCanvas; shapes: ShapeSpec[]; presets: MaterialPreset[]; color: string; poster: boolean };
+type StateMsg = { type: 'state'; t: Target; yaw: number; mx: number; my: number; mobile: boolean; w: number; h: number; dpr: number; visible: boolean };
+type Msg = StateMsg | { type: 'info'; id: number };
+
+const SEGMENTS = { desktop: 140, mobile: 96 };
+const DPR = { desktop: 2, mobile: 1.5 };
+const LERP_PER_FRAME = 0.08; // při 60 fps; přes delta time: k = 1 − 0.92^(dt·60)
+/** otáčení podle scrollu: rad na výšku okna; myš max. 0.5 / 0.3 rad */
+const YAW_PER_SCREEN = 0.6;
+/** pod tímto rozdílem je lerp „doma“ a smyčka se zastaví */
+const EPS = 1e-4;
+
+const raf: (cb: (t: number) => void) => number = typeof requestAnimationFrame === 'function'
+  ? (cb) => requestAnimationFrame(cb)
+  : (cb) => setTimeout(() => cb(performance.now()), 16) as unknown as number;
+const caf = (id: number) => (typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame(id) : clearTimeout(id));
+
+/** Tvary k jedné hustotě sítě: počítají se, až jsou potřeba (ve workeru nevadí, že synchronně). */
+class Shapes {
+  private cache: (Float32Array | null)[];
+  constructor(private base: Float32Array, private specs: ShapeSpec[]) { this.cache = specs.map(() => null); }
+  need(k: number) {
+    if (!this.cache[k]) {
+      const out = new Float32Array(this.base.length);
+      getShape(this.specs[k].name)(this.specs[k].params, this.base, out, 0, this.base.length);
+      this.cache[k] = out;
+    }
+    return this.cache[k]!;
+  }
+  /** zbylé tvary po jednom v dalších taskách (aby byl další přechod hned po ruce) */
+  warm() {
+    const k = this.cache.findIndex((c) => !c);
+    if (k >= 0) { this.need(k); setTimeout(() => this.warm(), 0); }
+  }
+}
+
+export async function startScene(init: Init, post: (m: unknown) => void): Promise<SceneApi> {
+  const { canvas, shapes, presets, poster } = init;
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !poster });
+  renderer.toneMapping = ACESFilmicToneMapping;
+
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(35, 1, 0.1, 100);
+  camera.position.set(0, 0, 8);
+
+  let s: StateMsg | null = null;
+  const white = new Color('#ffffff');
+  const base = (() => { try { return new Color(init.color); } catch { return new Color('#ffffff'); } })();
+  // funkce shaderu ze všech materiálů na stránce (bez přepínání programu za scrollu)
+  const features = (mobile: boolean) => ({
+    transmission: !mobile && presets.some((p) => p.transmission > 0),
+    clearcoat: presets.some((p) => (mobile ? p.clearcoatMobile : p.clearcoat) > 0),
+  });
+  let feat = features(false);
+  const material = new MeshPhysicalMaterial({ color: 0xffffff, transparent: true });
+  const mesh = new Mesh(undefined, material);
+  scene.add(mesh);
+
+  const key = new PointLight(0xffffff, 40, 20);
+  key.position.set(-4, 2, 4);
+  const fill = new PointLight(0xffffff, 25, 20);
+  fill.position.set(4, -2, 3);
+  scene.add(key, fill);
+
+  /** materiál pro prolnutí a → b (t 0..1); transmission jen desktop, se spodní mezí kvůli stabilnímu programu */
+  function applyMaterial(a: number, b: number, t: number, opacity: number, mobile: boolean) {
+    const A = presets[a] ?? presets[0], B = presets[b] ?? presets[0];
+    const mix = (k: keyof MaterialPreset) => (A[k] as number) + ((B[k] as number) - (A[k] as number)) * t;
+    material.roughness = mix('roughness');
+    material.metalness = mix('metalness');
+    material.ior = mix('ior');
+    material.thickness = mix('thickness');
+    material.envMapIntensity = mix('envMapIntensity');
+    material.transmission = feat.transmission ? Math.max(1e-4, mix('transmission')) : 0;
+    material.clearcoat = feat.clearcoat ? Math.max(1e-4, mobile ? mix('clearcoatMobile') : mix('clearcoat')) : 0;
+    material.clearcoatRoughness = 0.05;
+    material.opacity = opacity * (mobile ? mix('opacityMobile') : mix('opacity'));
+    material.color.copy(white).lerp(base, mix('tint'));
+    key.intensity = mix('keyLight');
+    fill.intensity = mix('fillLight');
+  }
+
+  // geometrie podle zařízení (desktop 140, mobil 96 segmentů); při změně breakpointu se přestaví
+  let segments = 0;
+  let job: Shapes | null = null;
+  let shapeKey = '';
+  function build(seg: number) {
+    const geo = new SphereGeometry(1, seg, seg);
+    job = new Shapes(geo.attributes.position.array.slice() as Float32Array, shapes);
+    mesh.geometry.dispose();
+    mesh.geometry = geo;
+    segments = seg;
+    shapeKey = '';
+  }
+
+  /** tvar přímo podle scrollu; normály jen při změně */
+  function setShape(a: number, b: number, t: number) {
+    const k = `${segments}:${a}:${b}:${t.toFixed(3)}`;
+    if (k === shapeKey) return false;
+    shapeKey = k;
+    const A = job!.need(a), B = job!.need(b);
+    const pos = mesh.geometry.attributes.position;
+    const P = pos.array as Float32Array;
+    for (let i = 0; i < P.length; i++) P[i] = A[i] + (B[i] - A[i]) * t;
+    pos.needsUpdate = true;
+    mesh.geometry.computeVertexNormals();
+    mesh.geometry.computeBoundingSphere();
+    return true;
+  }
+
+  // osvětlení prostředí (PMREM) – ve workeru, hlavní vlákno to nevidí
+  const pmrem = new PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  pmrem.dispose();
+  room.dispose();
+
+  let halfW = 1, halfH = 1, size = '';
+  function resize(st: StateMsg) {
+    const k = `${st.w}x${st.h}@${st.dpr}:${st.mobile}`;
+    if (k === size) return;
+    size = k;
+    renderer.setPixelRatio(Math.min(st.dpr, st.mobile ? DPR.mobile : DPR.desktop));
+    renderer.setSize(st.w, st.h, false);
+    camera.aspect = st.w / st.h;
+    camera.updateProjectionMatrix();
+    halfH = Math.tan(MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+    halfW = halfH * camera.aspect;
+  }
+
+  let cur: { x: number; y: number; s: number; o: number; mx: number; my: number; yaw: number } | null = null;
+  let last = -1;
+  let loop = 0;
+  let frames = 0;
+  let compiled = false;
+
+  function frame(now: number) {
+    loop = 0;
+    if (!s || !s.visible) return;
+    const st = s;
+    const dt = last < 0 ? 0 : Math.min(0.1, (now - last) / 1000);
+    last = now;
+
+    const f = features(st.mobile);
+    if (f.transmission !== feat.transmission || f.clearcoat !== feat.clearcoat) feat = f; // jen změna breakpointu
+    const seg = st.mobile ? SEGMENTS.mobile : SEGMENTS.desktop;
+    if (seg !== segments) build(seg);
+    resize(st);
+
+    const t = st.t;
+    const goal = { x: t.x, y: t.y, s: t.s, o: t.o, mx: st.mx, my: st.my, yaw: st.yaw * YAW_PER_SCREEN };
+    if (!cur) cur = { ...goal };
+    const k = 1 - Math.pow(1 - LERP_PER_FRAME, dt * 60);
+    let moving = false;
+    for (const p of Object.keys(goal) as (keyof typeof goal)[]) {
+      const d = goal[p] - cur[p];
+      if (Math.abs(d) > EPS) { cur[p] += d * k; moving = true; } else cur[p] = goal[p];
+    }
+
+    const shapeChanged = setShape(t.shapeA, t.shapeB, t.morph);
+    mesh.position.set(cur.x * halfW, cur.y * halfH, 0);
+    mesh.scale.setScalar(cur.s);
+    mesh.rotation.y = -0.45 + cur.yaw + cur.mx * 0.5;
+    mesh.rotation.x = 0.15 + cur.my * 0.3;
+    applyMaterial(t.matA, t.matB, t.mt, cur.o, st.mobile);
+
+    // kreslit jen viditelný objekt; smyčka jede jen dokud se něco mění
+    if (material.opacity > 0.002 || shapeChanged || frames === 0) {
+      renderer.render(scene, camera);
+      if (frames++ === 0) post({ type: 'frame' });
+    }
+    if (moving) loop = raf(frame);
+  }
+  const wake = () => { if (!loop && compiled && s?.visible) { last = performance.now(); loop = raf(frame); } };
+
+  function info(id: number) {
+    const P = mesh.geometry.attributes.position.array as Float32Array;
+    let nan = false;
+    for (let i = 0; i < P.length; i++) if (!Number.isFinite(P[i])) { nan = true; break; }
+    const st = s!;
+    const t = st.t;
+    // promítnutý obdélník objektu: bounding sphere × scale → obrazovka (CSS px)
+    const bs = mesh.geometry.boundingSphere!;
+    const v = new Vector3().copy(bs.center).multiplyScalar(mesh.scale.x).add(mesh.position).project(camera);
+    const r = bs.radius * mesh.scale.x;
+    const dist = camera.position.z - mesh.position.z;
+    const rPx = (r / (Math.tan(MathUtils.degToRad(camera.fov / 2)) * dist)) * (st.h / 2);
+    const cx = (v.x + 1) / 2 * st.w, cy = (1 - v.y) / 2 * st.h;
+    // skutečný obdélník siluety: všechny vrcholy přes matrixWorld → obrazovka (pro kontrolu překryvu textu, b6)
+    mesh.updateMatrixWorld();
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < P.length; i += 3) {
+      v.set(P[i], P[i + 1], P[i + 2]).applyMatrix4(mesh.matrixWorld).project(camera);
+      const sx = (v.x + 1) / 2 * st.w, sy = (1 - v.y) / 2 * st.h;
+      if (sx < x0) x0 = sx; if (sx > x1) x1 = sx; if (sy < y0) y0 = sy; if (sy > y1) y1 = sy;
+    }
+    post({ type: 'info', id, info: {
+      frames, vertexCount: P.length / 3, nan, shapeA: t.shapeA, shapeB: t.shapeB, morph: +t.morph.toFixed(3),
+      shapes: shapes.map((x) => x.name), mobile: st.mobile,
+      dpr: renderer.getPixelRatio(), opacity: +material.opacity.toFixed(3), moving: !!loop,
+      material: { roughness: +material.roughness.toFixed(3), metalness: +material.metalness.toFixed(3), transmission: material.transmission, clearcoat: +material.clearcoat.toFixed(3) },
+      textures: renderer.info.memory.textures, size: size, rect: { x: cx - rPx, y: cy - rPx, w: 2 * rPx, h: 2 * rPx }, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
+    } });
+  }
+
+  return {
+    message(m) {
+      if (m.type === 'info') { info(m.id); return; }
+      const first = !s;
+      s = m;
+      if (!m.visible) { if (loop) caf(loop); loop = 0; return; }
+      if (first) {
+        // první stav: geometrie a tvary pro aktuální kotvu, kompilace bez blokování, pak první snímek
+        feat = features(m.mobile);
+        build(m.mobile ? SEGMENTS.mobile : SEGMENTS.desktop);
+        resize(m);
+        setShape(m.t.shapeA, m.t.shapeB, m.t.morph);
+        applyMaterial(m.t.matA, m.t.matB, m.t.mt, m.t.o, m.mobile);
+        renderer.compileAsync(scene, camera).then(() => { compiled = true; wake(); job?.warm(); });
+        return;
+      }
+      wake();
+    },
+  };
+}
