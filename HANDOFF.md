@@ -11,9 +11,16 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 3. konec loga od středu, výrazné CTA, služby hned za herem (integrace do služby 03), bez pásek, nový nadpis hera, nápis „omp Solutions“ za logem, hlavička, karta bota, dobarvení nohy kruhem, nápověda ke scrollu | 19273b8 | 16:50 | 19:05 | ~55 min (agent; 1× plná brána) | __ h |
 | 4. přesná červená ve 3D, záře v pozadí (bgglow), vzdušnější hlavička, „Bez animací“, hero bez CTA | 3362be2 | 21:10 | 21:55 | ~45 min (agent; 1× plná brána) | __ h |
 | 5. texty pro zákazníky, ne pro vývojáře (štítky přínosu místo technologií, tým bez GitHubu, bez MCDM) | 42dbe63 | 21:55 | 22:30 | ~35 min (agent; 1× plná brána) | __ h |
-| 6. „had“ v pozadí (oblá trasa až přes patičku, tlumený), plynulý přechod pozadí Ukázky, přepnutí „Bez animací“ bez skoku, karta Blendscan s telefonem, bez linek mezi sekcemi a bez odkazů v Týmu | (tento) | 22:35 | 23:45 | ~2 h (agent; 2× plná brána – 1. NEPROŠLA na TBT hada, 6× zastavená kvůli dalším úpravám) | __ h |
+| 6. „had“ v pozadí (oblá trasa až přes patičku, tlumený), plynulý přechod pozadí Ukázky, přepnutí „Bez animací“ bez skoku, karta Blendscan s telefonem, bez linek mezi sekcemi a bez odkazů v Týmu | 6ba59da | 22:35 | 23:45 | ~2 h (agent; 2× plná brána – 1. NEPROŠLA na TBT hada, 6× zastavená kvůli dalším úpravám) | __ h |
+| 7. projekty v opačném pořadí (Blendscan, MADMONQ, weby od Sladovny po apecka.com) | (tento) | 23:05 | 23:40 | ~35 min (agent; 2× plná brána – 1. NEPROŠLA na pokrytí okna /en/ desktop 28,7 %) | __ h |
 
 ## Hotovo
+### 7. kolo: projekty v opačném pořadí (2026-11-30, Tony)
+Pořadí v `site.ts` (CZ i EN) obrácené a v `Home.astro` nahoře karta aplikace (Blendscan), pak bot (MADMONQ),
+pak mřížka webů (U Sladovny, Pan Kravata, Kellman, apecka.com). Mezery v `site.css` prohozené podle nového pořadí.
+Karta aplikace má text zarovnaný nahoru (`align-items: start`): s centrovaným textem byla na `/en/` desktop v 6,0 obr.
+vidět jen plná plocha karty → pokrytí okna 28,7 % (chyba); teď 34,9 %.
+
 - **Tokeny** (`tokens.css`): barvy přesně z loga `#16171B` / `#F4F3EF` / `#FF3355` + odvozené; kontrasty v komentáři.
 - **Písma** (`src/config/fonts.ts`): Bricolage Grotesque Variable (nadpisy), Instrument Sans Variable (text), záložní metriky Capsize.
 - **Obsah** (`src/data/site.ts`, `content.cs` / `content.en`): PRACOVNÍ texty z CV webů obou majitelů, označené `TODO text`.
@@ -150,7 +157,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 5. `/en/` | 100 · 100 · 100 · 100 | 11 / 150 ms | 753 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
 | 6. `/` | 99 · 100 · 100 · 100 | 68 / 150 ms | 1535 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,4 obr. | PROŠLO |
 | 6. `/en/` | 100 · 100 · 100 · 100 | 12 / 150 ms | 753 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,6 obr. | PROŠLO |
+| 7. `/` | 99 · 100 · 100 · 100 | 75 / 150 ms | 754 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,4 obr. | PROŠLO |
+| 7. `/en/` | 99 · 100 · 100 · 100 | 101 / 150 ms | 753 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,6 obr. | PROŠLO |
 
+Úkol 7: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 22 varování pokrytí (min / desktop 40,2 %,
+/en/ desktop 34,9 %), brána 13 min 30 s, GPU ano. Ukázka beze změny (99 = horší z obou stránek).
 Úkol 6: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 21 varování pokrytí, brána 13 min 29 s, GPU ano.
 Po bráně jen číslo v Ukázce 100 → 99 (výsledek této brány, horší z obou stránek).
 Úkol 5: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí, brána 13 min 9 s, GPU ano.

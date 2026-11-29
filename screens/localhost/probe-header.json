@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-29T22:37:16.221Z",
+  "date": "2026-11-29T23:30:38.157Z",
   "runs": {
     " desktop 1440×900": {
       "steps": 50,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 68,
+      "passingUnderInfo": 60,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
@@ -13,7 +13,7 @@
       "steps": 58,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 66,
+      "passingUnderInfo": 65,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
@@ -21,7 +21,7 @@
       "steps": 67,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 78,
+      "passingUnderInfo": 80,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
@@ -29,7 +29,7 @@
       "steps": 51,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 75,
+      "passingUnderInfo": 68,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
@@ -37,7 +37,7 @@
       "steps": 59,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 67,
+      "passingUnderInfo": 65,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
@@ -45,7 +45,7 @@
       "steps": 67,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 69,
+      "passingUnderInfo": 76,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     }

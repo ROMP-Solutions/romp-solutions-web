@@ -103,7 +103,7 @@ const cs = {
     // zdroj: screens/localhost/gate.md 2026-11-29 22:43 (CZ 99 · 100 · 100 · 100, EN 100 · …; 829 KB po scrollu; CLS 0) – horší z obou stránek
     metricsSource: 'Měřeno 29. 11. 2026 na mobilu nástrojem Google Lighthouse (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
     metrics: [
-      { value: '99', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače taky 100/100.' },
+      { value: '99', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače 100/100.' },
       { value: '0,8', unit: 'MB', label: 'stáhne mobil za celý web až po patičku. Méně než jedna fotka z telefonu.' },
       { value: '0', unit: '', label: 'poskočení obsahu, když posouváte celou stránkou. Nic vám neuteče pod prstem.' },
     ],
@@ -118,12 +118,12 @@ const cs = {
     botApp: 'APP',
     botName: 'MadmonqGuard 2.0',
     items: [
-      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', tags: ['Animace při posouvání', '3D objekt', 'Rychlý i na mobilu'], text: 'Osobní web, kde návštěvníka celou stránkou provází 3D objekt, který se mění, jak posouvá. Mobil celý web stáhne za 0,26 MB.' },
-      { name: 'Kouzelník Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', tags: ['Programy pro každou akci', 'Fotky a videa', 'Reference'], text: 'Web kouzelníka a moderátora: programy pro firemní akce, svatby i dětské oslavy, fotky, videa a reference.' },
-      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Galerie fotek a videí', 'Objednání vystoupení'], text: 'Barevný web dětského kouzelníka a baviče: programy, galerie fotek a videí a objednání vystoupení.' },
-      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Polední menu', 'Jídelní lístek'], text: 'Web restaurace v Chrudimi, kde se polední menu i jídelní lístek mění na jednom místě.' },
-      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automatizace'], text: 'Discord bot, který hlídá a automatizuje komunitu značky MADMONQ a který udržujeme dodnes.' },
       { name: 'Blendscan', kind: 'app', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobilní aplikace', 'Serverová část v cloudu'], text: 'Aplikace pro Android pro studio rozšířené reality Blendlens, včetně serverové části.' },
+      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automatizace'], text: 'Discord bot, který hlídá a automatizuje komunitu značky MADMONQ a který udržujeme dodnes.' },
+      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Polední menu', 'Jídelní lístek'], text: 'Web restaurace v Chrudimi, kde se polední menu i jídelní lístek mění na jednom místě.' },
+      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Galerie fotek a videí', 'Objednání vystoupení'], text: 'Barevný web dětského kouzelníka a baviče: programy, galerie fotek a videí a objednání vystoupení.' },
+      { name: 'Kouzelník Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', tags: ['Programy pro každou akci', 'Fotky a videa', 'Reference'], text: 'Web kouzelníka a moderátora: programy pro firemní akce, svatby i dětské oslavy, fotky, videa a reference.' },
+      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', tags: ['Animace při posouvání', '3D objekt', 'Rychlý i na mobilu'], text: 'Osobní web, kde návštěvníka celou stránkou provází 3D objekt, který se mění, jak posouvá. Mobil celý web stáhne za 0,26 MB.' },
       // MCDM (studentská platforma na GitHubu) vyřazena 2026-11-29: pro zákazníka slabá reference
     ] as Project[],
   },
@@ -263,12 +263,12 @@ const en: Content = {
     botApp: 'APP',
     botName: 'MadmonqGuard 2.0',
     items: [
-      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', tags: ['Animation as you scroll', '3D object', 'Fast on mobile'], text: 'A personal website where a 3D object guides visitors through the page and changes as they scroll. A phone downloads the whole site in 0.26 MB.' },
-      { name: 'Magician Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', tags: ['Shows for every event', 'Photos and videos', 'Reviews'], text: 'Website of a magician and host: shows for corporate events, weddings and kids’ parties, photos, videos and reviews.' },
-      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Photo and video gallery', 'Show booking'], text: 'A colourful website for a children’s magician and entertainer: shows, photo and video galleries and booking.' },
-      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Daily menu', 'Food menu'], text: 'Website of a restaurant in Chrudim where the daily menu and the regular menu are updated in one place.' },
-      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automation'], text: 'A Discord bot that guards and automates the MADMONQ brand community, still maintained by us.' },
       { name: 'Blendscan', kind: 'app', url: 'https://blendlens.com', domain: 'blendlens.com', tags: ['Mobile app', 'Cloud server side'], text: 'Android app for the augmented reality studio Blendlens, including the server side.' },
+      { name: 'MADMONQ', kind: 'bot', url: 'https://madmonq.com', domain: 'madmonq.com', tags: ['Discord', 'Automation'], text: 'A Discord bot that guards and automates the MADMONQ brand community, still maintained by us.' },
+      { name: 'Restaurace U Sladovny', kind: 'scroll', url: 'https://www.usladovnychrudim.cz/', domain: 'usladovnychrudim.cz', shot: 'sladovna', tags: ['Daily menu', 'Food menu'], text: 'Website of a restaurant in Chrudim where the daily menu and the regular menu are updated in one place.' },
+      { name: 'Pan Kravata', kind: 'scroll', url: 'https://pankravata.cz', domain: 'pankravata.cz', shot: 'pankravata', tags: ['Photo and video gallery', 'Show booking'], text: 'A colourful website for a children’s magician and entertainer: shows, photo and video galleries and booking.' },
+      { name: 'Magician Martin Kellman', kind: 'scroll', url: 'https://vaskouzelnik.cz', domain: 'vaskouzelnik.cz', shot: 'kellman', tags: ['Shows for every event', 'Photos and videos', 'Reviews'], text: 'Website of a magician and host: shows for corporate events, weddings and kids’ parties, photos, videos and reviews.' },
+      { name: 'apecka.com', kind: 'scroll', url: 'https://apecka.com', domain: 'apecka.com', shot: 'apecka', tags: ['Animation as you scroll', '3D object', 'Fast on mobile'], text: 'A personal website where a 3D object guides visitors through the page and changes as they scroll. A phone downloads the whole site in 0.26 MB.' },
     ],
   },
   team: {

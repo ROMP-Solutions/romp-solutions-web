@@ -131,46 +131,7 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
         <h2 id="projekty-h" class="h2" set:html={rich(t.projects.title)} />
       </div>
       <p class="lead">{t.projects.lead}</p>
-      <div class="works">
-        {works.map((p, i) => (
-          <article class={`work work-${p.kind}`}>
-            <div class="window" data-reveal>
-              <div class="window-bar" aria-hidden="true"><span class="window-tag">{String(i + 1).padStart(2, '0')}</span><span class="window-url">{p.domain ?? p.name}</span><span class="dots"><i></i><i></i><i></i></span></div>
-              <div class="shot">
-                <Picture src={shots[p.shot!]} formats={fmt} widths={[480, 800, 1200]} quality={p.kind === 'scroll' ? 62 : 70}
-                  sizes="(min-width: 900px) 44vw, 92vw" alt="" loading="lazy" class="shot-img" />
-              </div>
-            </div>
-            <div class="work-meta">
-              <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
-              <p>{p.text}</p>
-              <p class="tags">{p.tags.map((s) => <span>{s}</span>)}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {bot && (
-        <article class="work work-bot">
-          <div class="dc" aria-hidden="true">
-            <div class="dc-banner"></div>
-            <div class="dc-avatar">
-              <Picture src={botAvatar} formats={fmt} widths={[96, 192]} sizes="96px" alt="" loading="lazy" />
-              <span class="dc-dot"></span>
-            </div>
-            <p class="dc-name">{t.projects.botName} <span class="dc-app">{t.projects.botApp}</span></p>
-            <p class="dc-status"><span class="dc-status-dot"></span>{t.projects.botOnline}</p>
-            <p class="dc-tags">{bot.tags.slice(0, 2).map((s) => <span>{s}</span>)}</p>
-          </div>
-          <div class="work-meta">
-            <h3>{bot.url ? <a class="work-link" href={bot.url}>{bot.name}</a> : bot.name}</h3>
-            <p>{bot.text}</p>
-            <p class="tags">{bot.tags.map((s) => <span>{s}</span>)}</p>
-          </div>
-        </article>
-      )}
-
-      <!-- mobilní aplikace: zrcadlově ke kartě bota (text vlevo, telefon vpravo); telefon = jen motiv AR skenování
+      <!-- pořadí: aplikace, bot, weby (jako v datech). Mobilní aplikace: zrcadlově ke kartě bota (text vlevo, telefon vpravo); telefon = jen motiv AR skenování
            (hledáček, drátěná kostka, skenovací linka), žádné vymyšlené UI aplikace -->
       {app && (
         <article class="work work-app">
@@ -195,6 +156,45 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
           </div>
         </article>
       )}
+
+      {bot && (
+        <article class="work work-bot">
+          <div class="dc" aria-hidden="true">
+            <div class="dc-banner"></div>
+            <div class="dc-avatar">
+              <Picture src={botAvatar} formats={fmt} widths={[96, 192]} sizes="96px" alt="" loading="lazy" />
+              <span class="dc-dot"></span>
+            </div>
+            <p class="dc-name">{t.projects.botName} <span class="dc-app">{t.projects.botApp}</span></p>
+            <p class="dc-status"><span class="dc-status-dot"></span>{t.projects.botOnline}</p>
+            <p class="dc-tags">{bot.tags.slice(0, 2).map((s) => <span>{s}</span>)}</p>
+          </div>
+          <div class="work-meta">
+            <h3>{bot.url ? <a class="work-link" href={bot.url}>{bot.name}</a> : bot.name}</h3>
+            <p>{bot.text}</p>
+            <p class="tags">{bot.tags.map((s) => <span>{s}</span>)}</p>
+          </div>
+        </article>
+      )}
+
+      <div class="works">
+        {works.map((p, i) => (
+          <article class={`work work-${p.kind}`}>
+            <div class="window" data-reveal>
+              <div class="window-bar" aria-hidden="true"><span class="window-tag">{String(i + 1).padStart(2, '0')}</span><span class="window-url">{p.domain ?? p.name}</span><span class="dots"><i></i><i></i><i></i></span></div>
+              <div class="shot">
+                <Picture src={shots[p.shot!]} formats={fmt} widths={[480, 800, 1200]} quality={p.kind === 'scroll' ? 62 : 70}
+                  sizes="(min-width: 900px) 44vw, 92vw" alt="" loading="lazy" class="shot-img" />
+              </div>
+            </div>
+            <div class="work-meta">
+              <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
+              <p>{p.text}</p>
+              <p class="tags">{p.tags.map((s) => <span>{s}</span>)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
 
     <!-- TÝM: dva sloupce jedou při scrollu jinou rychlostí (CSS scroll-driven, site.css), portréty se odkryjí kruhem -->
