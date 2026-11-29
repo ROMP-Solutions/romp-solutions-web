@@ -59,8 +59,19 @@ function shapeR() {
   return s;
 }
 
-/** vytažený díl s pivotem v těžišti; přední stěna v z = 0 */
-function part(shape: Shape, pivot: readonly [number, number], color: string, mobile: boolean) {
+/**
+ * Barva červených dílů = přesně #FF3355 (Tony 2026-11-29: „růžová, světlejší než logo“). Příčina: lineární
+ * #FF3355 ≈ (1, 0,03, 0,09) – cokoli navíc (emisivita > 1, bílé odlesky prostředí, silné světlo na difuzní barvě)
+ * ořízne kanál R na 1 a zvedne G / B → barva bledne do růžova. Hlavní viník: spekulární odlesk dielektrika
+ * (F0 = 0,04) je BÍLÝ (změřeno: čelo #FF5B70 i s emisivitou 1 a slabým envMap). Proto červené díly = metalness 1:
+ * kov nemá difuzní složku a odlesk má barvu `color` → odstín zůstane červený. Čelo: color černá + metalness 1 =
+ * žádný odlesk, jen emisivní #FF3355 (přesně). Boky a proudy: color = násobek červené (odlesky v jejím odstínu)
+ * + emisivita tak, aby součet nepřetekl 1. Stejný MeshStandardMaterial = žádný nový program shaderu.
+ */
+const RED = { side: { k: 0.75, emissive: 0.3, env: 0.6, rough: 0.45 }, stream: { k: 0.9, emissive: 0.6, env: 0.35, rough: 0.32 } };
+
+/** vytažený díl s pivotem v těžišti; přední stěna v z = 0; red = červený díl (barva hlídaná proti přetečení) */
+function part(shape: Shape, pivot: readonly [number, number], color: string, mobile: boolean, red = false) {
   const geo = new ExtrudeGeometry(shape, {
     depth: DEPTH, bevelEnabled: true, bevelThickness: BEVEL.t, bevelSize: BEVEL.s,
     bevelSegments: mobile ? 2 : 4, curveSegments: mobile ? 20 : 40,
@@ -68,8 +79,13 @@ function part(shape: Shape, pivot: readonly [number, number], color: string, mob
   const [px, py] = v(pivot);
   geo.translate(-px, -py, -(DEPTH + BEVEL.t));
   const c = new Color(color);
-  const cap = new MeshStandardMaterial({ color: 0x000000, emissive: c, emissiveIntensity: 1, roughness: 0.34, metalness: 0, envMapIntensity: 0.55 });
-  const side = new MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0.05, envMapIntensity: 1 });
+  const cap = new MeshStandardMaterial({ color: 0x000000, emissive: c, emissiveIntensity: 1, roughness: 0.34, metalness: red ? 1 : 0, envMapIntensity: 0.55 });
+  const side = red
+    ? new MeshStandardMaterial({
+      color: c.clone().multiplyScalar(RED.side.k), emissive: c, emissiveIntensity: RED.side.emissive,
+      roughness: RED.side.rough, metalness: 1, envMapIntensity: RED.side.env,
+    })
+    : new MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0.05, envMapIntensity: 1 });
   const mesh = new Mesh(geo, [cap, side]);
   const home = new Vector3(px, py, 0);
   mesh.position.copy(home);
@@ -103,7 +119,11 @@ function streams(color: string, mobile: boolean) {
   const col = new Color(color);
   // jeden typ materiálu pro celou scénu (MeshStandard, bez vlastních shaderů a ořezu) = jeden program: překlad
   // shaderů v GPU procesu (ANGLE / D3D) při startu blokoval i hlavní vlákno stránky (Lighthouse TBT)
-  const mat = new MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.22, roughness: 0.14, metalness: 0, envMapIntensity: 1.3 });
+  // odstín = přesně barva značky: emisivní + difuzní složka jsou násobky téže barvy (viz RED), odlesky slabé
+  const mat = new MeshStandardMaterial({
+    color: col.clone().multiplyScalar(RED.stream.k), emissive: col, emissiveIntensity: RED.stream.emissive,
+    roughness: RED.stream.rough, metalness: 1, envMapIntensity: RED.stream.env,
+  });
   const mesh = new Mesh(geo, mat);
   mesh.frustumCulled = false;
 
@@ -284,7 +304,7 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
   const group = new Group();
   scene.add(group);
   const P = part(shapeP(), LOGO.pivot.p, m.colors.p, mobile);
-  const R = part(shapeR(), LOGO.pivot.r, m.colors.r, mobile);
+  const R = part(shapeR(), LOGO.pivot.r, m.colors.r, mobile, true);
   const S = streams(m.colors.r, mobile);
   group.add(P.mesh, R.mesh, S.mesh, S.drop);
   // noha: před dobarvením není vidět nic; červená plocha (kruh ∩ tvar nohy) se rozlije ze středu do krajů,
@@ -322,7 +342,7 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
     R.mesh.position.set(R.home.x, R.home.y, R.home.z + 0.1 * k.bump);
     fill.mesh.position.set(R.home.x, R.home.y, R.home.z + 0.002);
     fill.set(done ? 0 : k.fill);
-    R.cap.emissiveIntensity = 1 + 0.3 * k.bump;
+    // (dřív záblesk emisivity 1,3 při dosednutí: přetečení kanálu R → růžová; dosed nese jen posun bump)
     // proudy
     const flowing = k.fill < 0.999;
     S.mesh.visible = flowing && S.update(k.theta + THETA_OFF, k.form, k.fill, time, k.vel, k.emerge, k.pZ);
@@ -330,7 +350,7 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
     // odlesky prostředí na přední stěně jen během pohybu; hotové logo = přesné barvy značky (#F4F3EF, #FF3355)
     const glare = 0.04 + 0.5 * (1 - clamp01((p - 0.78) / 0.2));
     P.cap.envMapIntensity = glare;
-    R.cap.envMapIntensity = glare;
+    // červené čelo (i dobarvování nohy, stejný materiál) je černý kov = bez odlesků, jen přesná emisivní #FF3355
     return flowing;
   };
 

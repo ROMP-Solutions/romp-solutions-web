@@ -7,10 +7,14 @@ Web vzniklý ze `scroll-starter` (`.starter-version`). **Nejdřív čti `BRIEF.m
 - Efekty, které web používá: `data-stack` (služby),
   `data-reveal` (okna projektů), `data-reveal="circle"` (tým);
   paralaxa sloupců týmu a kreslení osy postupu = CSS scroll-driven v `site.css` (pod `.cv` sekcemi nesmí být ScrollTrigger);
-  **prototyp webu `src/site-effects/logo3d/`** (3D logo v heru, kandidát do starteru, popis ve slovníku v `index.ts`).
+  **prototyp webu `src/site-effects/logo3d/`** (3D logo v heru, kandidát do starteru, popis ve slovníku v `index.ts`);
+  **prototyp `src/site-effects/bgglow.ts`** (červené záře v pozadí přelétají po elipse zleva doprava a zpět u každé
+  sekce `main > section`; fixní vrstva `[data-glow]` z-index 0, jen transform / opacity; kandidát do starteru).
 - Stránky: `/` (CZ) a `/en/` (EN), obě z `src/components/Home.astro`, obsah `src/data/site.ts` (`content.cs`, `content.en`).
   Logo: jediný zdroj geometrie `src/site-effects/logo3d/logo.ts` (originál `src/assets/logo/romp-doplnek.svg`);
-  barvy značky `#16171B` / `#F4F3EF` / `#FF3355` v `tokens.css` – červená musí sedět přesně.
+  barvy značky `#16171B` / `#F4F3EF` / `#FF3355` v `tokens.css` – červená musí sedět přesně, i ve 3D: červené díly
+  jsou `metalness: 1` (bílý spekulární odlesk dielektrika barvil červenou do růžova), čelo = černý kov + emisivní
+  barva (změřeno přesně #FF3355), emisivita nikdy > 1 (`RED` v `scene.ts`).
 - Hero 3D logo uprostřed: desktop sticky 110svh (výška hera z CSS `.motion`, ne z JS), mobil = složení po načtení.
   Dráha (kapka → proudy kolem P → stažení do středu nohy → noha se vyplní od středu) je `motionAt()` v `logo.ts` pro 3D i 2D. Hotové 3D logo
   musí krýt 2D vrstvy (kamera podle `LOGO.view`, canvas = výřez + 20 %); při změně výřezu upravit obojí.
@@ -22,7 +26,10 @@ Web vzniklý ze `scroll-starter` (`.starter-version`). **Nejdřív čti `BRIEF.m
   (`contain-intrinsic-size` v `site.css`); při velké změně obsahu přeměřit. Čísla v Ukázce = z poslední brány.
 - Obsah jen doložitelný: integrace ve službě 03 a čísla v Ukázce musí mít zdroj (projekt v portfoliu, CV, měření brány).
 - Priorita obsahu (Tony): 1. weby, 2. doplňky Shoptet / Shopify, 3. integrace a automatizace. Hlavní CTA = bílé tlačítko
-  s červeným tahem (`.btn` / `.site-cta`), nic jiného na webu tak nevypadá.
+  s červeným tahem (`.btn` / `.site-cta`), nic jiného na webu tak nevypadá. **V první obrazovce (hero) CTA není**
+  (feedback: zákazník chce nejdřív zjistit co a jak), je jen v hlavičce a v kontaktu.
+- Hlavička: jazyk a přepínač klidného režimu bez rámečků (styl v `site.css` přebíjí knihovnu), přepínač jako vypínač
+  s textem „Bez animací“ / „Reduce motion“ (`calmLabel` v datech; „klidný režim“ lidé neznali).
 - Formulář v Kontaktu zatím neodesílá (`data-form-stub`), napojení později.
 - Brána: `npm run check` + `npm run gate` (stránky a verze v `gate.config.json`); commit až po PROŠLO
 

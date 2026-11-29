@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-29T18:03:25.494Z",
+  "date": "2026-11-29T20:49:51.739Z",
   "delayMs": 3000,
   "label": "",
   "runs": {
     " desktop": {
       "clsLoadReference": 0,
-      "clsLoadSlowFont": 0.0012,
+      "clsLoadSlowFont": 0.0011,
       "slowShifts": [
         {
           "v": 0.001,
-          "t": 3056,
+          "t": 3047,
           "src": [
             "#text",
             "#text"
@@ -17,16 +17,16 @@
         },
         {
           "v": 0.0001,
-          "t": 3140,
+          "t": 3113,
           "src": [
-            "?",
-            "?"
+            "NAV.site-header-nav",
+            "DIV.site-header-cta"
           ]
         }
       ],
       "fontsReadyMs": {
-        "reference": 215,
-        "slow": 3152
+        "reference": 148,
+        "slow": 3123
       },
       "fontRequestsDelayed": 4,
       "triggers": 2,
@@ -36,18 +36,18 @@
     },
     " mobile": {
       "clsLoadReference": 0,
-      "clsLoadSlowFont": 0.003,
+      "clsLoadSlowFont": 0.0029,
       "slowShifts": [
         {
           "v": 0.0027,
-          "t": 3049,
+          "t": 3041,
           "src": [
             "#text"
           ]
         },
         {
-          "v": 0.0003,
-          "t": 3121,
+          "v": 0.0002,
+          "t": 3107,
           "src": [
             "DIV.site-header-cta",
             "?"
@@ -55,8 +55,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 174,
-        "slow": 3145
+        "reference": 133,
+        "slow": 3123
       },
       "fontRequestsDelayed": 4,
       "triggers": 2,
@@ -65,21 +65,29 @@
       "errors": []
     },
     "en/ desktop": {
-      "clsLoadReference": 0.0016,
+      "clsLoadReference": 0.0018,
       "clsLoadSlowFont": 0.0014,
       "slowShifts": [
         {
           "v": 0.0014,
-          "t": 3054,
+          "t": 3051,
           "src": [
             "#text",
             "#text"
           ]
+        },
+        {
+          "v": 0,
+          "t": 3116,
+          "src": [
+            "NAV.site-header-nav",
+            "BUTTON.calm-toggle"
+          ]
         }
       ],
       "fontsReadyMs": {
-        "reference": 130,
-        "slow": 3157
+        "reference": 124,
+        "slow": 3132
       },
       "fontRequestsDelayed": 4,
       "triggers": 2,
@@ -93,7 +101,7 @@
       "slowShifts": [
         {
           "v": 0.0539,
-          "t": 3045,
+          "t": 3040,
           "src": [
             "#text",
             "#text"
@@ -101,8 +109,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 129,
-        "slow": 3165
+        "reference": 121,
+        "slow": 3126
       },
       "fontRequestsDelayed": 4,
       "triggers": 2,

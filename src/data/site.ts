@@ -38,7 +38,8 @@ const cs = {
   title: 'ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace',
   description: 'Prezentační weby řízené scrollem, doplňky pro Shoptet a Shopify, integrace a automatizace. Rychlé, změřené, v češtině i angličtině.',
   langSwitch: { href: '/en/', label: 'EN', description: 'přepnout do angličtiny', lang: 'en' },
-  calmLabel: 'Klidný režim',
+  // feedback 2026-11-29: „klidný režim“ nikdo nemusí znát → co tlačítko dělá (aria-pressed = zapnuto)
+  calmLabel: 'Bez animací',
   nav: [
     { label: 'Služby', href: '#sluzby' },
     { label: 'Projekty', href: '#projekty' },
@@ -187,7 +188,7 @@ const en: Content = {
   title: 'ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations',
   description: 'Scroll-driven presentation websites, Shoptet and Shopify add-ons, integrations and automation. Fast, measured, in Czech and English.',
   langSwitch: { href: '/', label: 'CZ', description: 'switch to Czech', lang: 'cs' },
-  calmLabel: 'Calm mode',
+  calmLabel: 'Reduce motion',
   nav: [
     { label: 'Services', href: '#sluzby' },
     { label: 'Projects', href: '#projekty' },

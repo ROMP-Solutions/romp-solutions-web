@@ -1,7 +1,7 @@
 ---
 /**
  * Úvodní stránka ROMP Solutions (CZ i EN, obsah z src/data/site.ts). Storyboard v BRIEF.md §4:
- * hero (3D logo uprostřed, src/site-effects/logo3d) → služby (stack) → ukázka (přepínač
+ * záře v pozadí (src/site-effects/bgglow) · hero (3D logo uprostřed, src/site-effects/logo3d) → služby (stack) → ukázka (přepínač
  * animací) → projekty (reveal, náhledy s posunem screenshotu) → tým (CSS paralaxa + reveal circle) → postup (časová osa)
  * → kontakt. Pod sekcemi s content-visibility (.cv) není žádný ScrollTrigger:
  * jejich pozice by se počítaly ze zástupné výšky (probe calm); pohyb tam řeší CSS scroll-driven animace. Mezi sticky scénami vždy běžný obsah.
@@ -44,6 +44,9 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
     <a class="site-cta" href={t.cta.href}>{t.cta.label}</a>
   </Fragment>
 
+  <!-- záře v pozadí: červená z loga přelétá při scrollu zleva doprava a zpět u každé sekce (src/site-effects/bgglow.ts) -->
+  <div class="glow-field" data-glow aria-hidden="true"><i class="glow" data-glow-blob></i><i class="glow glow-b" data-glow-blob></i></div>
+
   <main>
     <!-- HERO: logo uprostřed (desktop sticky 110svh, CSS .motion), nadpis po stranách; LCP = h1 -->
     <header class="hero" data-logo3d>
@@ -53,9 +56,9 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
           <span class="ht ht-b" set:html={lines(t.hero.title[1])} />
         </h1>
         <LogoStage />
+        <!-- bez CTA v první obrazovce (feedback 2026-11-29: zákazník chce nejdřív zjistit co a jak; CTA je v hlavičce) -->
         <div class="hero-foot">
           <p class="hero-lead">{t.hero.lead}</p>
-          <a class="btn btn-lg" href={t.cta.href}>{t.cta.label}</a>
         </div>
       </div>
       <!-- nápověda ke scrollu: jen když uživatel na začátku / v heru chvíli nescrolluje (Home.astro script) -->
@@ -278,9 +281,11 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
 
 <script>
   import { initLogo3d } from '../site-effects/logo3d';
+  import { initBgGlow } from '../site-effects/bgglow';
   import { isCalm, setCalm } from '../scripts/calm';
   import { MQ } from '../scripts/bp';
   try { initLogo3d(); } catch (e) { console.error('[logo3d] init selhal:', e); }
+  try { initBgGlow(); } catch (e) { console.error('[bgglow] init selhal:', e); }
 
   // content-visibility (.cv, site.css) jen na start: první vykreslení a první layout (vynucený ScrollTriggerem při
   // inicializaci efektů) jsou bez obsahu dolních sekcí → kratší dlouhé úlohy (TBT). Po načtení se .cv odebírá po jedné

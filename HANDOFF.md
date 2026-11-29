@@ -8,7 +8,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | baseline (npm run new) | baseline | 2026-11-29 11:58 | 12:04 | – | __ h |
 | 1. web: tokeny, písma, obsah CZ/EN, všechny sekce, 3D logo | 6d759e8 | 12:04 | 13:12 | ~68 min (agent; 3× plná brána à 13 min) | __ h |
 | 2. přepracování podle Tonyho: hero, logo (kapka → proudy), obsah, projekty, tým, postup, redesign „geometrie z loga“, výkon | 37884c4 | 13:12 | 16:50 | ~3,5 h (agent; 8× plná brána à 14 min, ladění TBT) | __ h |
-| 3. konec loga od středu, výrazné CTA, služby hned za herem (integrace do služby 03), bez pásek, nový nadpis hera, nápis „omp Solutions“ za logem, hlavička, karta bota, dobarvení nohy kruhem, nápověda ke scrollu | (tento) | 16:50 | 19:05 | ~55 min (agent; 1× plná brána) | __ h |
+| 3. konec loga od středu, výrazné CTA, služby hned za herem (integrace do služby 03), bez pásek, nový nadpis hera, nápis „omp Solutions“ za logem, hlavička, karta bota, dobarvení nohy kruhem, nápověda ke scrollu | 19273b8 | 16:50 | 19:05 | ~55 min (agent; 1× plná brána) | __ h |
+| 4. přesná červená ve 3D, záře v pozadí (bgglow), vzdušnější hlavička, „Bez animací“, hero bez CTA | (tento) | 21:10 | 21:55 | ~45 min (agent; 1× plná brána) | __ h |
 
 ## Hotovo
 - **Tokeny** (`tokens.css`): barvy přesně z loga `#16171B` / `#F4F3EF` / `#FF3355` + odvozené; kontrasty v komentáři.
@@ -45,6 +46,28 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 - Favicon z loga, originál loga `src/assets/logo/romp-doplnek.svg`, screenshoty projektů `src/assets/projects/`
   (apecka, vaskouzelnik, pankravata, usladovnychrudim: celostránkové, pořízené 2026-11-29; avatar bota ze screenshotu
   od Tonyho).
+
+### 4. kolo (2026-11-29, Tony + feedback zvenku)
+- **Červená ve 3D = přesně #FF3355** (`scene.ts`, `RED`): příčina růžové byl bílý spekulární odlesk dielektrika
+  (F0 0,04) + odlesky prostředí + záblesk emisivity 1,3 při dosednutí → kanál R přetekl, G / B rostly. Červené díly
+  jsou teď `metalness: 1` (odlesk v barvě dílu), čelo nohy černý kov + emisivní barva. Změřeno na snímku s GPU:
+  čelo před #FF5B70, teď #FF3355 (stejné jako text „na míru.“). Stále jeden typ materiálu (žádný nový shader).
+- **Záře v pozadí** (`src/site-effects/bgglow.ts`, markup `[data-glow]` v `Home.astro`, styly `.glow-field` v
+  `site.css`): dvě červené záře (radiální gradient) na elipse; u každé sekce stojí na jedné straně, v přechodu
+  přeletí na druhou (dolním obloukem tam, horním zpět). V heru skryté. Šikmý pás Ukázky je poloprůhledný, aby záře
+  prosvítala. Patička má `z-index: 1` (nad vrstvou záře).
+- **Hlavička:** jazyk a přepínač animací bez rámečků, větší rozestupy, dělicí čára za navigací; přepínač = vypínač
+  s textem „Bez animací“ / „Reduce motion“ (dřív „Klidný režim“ – nebylo jasné, co znamená).
+- **Hero bez tlačítka „Poptat web“** (feedback: nejdřív informace; CTA je v hlavičce a v kontaktu).
+
+### Kandidát do starteru: bgglow
+Atmosférická záře v pozadí řízená hranicemi sekcí: fixní vrstva za obsahem, prvky obíhají po elipse, poloha
+podle scrollu mezi středy sekcí (`main > section`), smootherstep (stojí uprostřed sekce, letí v přechodu),
+dotahování 1 − e^(−6·dt); reduced / klidný režim = stojí; bez JS skrytá. Jen transform / opacity, měření sekcí
+jen při změně velikosti (ResizeObserver na `<main>`). Brána: CLS 0, TBT 80 / 60 ms, Perf 100. Nešlo složit
+z existujících efektů: `data-speed` je paralaxa prvku v toku, ne prvek pevný v okně řízený hranicemi sekcí.
+Pro starter: `data-glow` s počtem zářích, barvou (token) a tvarem dráhy v parametrech; probe (kontrast textu nad
+září, žádný pohyb v reduced).
 
 ### Portréty týmu (2026-11-29)
 `src/assets/team/antonin.png`, `simon.png` (960×960, průhledné): Real-ESRGAN x4 + GFPGAN 1.4 (podíl 0,7 / 0,6,
@@ -83,7 +106,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 2. `/en/` | 99 · 100 · 100 · 100 | 101 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,1/10 obr., délka 14,5 obr. | PROŠLO |
 | 3. `/` | 99 · 100 · 100 · 100 | 94 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 12,9 obr. | PROŠLO |
 | 3. `/en/` | 99 · 100 · 100 · 100 | 86 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
+| 4. `/` | 100 · 100 · 100 · 100 | 80 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 12,9 obr. | PROŠLO |
+| 4. `/en/` | 100 · 100 · 100 · 100 | 60 / 150 ms | 754 ms `h1 span.ht` | 827 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
 
+Úkol 4: CLS při scrollu 0, 0 chyb konzole, bez JS 0 skrytých, probe registry / cls / header / calm / fonts OK,
+invariants OK (23 varování pokrytí), doba brány 13 min 8 s, GPU ano.
 Úkol 3: vše OK, invariants 18 varování pokrytí, doba brány 13,5 min. Build s `BASE_PATH=/romp-solutions-web/` ověřen
 (žádný odkaz mimo base, 3D logo, přepínač jazyka, 0 chyb, 0 × 404 při servírování z podadresáře).
 Úkol 2: CLS při scrollu 0 všude, 0 chyb konzole, bez JS 0 skrytých. Probe registry, cls, header, calm, fonts OK;
@@ -93,6 +120,8 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
 
 ## Zbývá
 - **Texty** od Tonyho (všechny `TODO text` v `src/data/site.ts`), **kontakty** (e-mail, telefon).
+  Feedback zvenku (2026-11-29): web působí „pro vývojáře“ (štítky technologií u projektů, dovednosti a GitHub u týmu,
+  „API“, „backend“, „hlavní vlákno“). Rozhodnout s Tonym, jak texty přeložit do přínosu pro zákazníka.
 - **Formulář:** napojení (Web3Forms / Formspree / vlastní backend), pak změnit zprávu `notConnected`.
 - **Repozitář:** `https://github.com/ROMP-Solutions/romp-solutions-web` (založil Tony), větev `main`, push 2026-11-29.
   Projektová stránka → web na `https://romp-solutions.github.io/romp-solutions-web/`. Nastavit v repu (Tony):
