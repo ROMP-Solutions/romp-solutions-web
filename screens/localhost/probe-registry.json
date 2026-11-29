@@ -1,126 +1,118 @@
 {
-  "date": "2026-11-29T12:02:27.890Z",
+  "date": "2026-11-29T16:51:00.829Z",
   "pages": {
     "": {
       "initOrder": [
-        "rule",
         "stack",
-        "rule",
-        "reveal",
-        "speed-inner",
-        "reveal",
-        "speed-inner",
-        "stages",
         "marquee",
         "marquee",
-        "rule",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
         "scrub-words"
       ],
       "domOrder": [
-        "rule",
         "scrub-words",
         "stack",
-        "rule",
-        "reveal",
-        "speed-inner",
-        "reveal",
-        "speed-inner",
-        "stages",
         "marquee",
         "marquee",
-        "rule"
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal"
       ],
       "orderOk": true,
       "failedInits": [],
       "fonts": {
-        "triggersBeforeFonts": 9,
-        "triggersAfterFonts": 10,
-        "beforeVsAfterFontsMaxPx": 27,
-        "afterFontsVsRefreshMaxPx": 0
-      },
-      "breakpoint": [
-        {
-          "vw": 1440,
-          "triggers": 10,
-          "pinSpacers": 0,
-          "pins": 0,
-          "inits": 12
-        },
-        {
-          "vw": 390,
-          "triggers": 8,
-          "pinSpacers": 0,
-          "pins": 0,
-          "inits": 10
-        },
-        {
-          "vw": 1440,
-          "triggers": 10,
-          "pinSpacers": 0,
-          "pins": 0,
-          "inits": 12
-        }
-      ],
-      "errors": []
-    },
-    "en/": {
-      "initOrder": [
-        "rule",
-        "stack",
-        "rule",
-        "reveal",
-        "speed-inner",
-        "reveal",
-        "speed-inner",
-        "stages",
-        "marquee",
-        "marquee",
-        "rule",
-        "scrub-words"
-      ],
-      "domOrder": [
-        "rule",
-        "scrub-words",
-        "stack",
-        "rule",
-        "reveal",
-        "speed-inner",
-        "reveal",
-        "speed-inner",
-        "stages",
-        "marquee",
-        "marquee",
-        "rule"
-      ],
-      "orderOk": true,
-      "failedInits": [],
-      "fonts": {
-        "triggersBeforeFonts": 9,
-        "triggersAfterFonts": 10,
+        "triggersBeforeFonts": 4,
+        "triggersAfterFonts": 5,
         "beforeVsAfterFontsMaxPx": 0,
         "afterFontsVsRefreshMaxPx": 0
       },
       "breakpoint": [
         {
           "vw": 1440,
-          "triggers": 10,
+          "triggers": 5,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 12
+          "inits": 10
         },
         {
           "vw": 390,
-          "triggers": 8,
+          "triggers": 5,
           "pinSpacers": 0,
           "pins": 0,
           "inits": 10
         },
         {
           "vw": 1440,
-          "triggers": 10,
+          "triggers": 5,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 12
+          "inits": 10
+        }
+      ],
+      "errors": []
+    },
+    "en/": {
+      "initOrder": [
+        "stack",
+        "marquee",
+        "marquee",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "scrub-words"
+      ],
+      "domOrder": [
+        "scrub-words",
+        "stack",
+        "marquee",
+        "marquee",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal",
+        "reveal"
+      ],
+      "orderOk": true,
+      "failedInits": [],
+      "fonts": {
+        "triggersBeforeFonts": 4,
+        "triggersAfterFonts": 5,
+        "beforeVsAfterFontsMaxPx": 0,
+        "afterFontsVsRefreshMaxPx": 0
+      },
+      "breakpoint": [
+        {
+          "vw": 1440,
+          "triggers": 5,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 10
+        },
+        {
+          "vw": 390,
+          "triggers": 5,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 10
+        },
+        {
+          "vw": 1440,
+          "triggers": 5,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 10
         }
       ],
       "errors": []
@@ -129,20 +121,20 @@
   "webkit": {
     "": {
       "yield": false,
-      "inits": 12,
+      "inits": 10,
       "ok": true,
       "afterFonts": true,
-      "triggers": 10,
-      "chromiumInits": 12,
+      "triggers": 5,
+      "chromiumInits": 10,
       "errors": []
     },
     "en/": {
       "yield": false,
-      "inits": 12,
+      "inits": 10,
       "ok": true,
       "afterFonts": true,
-      "triggers": 10,
-      "chromiumInits": 12,
+      "triggers": 5,
+      "chromiumInits": 10,
       "errors": []
     }
   },

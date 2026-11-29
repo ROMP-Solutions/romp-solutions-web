@@ -4,14 +4,23 @@ Web vzniklý ze `scroll-starter` (`.starter-version`). **Nejdřív čti `BRIEF.m
 
 ## Web (patří webu, starter:update na to nesahá)
 - Tokeny podle BRIEF: `src/styles/tokens.css`; písma: `src/config/fonts.ts`; styly webu: `src/styles/site.css`; obsah: `src/data/*.ts`
-- Efekty, které web používá: `data-scrub-words` (manifest), `data-rule` (červený tah pod nadpisy), `data-stack` (služby),
-  `data-reveal` + `data-speed-inner` (screenshoty projektů), `data-stages` (postup, 4 kroky), `data-marquee` (technologie);
+- Efekty, které web používá: `data-scrub-words` (integrace), `data-rule` (červený tah pod nadpisy), `data-stack` (služby),
+  `data-reveal` (okna projektů), `data-reveal="circle"` (tým), `data-marquee` (šikmé pásky „co dodáváme“ hned za službami);
+  paralaxa sloupců týmu a kreslení osy postupu = CSS scroll-driven v `site.css` (pod `.cv` sekcemi nesmí být ScrollTrigger);
   **prototyp webu `src/site-effects/logo3d/`** (3D logo v heru, kandidát do starteru, popis ve slovníku v `index.ts`).
 - Stránky: `/` (CZ) a `/en/` (EN), obě z `src/components/Home.astro`, obsah `src/data/site.ts` (`content.cs`, `content.en`).
   Logo: jediný zdroj geometrie `src/site-effects/logo3d/logo.ts` (originál `src/assets/logo/romp-doplnek.svg`);
   barvy značky `#16171B` / `#F4F3EF` / `#FF3355` v `tokens.css` – červená musí sedět přesně.
-- Hero 3D logo: desktop sticky 120svh (výška hera z CSS `.motion`, ne z JS), mobil = složení po načtení. Hotové 3D logo
+- Hero 3D logo uprostřed: desktop sticky 110svh (výška hera z CSS `.motion`, ne z JS), mobil = složení po načtení.
+  Dráha (otočka P, proudy kolem P → pruhy → plnění nohy) je jedna funkce `motionAt()` v `logo.ts` pro 3D i 2D. Hotové 3D logo
   musí krýt 2D vrstvy (kamera podle `LOGO.view`, canvas = výřez + 20 %); při změně výřezu upravit obojí.
+- Nadpisy: `*slovo*` v datech = druhý tón (tenký řez), `rich()` v `Home.astro`. U projektů se neuvádí, kdo co dělal.
+- Náhledy projektů: posun screenshotu je čisté CSS v `site.css` (hover / fokus jen s `.motion`, na dotyku scroll-driven).
+- Vizuální jazyk „geometrie z loga“ (hlavička `site.css`): tvar tahu `--tah`, seříznuté rohy, šikmé pásy, tlačítka zkosená
+  přes `::before`. 3D scéna jen `MeshStandardMaterial` bez vlastních shaderů a ořezu (překlad shaderů v GPU blokoval TBT).
+- Výkon: sekce `.cv` (ukázka, projekty, kontakt, patička) mají `content-visibility: auto` se zástupnou výškou
+  (`contain-intrinsic-size` v `site.css`); při velké změně obsahu přeměřit. Čísla v Ukázce = z poslední brány.
+- Obsah jen doložitelný: tvrzení v Integraci a čísla v Ukázce musí mít zdroj (projekt v portfoliu, CV, měření brány).
 - Formulář v Kontaktu zatím neodesílá (`data-form-stub`), napojení později.
 - Brána: `npm run check` + `npm run gate` (stránky a verze v `gate.config.json`); commit až po PROŠLO
 

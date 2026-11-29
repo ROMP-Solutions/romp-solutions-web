@@ -1,8 +1,10 @@
 ---
 /**
  * Úvodní stránka ROMP Solutions (CZ i EN, obsah z src/data/site.ts). Storyboard v BRIEF.md §4:
- * hero (3D logo, src/site-effects/logo3d) → manifest (scrub-words) → služby (stack) → ukázka → projekty (reveal,
- * speed-inner) → tým → postup (stages) → technologie (marquee) → kontakt. Mezi sticky scénami vždy běžný obsah.
+ * hero (3D logo uprostřed, src/site-effects/logo3d) → integrace (scrub-words + doklady) → služby (stack) → ukázka (přepínač
+ * animací) → projekty (reveal, náhledy s posunem screenshotu) → tým (CSS paralaxa + reveal circle) → postup (časová osa)
+ * → kontakt. Šikmé pásky (marquee) hned za službami. Pod sekcemi s content-visibility (.cv) není žádný ScrollTrigger:
+ * jejich pozice by se počítaly ze zástupné výšky (probe calm); pohyb tam řeší CSS scroll-driven animace. Mezi sticky scénami vždy běžný obsah.
  */
 import Base from '../layouts/Base.astro';
 import LangSwitch from './LangSwitch.astro';
@@ -12,15 +14,25 @@ import { Picture } from 'astro:assets';
 import { withBase } from '../lib/url';
 import type { Content } from '../data/site';
 import apecka from '../assets/projects/apecka.jpg';
-import chalupuj from '../assets/projects/chalupuj.jpg';
+import kellman from '../assets/projects/kellman.jpg';
+import pankravata from '../assets/projects/pankravata.jpg';
+import sladovna from '../assets/projects/sladovna.jpg';
+import botAvatar from '../assets/projects/madmonq-bot.png';
+import antonin from '../assets/team/antonin.png';
+import simon from '../assets/team/simon.png';
 
 interface Props { t: Content }
 const { t } = Astro.props;
-const shots = { apecka, chalupuj } as const;
-const pic = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [480, 800, 1200], quality: 68 };
-const featured = t.projects.items.filter((p) => p.shot);
-const rest = t.projects.items.filter((p) => !p.shot);
+const shots = { apecka, kellman, pankravata, sladovna } as const;
+const photos = { antonin, simon } as const;
+const fmt = ['avif', 'webp'] as ('avif' | 'webp')[];
+const works = t.projects.items.filter((p) => p.kind === 'scroll' || p.kind === 'still');
+const bot = t.projects.items.find((p) => p.kind === 'bot');
+const rows = t.projects.items.filter((p) => p.kind === 'row');
 const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
+/** nadpis se dvěma tóny: *slovo* → <em> (text z dat je náš, přesto escapovaný) */
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const rich = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
 ---
 <Base title={t.title} description={t.description} lang={t.lang} calmLabel={t.calmLabel}>
   <a slot="logo" class="site-logo" href={withBase(t.path)}><Logo title={t.logoAlt} /></a>
@@ -31,31 +43,47 @@ const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
   </Fragment>
 
   <main>
-    <!-- HERO: desktop sticky 120svh (CSS .motion), logo se složí; LCP = h1 -->
+    <!-- HERO: logo uprostřed (desktop sticky 150svh, CSS .motion), nadpis po stranách; LCP = h1 -->
     <header class="hero" data-logo3d>
       <div class="hero-sticky wrap">
-        <div class="hero-text">
-          <h1>{t.hero.title}</h1>
-          <p class="hero-lead">{t.hero.lead}</p>
-          <p><a class="btn" href={t.cta.href}>{t.cta.label}</a></p>
-          <ul class="hero-points" role="list">
-            {t.hero.points.map((x) => <li><b>{x.title}</b> {x.text}</li>)}
-          </ul>
-        </div>
+        <h1 class="hero-title">
+          <span class="ht ht-a" set:html={rich(t.hero.title[0])} />{' '}
+          <span class="ht ht-b" set:html={rich(t.hero.title[1])} />
+        </h1>
         <LogoStage />
+        <div class="hero-foot">
+          <p class="hero-lead">{t.hero.lead}</p>
+          <a class="btn" href={t.cta.href}>{t.cta.label}</a>
+        </div>
       </div>
     </header>
 
-    <!-- MANIFEST: slova se rozsvěcují podle scrollu -->
-    <section class="manifest wrap" aria-labelledby="manifest-h">
-      <h2 id="manifest-h" class="kicker">{t.manifest.title}</h2>
-      <div class="tah" data-rule></div>
+    <!-- INTEGRACE: tvrzení (slova se rozsvěcují podle scrollu) + doklady z projektů -->
+    <section class="integrate wrap" id="integrace" aria-labelledby="integrace-h">
+      <div class="sec-head">
+        <p class="sec-n" aria-hidden="true"><b>{t.manifest.n}</b> {t.manifest.kicker}</p>
+        <h2 id="integrace-h" class="h2" set:html={rich(t.manifest.title)} />
+      </div>
       <p class="manifest-text" data-scrub-words>{t.manifest.text}</p>
+      <p class="kicker proofs-title">{t.manifest.proofsTitle}</p>
+      <ul class="proofs" role="list">
+        {t.manifest.proofs.map((x, i) => (
+          <li class="proof">
+            <span class="proof-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+            <p class="proof-ref">{x.ref}</p>
+          </li>
+        ))}
+      </ul>
     </section>
 
     <!-- SLUŽBY: sticky stoh karet -->
     <section class="services wrap" id="sluzby" aria-labelledby="sluzby-h">
-      <h2 id="sluzby-h" class="h2">{t.services.title}</h2>
+      <div class="sec-head">
+        <p class="sec-n" aria-hidden="true"><b>{t.services.n}</b> {t.services.kicker}</p>
+        <h2 id="sluzby-h" class="h2" set:html={rich(t.services.title)} />
+      </div>
       <div class="stack" data-stack data-stack-top="15vh">
         {t.services.items.map((s) => (
           <article class="card" data-stack-card>
@@ -71,109 +99,161 @@ const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
       </div>
     </section>
 
-    <!-- UKÁZKA: tenhle web je reference -->
-    <section class="showcase wrap" id="ukazka" aria-labelledby="ukazka-h">
-      <h2 id="ukazka-h" class="h2">{t.showcase.title}</h2>
-      <div class="showcase-grid">
-        <p class="showcase-text">{t.showcase.text}</p>
-        <div>
-          <h3 class="kicker">{t.showcase.metricsTitle}</h3>
-          <dl class="metrics">
-            {t.showcase.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
-          </dl>
+    <!-- PÁS: co dodáváme, dvě šikmé pásky přes stránku (motiv tahu z loga); druhá je jen dekorace -->
+    <section class="band" aria-labelledby="band-h">
+      <h2 id="band-h" class="visually-hidden">{t.tech.title}</h2>
+      <div class="band-strip band-red">
+        <div class="marquee" data-marquee data-marquee-speed="40">
+          <ul data-marquee-track role="list">{t.tech.work.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <div class="band-strip band-dark" aria-hidden="true">
+        <div class="marquee" data-marquee="right" data-marquee-speed="28">
+          <ul data-marquee-track role="list">{t.tech.work.map((x) => <li>{x}</li>)}</ul>
         </div>
       </div>
     </section>
 
-    <!-- PROJEKTY -->
-    <section class="projects wrap" id="projekty" aria-labelledby="projekty-h">
-      <h2 id="projekty-h" class="h2">{t.projects.title}</h2>
-      <div class="tah" data-rule></div>
+    <!-- UKÁZKA: tenhle web je reference; přepínač animací = klidný režim celého webu -->
+    <section class="showcase wrap cv slant" id="ukazka" aria-labelledby="ukazka-h">
+      <div class="sec-head">
+        <p class="sec-n" aria-hidden="true"><b>{t.showcase.n}</b> {t.showcase.kicker}</p>
+        <h2 id="ukazka-h" class="h2" set:html={rich(t.showcase.title)} />
+      </div>
+      <p class="showcase-lead">{t.showcase.lead}</p>
+      <div class="showcase-grid">
+        <div class="happened">
+          <h3 class="kicker">{t.showcase.happenedTitle}</h3>
+          <ol class="happened-list" role="list">
+            {t.showcase.happened.map((x, i) => <li><span class="hn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><p>{x}</p></li>)}
+          </ol>
+          <button class="btn btn-line calm-demo" type="button" data-calm-demo hidden
+            data-off={t.showcase.toggle.off} data-on={t.showcase.toggle.on} data-system={t.showcase.toggle.system}>
+            <span class="calm-demo-dot" aria-hidden="true"></span><span data-calm-demo-label>{t.showcase.toggle.off}</span>
+          </button>
+        </div>
+        <div>
+          <h3 class="kicker">{t.showcase.metricsTitle}</h3>
+          <dl class="metrics">
+            {t.showcase.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}<span class="unit">{m.unit}</span></dd></div>)}
+          </dl>
+          <p class="metrics-source">{t.showcase.metricsSource}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEKTY: okno prohlížeče s celostránkovým screenshotem (hover / fokus = projetí webu), karta bota, řádky -->
+    <section class="projects wrap cv" id="projekty" aria-labelledby="projekty-h">
+      <div class="sec-head">
+        <p class="sec-n" aria-hidden="true"><b>{t.projects.n}</b> {t.projects.kicker}</p>
+        <h2 id="projekty-h" class="h2" set:html={rich(t.projects.title)} />
+      </div>
       <p class="lead">{t.projects.lead}</p>
-      <div class="featured">
-        {featured.map((p) => (
-          <article class="feat">
-            <div class="feat-shot" data-reveal>
-              <div class="feat-frame" data-speed-inner>
-                <Picture src={shots[p.shot!]} {...pic} sizes="(min-width: 900px) 44vw, 92vw" alt="" loading="lazy" />
+      <div class="works">
+        {works.map((p, i) => (
+          <article class={`work work-${p.kind}`}>
+            <div class="window" data-reveal>
+              <div class="window-bar" aria-hidden="true"><span class="window-tag">{String(i + 1).padStart(2, '0')}</span><span class="window-url">{p.domain ?? p.name}</span><span class="dots"><i></i><i></i><i></i></span></div>
+              <div class="shot">
+                <Picture src={shots[p.shot!]} formats={fmt} widths={[480, 800, 1200]} quality={p.kind === 'scroll' ? 62 : 70}
+                  sizes="(min-width: 900px) 44vw, 92vw" alt="" loading="lazy" class="shot-img" />
               </div>
             </div>
-            <div class="feat-meta">
-              <h3><a href={p.url}>{p.name}</a></h3>
+            <div class="work-meta">
+              <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
               <p>{p.text}</p>
-              <p class="tags">{p.stack.join(' · ')} <span class="by">— {p.by}</span></p>
+              <p class="tags">{p.stack.map((s) => <span>{s}</span>)}</p>
             </div>
           </article>
         ))}
       </div>
+
+      {bot && (
+        <article class="work work-bot">
+          <div class="dc" aria-hidden="true">
+            <div class="dc-banner"></div>
+            <div class="dc-avatar">
+              <Picture src={botAvatar} formats={fmt} widths={[96, 192]} sizes="96px" alt="" loading="lazy" />
+              <span class="dc-dot"></span>
+            </div>
+            <p class="dc-name">{t.projects.botName} <span class="dc-app">{t.projects.botApp}</span></p>
+            <p class="dc-status"><span class="dc-status-dot"></span>{t.projects.botOnline}</p>
+            <p class="dc-tags">{bot.stack.slice(0, 2).map((s) => <span>{s}</span>)}</p>
+          </div>
+          <div class="work-meta">
+            <h3>{bot.url ? <a class="work-link" href={bot.url}>{bot.name}</a> : bot.name}</h3>
+            <p>{bot.text}</p>
+            <p class="tags">{bot.stack.map((s) => <span>{s}</span>)}</p>
+          </div>
+        </article>
+      )}
+
       <ul class="rows" role="list">
-        {rest.map((p) => (
+        {rows.map((p) => (
           <li class="row">
-            <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+            <h3>{p.url ? <a class="work-link" href={p.url}>{p.name}</a> : p.name}</h3>
             <p>{p.text}</p>
-            <p class="tags">{p.stack.join(' · ')} <span class="by">— {p.by}</span></p>
+            <p class="tags">{p.stack.map((s) => <span>{s}</span>)}</p>
+            {p.domain && <p class="row-domain" aria-hidden="true">{p.domain}</p>}
           </li>
         ))}
       </ul>
     </section>
 
-    <!-- TÝM -->
-    <section class="team wrap" id="tym" aria-labelledby="tym-h">
-      <h2 id="tym-h" class="h2">{t.team.title}</h2>
+    <!-- TÝM: dva sloupce jedou při scrollu jinou rychlostí (CSS scroll-driven, site.css), portréty se odkryjí kruhem -->
+    <section class="team wrap cv" id="tym" aria-labelledby="tym-h">
+      <div class="sec-head">
+        <p class="sec-n" aria-hidden="true"><b>{t.team.n}</b> {t.team.kicker}</p>
+        <h2 id="tym-h" class="h2" set:html={rich(t.team.title)} />
+      </div>
+      <p class="lead">{t.team.lead}</p>
       <div class="people">
-        {t.team.people.map((m) => (
-          <article class="person">
-            <h3>{m.name}</h3>
+        {t.team.people.map((m, i) => (
+          <article class={`person person-${i ? 'fast' : 'slow'}`}>
+            <div class="avatar" data-reveal="circle">
+              <Picture src={photos[m.photo]} formats={fmt} widths={[320, 640]} sizes="(min-width: 900px) 19rem, 70vw" alt="" loading="lazy" />
+            </div>
+            <h3 class="person-name">{m.name}</h3>
             <p class="role">{m.role}</p>
-            <p>{m.text}</p>
+            <p class="person-text">{m.text}</p>
+            <ul class="skills" role="list">{m.skills.map((s) => <li>{s}</li>)}</ul>
             <p class="links">{m.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
           </article>
         ))}
       </div>
     </section>
 
-    <!-- POSTUP: sticky příběh, 4 kroky (stav obsahu, běží i při reduced motion) -->
-    <section class="process" id="postup" data-stages aria-labelledby="postup-h">
-      {t.process.steps.map((_, i) => <div class="stages-mark" style={`--at:${i * 70}vh`} data-stages-mark aria-hidden="true"></div>)}
-      <div class="stages-sticky wrap">
-        <h2 id="postup-h" class="h2">{t.process.title}</h2>
-        <div class="process-grid">
-          <ol class="stages-steps" aria-hidden="true">{t.process.steps.map((s, i) => <li data-stages-step><span class="step-i">{String(i + 1).padStart(2, '0')}</span> <span class="step-t">{s.title}</span></li>)}</ol>
-          <div class="stages-panels">
-            {t.process.steps.map((s, i) => (
-              <article class="stages-panel" data-stages-panel>
-                <p class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <p class="gets-label">{t.process.getsLabel}</p>
-                  <ul class="gets" role="list">{s.gets.map((g) => <li>{g}</li>)}</ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
+    <!-- POSTUP: časová osa 4 kroků vedle sebe (desktop) / pod sebou (mobil); osa se narýsuje scrollem (CSS scroll-driven) -->
+    <section class="process wrap cv" id="postup" aria-labelledby="postup-h">
+      <div class="sec-head">
+        <p class="sec-n" aria-hidden="true"><b>{t.process.n}</b> {t.process.kicker}</p>
+        <h2 id="postup-h" class="h2" set:html={rich(t.process.title)} />
       </div>
-    </section>
-
-    <!-- TECHNOLOGIE: nekonečný pás -->
-    <section class="tech" aria-labelledby="tech-h">
-      <h2 id="tech-h" class="kicker wrap">{t.tech.title}</h2>
-      <div class="marquee" data-marquee>
-        <ul data-marquee-track role="list">{t.tech.items.map((x) => <li>{x}</li>)}</ul>
-      </div>
-      <div class="marquee marquee-work" data-marquee="right" data-marquee-speed="28">
-        <ul data-marquee-track role="list">{t.tech.work.map((x) => <li>{x}</li>)}</ul>
+      <div class="timeline">
+        <div class="timeline-axis" aria-hidden="true"><div class="timeline-line"></div></div>
+        <ol class="timeline-steps" role="list">
+          {t.process.steps.map((s, i) => (
+            <li class="tl-step">
+              <span class="tl-dot" aria-hidden="true"></span>
+              <p class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+              <h3>{s.title}</h3>
+              <p class="tl-text">{s.text}</p>
+              <p class="gets-label">{t.process.getsLabel}</p>
+              <ul class="gets" role="list">{s.gets.map((g) => <li>{g}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
     <!-- KONTAKT: formulář (zatím nenapojený, BRIEF §6) -->
-    <section class="contact wrap" id="kontakt" aria-labelledby="kontakt-h">
-      <h2 id="kontakt-h" class="h2">{t.contact.title}</h2>
-      <div class="tah" data-rule></div>
+    <section class="contact wrap cv" id="kontakt" aria-labelledby="kontakt-h">
       <div class="contact-grid">
-        <div>
+        <div class="contact-panel">
+          <p class="sec-n" aria-hidden="true"><b>{t.contact.n}</b> {t.contact.kicker}</p>
+          <h2 id="kontakt-h" class="h2 contact-h" set:html={rich(t.contact.title)} />
           <p class="lead">{t.contact.lead}</p>
+          <ul class="contact-points" role="list">{t.contact.points.map((x) => <li>{x}</li>)}</ul>
           {(t.contact.email || t.contact.phone) && (
             <dl class="contact-dl">
               {t.contact.email && <div><dt>{t.contact.emailLabel}</dt><dd><a href={`mailto:${t.contact.email}`}>{t.contact.email}</a></dd></div>}
@@ -182,26 +262,45 @@ const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
           )}
         </div>
         <form class="form" data-form-stub novalidate>
-          <div class="field"><label for="f-name">{t.contact.form.name}</label><input id="f-name" name="name" autocomplete="name" required /></div>
-          <div class="field"><label for="f-email">{t.contact.form.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="form-row">
+            <div class="field"><label for="f-name">{t.contact.form.name}</label><input id="f-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="f-email">{t.contact.form.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          </div>
           <div class="field"><label for="f-phone">{t.contact.form.phone}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
           <fieldset class="field">
             <legend>{t.contact.form.service}</legend>
-            <div class="choices">
+            <div class="tiles">
               {t.contact.form.services.map((s, i) => (
-                <label class="choice"><input type="checkbox" name="service" value={s} id={`f-s${i}`} /> <span>{s}</span></label>
+                <label class="tile" for={`f-s${i}`}>
+                  <input class="tile-input" type="checkbox" name="service" value={s.title} id={`f-s${i}`} />
+                  <span class="tile-mark" aria-hidden="true"></span>
+                  <span class="tile-title">{s.title}</span>
+                  <span class="tile-text">{s.text}</span>
+                </label>
               ))}
             </div>
           </fieldset>
-          <div class="field"><label for="f-msg">{t.contact.form.message}</label><textarea id="f-msg" name="message" rows="5"></textarea></div>
-          <p><button class="btn" type="submit">{t.contact.form.submit}</button></p>
+          <fieldset class="field">
+            <legend>{t.contact.form.when}</legend>
+            <div class="chips">
+              {t.contact.form.whens.map((w, i) => (
+                <label class="chip" for={`f-w${i}`}><input type="radio" name="when" value={w} id={`f-w${i}`} /><span>{w}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-msg">{t.contact.form.message}</label>
+            <textarea id="f-msg" name="message" rows="4" aria-describedby="f-msg-hint"></textarea>
+            <p class="field-hint" id="f-msg-hint">{t.contact.form.messageHint}</p>
+          </div>
+          <p><button class="btn btn-lg" type="submit">{t.contact.form.submit}</button></p>
           <p class="form-status" role="status" data-form-status data-msg={t.contact.form.notConnected}></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer wrap">
+  <footer class="footer wrap cv">
     <Logo class="footer-logo" />
     <p class="footer-claim">{t.footer.claim}</p>
     <p class="footer-meta">© {new Date().getFullYear()} {t.footer.rights}</p>
@@ -210,7 +309,41 @@ const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
 
 <script>
   import { initLogo3d } from '../site-effects/logo3d';
+  import { isCalm, setCalm } from '../scripts/calm';
+  import { MQ } from '../scripts/bp';
   try { initLogo3d(); } catch (e) { console.error('[logo3d] init selhal:', e); }
+
+  // content-visibility (.cv, site.css) jen na start: první vykreslení a první layout (vynucený ScrollTriggerem při
+  // inicializaci efektů) jsou bez obsahu dolních sekcí → kratší dlouhé úlohy (TBT). Po načtení se .cv odebírá po jedné
+  // sekci v samostatných úlohách při nečinnosti (každá krátká), při první interakci hned všechny. Délka stránky je
+  // pak stálá dřív, než ji kdo měří (probe calm, header), a skutečné výšky nahradí zástupné.
+  {
+    const left = () => [...document.querySelectorAll<HTMLElement>('.cv')];
+    const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 400 }) : setTimeout(fn, 50));
+    const step = () => { const el = left()[0]; if (!el) return; el.classList.remove('cv'); idle(step); };
+    const all = () => { for (const ev of ['scroll', 'pointerdown', 'keydown', 'touchstart']) removeEventListener(ev, all); for (const el of left()) el.classList.remove('cv'); };
+    for (const ev of ['scroll', 'pointerdown', 'keydown', 'touchstart']) addEventListener(ev, all, { passive: true });
+    const start = () => setTimeout(() => idle(step), 0);
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  }
+
+  // přepínač animací v sekci Ukázka = klidný režim celého webu (stejný stav jako tlačítko v hlavičce)
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-calm-demo]')) {
+    const label = btn.querySelector<HTMLElement>('[data-calm-demo-label]')!;
+    const reduce = matchMedia(MQ.reduce);
+    const sync = () => {
+      const off = reduce.matches || isCalm();
+      btn.disabled = reduce.matches;
+      btn.classList.toggle('is-off', off);
+      label.textContent = (reduce.matches ? btn.dataset.system : off ? btn.dataset.on : btn.dataset.off) ?? '';
+    };
+    btn.hidden = false;
+    btn.addEventListener('click', () => { if (!reduce.matches) setCalm(!isCalm()); });
+    addEventListener('motion:calm', sync);
+    reduce.addEventListener('change', sync);
+    sync();
+  }
+
   // formulář zatím neodesílá (BRIEF §6): zpráva místo odeslání
   for (const f of document.querySelectorAll<HTMLFormElement>('[data-form-stub]')) {
     f.addEventListener('submit', (e) => {

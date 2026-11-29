@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-29T12:06:39.048Z",
-  "base": "http://localhost:4400",
+  "date": "2026-11-29T16:55:47.542Z",
+  "base": "http://localhost:4401",
   "pages": {
     "/ desktop": {
       "checks": [
         {
-          "what": "pokrytí okna v 31 krocích",
+          "what": "pokrytí okna v 30 krocích",
           "ok": true,
-          "detail": "min 30.6 % (8.0 obr.), varování 18"
+          "detail": "min 34.9 % (3.5 obr.), varování 11"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
@@ -16,114 +16,113 @@
         }
       ],
       "sections": [
-        "stack-on #stack",
-        "stages-on #postup"
+        "stack-on #stack"
       ],
       "coverage": [
         {
           "y": 0,
           "at": "0.0 obr.",
-          "pct": 67
+          "pct": 45.9
         },
         {
           "y": 450,
           "at": "0.5 obr.",
-          "pct": 67
+          "pct": 49.8
         },
         {
           "y": 900,
           "at": "1.0 obr.",
-          "pct": 68.9
+          "pct": 44
         },
         {
           "y": 1350,
           "at": "1.5 obr.",
-          "pct": 59.8
+          "pct": 53.6
         },
         {
           "y": 1800,
           "at": "2.0 obr.",
-          "pct": 65.6
+          "pct": 59.3
         },
         {
           "y": 2250,
           "at": "2.5 obr.",
-          "pct": 57.9
+          "pct": 59.8
         },
         {
           "y": 2700,
           "at": "3.0 obr.",
-          "pct": 38.3
+          "pct": 49.8
         },
         {
           "y": 3150,
           "at": "3.5 obr.",
-          "pct": 48.3
+          "pct": 34.9
         },
         {
           "y": 3600,
           "at": "4.0 obr.",
-          "pct": 42.1
+          "pct": 45.9
         },
         {
           "y": 4050,
           "at": "4.5 obr.",
-          "pct": 61.7
+          "pct": 48.3
         },
         {
-          "y": 4101,
+          "y": 4217,
           "at": "stack-on #stack poslední obrazovka",
-          "pct": 61.2
+          "pct": 57.4
         },
         {
           "y": 4500,
           "at": "5.0 obr.",
-          "pct": 44.5
+          "pct": 56
         },
         {
-          "y": 4551,
+          "y": 4667,
           "at": "stack-on #stack ½ obr. po konci",
-          "pct": 52.2
+          "pct": 55.5
         },
         {
           "y": 4950,
           "at": "5.5 obr.",
-          "pct": 42.1
+          "pct": 40.7
         },
         {
           "y": 5400,
           "at": "6.0 obr.",
-          "pct": 57.9
+          "pct": 57.4
         },
         {
           "y": 5850,
           "at": "6.5 obr.",
-          "pct": 82.8
+          "pct": 61.2
         },
         {
           "y": 6300,
           "at": "7.0 obr.",
-          "pct": 72.7
+          "pct": 44
         },
         {
           "y": 6750,
           "at": "7.5 obr.",
-          "pct": 48.3
+          "pct": 75.1
         },
         {
           "y": 7200,
           "at": "8.0 obr.",
-          "pct": 30.6
+          "pct": 88.5
         },
         {
           "y": 7650,
           "at": "8.5 obr.",
-          "pct": 42.6
+          "pct": 88
         },
         {
           "y": 8100,
           "at": "9.0 obr.",
-          "pct": 42.1
+          "pct": 76.6
         },
         {
           "y": 8550,
@@ -133,77 +132,65 @@
         {
           "y": 9000,
           "at": "10.0 obr.",
-          "pct": 42.1
+          "pct": 44
         },
         {
           "y": 9450,
           "at": "10.5 obr.",
-          "pct": 42.1
-        },
-        {
-          "y": 9798,
-          "at": "stages-on #postup poslední obrazovka",
-          "pct": 42.1
+          "pct": 73.2
         },
         {
           "y": 9900,
           "at": "11.0 obr.",
-          "pct": 44
-        },
-        {
-          "y": 10248,
-          "at": "stages-on #postup ½ obr. po konci",
-          "pct": 42.1
+          "pct": 59.3
         },
         {
           "y": 10350,
           "at": "11.5 obr.",
-          "pct": 40.2
+          "pct": 50.2
         },
         {
           "y": 10800,
           "at": "12.0 obr.",
-          "pct": 61.2
+          "pct": 51.7
         },
         {
           "y": 11250,
           "at": "12.5 obr.",
-          "pct": 46.4
+          "pct": 63.6
         },
         {
-          "y": 11360,
-          "at": "12.6 obr.",
-          "pct": 44
+          "y": 11700,
+          "at": "13.0 obr.",
+          "pct": 76.6
+        },
+        {
+          "y": 11972,
+          "at": "13.3 obr.",
+          "pct": 57.4
         }
       ],
       "warnings": [
-        "3.0 obr. (y 2700): 38.3 % (probe-invariants-_-desktop-2700.jpg)",
-        "3.5 obr. (y 3150): 48.3 % (probe-invariants-_-desktop-3150.jpg)",
-        "4.0 obr. (y 3600): 42.1 % (probe-invariants-_-desktop-3600.jpg)",
-        "5.0 obr. (y 4500): 44.5 % (probe-invariants-_-desktop-4500.jpg)",
-        "5.5 obr. (y 4950): 42.1 % (probe-invariants-_-desktop-4950.jpg)",
-        "7.5 obr. (y 6750): 48.3 % (probe-invariants-_-desktop-6750.jpg)",
-        "8.0 obr. (y 7200): 30.6 % (probe-invariants-_-desktop-7200.jpg)",
-        "8.5 obr. (y 7650): 42.6 % (probe-invariants-_-desktop-7650.jpg)",
-        "9.0 obr. (y 8100): 42.1 % (probe-invariants-_-desktop-8100.jpg)",
+        "0.0 obr. (y 0): 45.9 % (probe-invariants-_-desktop-0.jpg)",
+        "0.5 obr. (y 450): 49.8 % (probe-invariants-_-desktop-450.jpg)",
+        "1.0 obr. (y 900): 44 % (probe-invariants-_-desktop-900.jpg)",
+        "3.0 obr. (y 2700): 49.8 % (probe-invariants-_-desktop-2700.jpg)",
+        "3.5 obr. (y 3150): 34.9 % (probe-invariants-_-desktop-3150.jpg)",
+        "4.0 obr. (y 3600): 45.9 % (probe-invariants-_-desktop-3600.jpg)",
+        "4.5 obr. (y 4050): 48.3 % (probe-invariants-_-desktop-4050.jpg)",
+        "5.5 obr. (y 4950): 40.7 % (probe-invariants-_-desktop-4950.jpg)",
+        "7.0 obr. (y 6300): 44 % (probe-invariants-_-desktop-6300.jpg)",
         "9.5 obr. (y 8550): 42.1 % (probe-invariants-_-desktop-8550.jpg)",
-        "10.0 obr. (y 9000): 42.1 % (probe-invariants-_-desktop-9000.jpg)",
-        "10.5 obr. (y 9450): 42.1 % (probe-invariants-_-desktop-9450.jpg)",
-        "stages-on #postup poslední obrazovka (y 9798): 42.1 % (probe-invariants-_-desktop-9798.jpg)",
-        "11.0 obr. (y 9900): 44 % (probe-invariants-_-desktop-9900.jpg)",
-        "stages-on #postup ½ obr. po konci (y 10248): 42.1 % (probe-invariants-_-desktop-10248.jpg)",
-        "11.5 obr. (y 10350): 40.2 % (probe-invariants-_-desktop-10350.jpg)",
-        "12.5 obr. (y 11250): 46.4 % (probe-invariants-_-desktop-11250.jpg)",
-        "12.6 obr. (y 11360): 44 % (probe-invariants-_-desktop-11360.jpg)"
+        "10.0 obr. (y 9000): 44 % (probe-invariants-_-desktop-9000.jpg)"
       ],
       "errors": []
     },
     "/ mobil": {
       "checks": [
         {
-          "what": "pokrytí okna v 30 krocích",
+          "what": "pokrytí okna v 35 krocích",
           "ok": true,
-          "detail": "min 36.9 % (8.5 obr.), varování 8"
+          "detail": "min 61 % (4.5 obr.), varování 0"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
@@ -212,29 +199,28 @@
         }
       ],
       "sections": [
-        "stack-on #stack",
-        "stages-on #postup"
+        "stack-on #stack"
       ],
       "coverage": [
         {
           "y": 0,
           "at": "0.0 obr.",
-          "pct": 82.1
+          "pct": 73.3
         },
         {
           "y": 422,
           "at": "0.5 obr.",
-          "pct": 73.3
+          "pct": 75.9
         },
         {
           "y": 844,
           "at": "1.0 obr.",
-          "pct": 67.2
+          "pct": 91.8
         },
         {
           "y": 1266,
           "at": "1.5 obr.",
-          "pct": 71.3
+          "pct": 65.1
         },
         {
           "y": 1688,
@@ -244,42 +230,42 @@
         {
           "y": 2110,
           "at": "2.5 obr.",
-          "pct": 79.5
+          "pct": 73.3
         },
         {
           "y": 2532,
           "at": "3.0 obr.",
-          "pct": 75.9
-        },
-        {
-          "y": 2803,
-          "at": "stack-on #stack poslední obrazovka",
-          "pct": 80
+          "pct": 91.8
         },
         {
           "y": 2954,
           "at": "3.5 obr.",
-          "pct": 75.4
+          "pct": 85.6
         },
         {
-          "y": 3225,
-          "at": "stack-on #stack ½ obr. po konci",
-          "pct": 67.7
+          "y": 3312,
+          "at": "stack-on #stack poslední obrazovka",
+          "pct": 84.1
         },
         {
           "y": 3376,
           "at": "4.0 obr.",
-          "pct": 67.2
+          "pct": 80
+        },
+        {
+          "y": 3734,
+          "at": "stack-on #stack ½ obr. po konci",
+          "pct": 63.1
         },
         {
           "y": 3798,
           "at": "4.5 obr.",
-          "pct": 63.6
+          "pct": 61
         },
         {
           "y": 4220,
           "at": "5.0 obr.",
-          "pct": 67.2
+          "pct": 69.7
         },
         {
           "y": 4642,
@@ -289,102 +275,118 @@
         {
           "y": 5064,
           "at": "6.0 obr.",
-          "pct": 71.8
+          "pct": 71.3
         },
         {
           "y": 5486,
           "at": "6.5 obr.",
-          "pct": 85.6
+          "pct": 67.2
         },
         {
           "y": 5908,
           "at": "7.0 obr.",
-          "pct": 71.8
+          "pct": 77.4
         },
         {
           "y": 6330,
           "at": "7.5 obr.",
-          "pct": 55.4
+          "pct": 89.7
         },
         {
           "y": 6752,
           "at": "8.0 obr.",
-          "pct": 50.8
+          "pct": 85.6
         },
         {
           "y": 7174,
           "at": "8.5 obr.",
-          "pct": 36.9
+          "pct": 91.8
         },
         {
           "y": 7596,
           "at": "9.0 obr.",
-          "pct": 39
+          "pct": 85.6
         },
         {
           "y": 8018,
           "at": "9.5 obr.",
-          "pct": 39
+          "pct": 77.4
         },
         {
           "y": 8440,
           "at": "10.0 obr.",
-          "pct": 39
+          "pct": 71.8
         },
         {
           "y": 8862,
           "at": "10.5 obr.",
-          "pct": 39
-        },
-        {
-          "y": 8881,
-          "at": "stages-on #postup poslední obrazovka",
-          "pct": 39
+          "pct": 65.1
         },
         {
           "y": 9284,
           "at": "11.0 obr.",
-          "pct": 43.1
-        },
-        {
-          "y": 9303,
-          "at": "stages-on #postup ½ obr. po konci",
-          "pct": 46.7
+          "pct": 71.3
         },
         {
           "y": 9706,
           "at": "11.5 obr.",
-          "pct": 77.4
+          "pct": 63.1
         },
         {
           "y": 10128,
           "at": "12.0 obr.",
-          "pct": 88.2
+          "pct": 77.4
         },
         {
-          "y": 10421,
-          "at": "12.3 obr.",
-          "pct": 75.9
+          "y": 10550,
+          "at": "12.5 obr.",
+          "pct": 95.9
+        },
+        {
+          "y": 10972,
+          "at": "13.0 obr.",
+          "pct": 100
+        },
+        {
+          "y": 11394,
+          "at": "13.5 obr.",
+          "pct": 85.6
+        },
+        {
+          "y": 11816,
+          "at": "14.0 obr.",
+          "pct": 67.7
+        },
+        {
+          "y": 12238,
+          "at": "14.5 obr.",
+          "pct": 71.3
+        },
+        {
+          "y": 12660,
+          "at": "15.0 obr.",
+          "pct": 91.8
+        },
+        {
+          "y": 13082,
+          "at": "15.5 obr.",
+          "pct": 75.4
+        },
+        {
+          "y": 13170,
+          "at": "15.6 obr.",
+          "pct": 73.8
         }
       ],
-      "warnings": [
-        "8.5 obr. (y 7174): 36.9 % (probe-invariants-_-mobil-7174.jpg)",
-        "9.0 obr. (y 7596): 39 % (probe-invariants-_-mobil-7596.jpg)",
-        "9.5 obr. (y 8018): 39 % (probe-invariants-_-mobil-8018.jpg)",
-        "10.0 obr. (y 8440): 39 % (probe-invariants-_-mobil-8440.jpg)",
-        "10.5 obr. (y 8862): 39 % (probe-invariants-_-mobil-8862.jpg)",
-        "stages-on #postup poslední obrazovka (y 8881): 39 % (probe-invariants-_-mobil-8881.jpg)",
-        "11.0 obr. (y 9284): 43.1 % (probe-invariants-_-mobil-9284.jpg)",
-        "stages-on #postup ½ obr. po konci (y 9303): 46.7 % (probe-invariants-_-mobil-9303.jpg)"
-      ],
+      "warnings": [],
       "errors": []
     },
     "/en/ desktop": {
       "checks": [
         {
-          "what": "pokrytí okna v 31 krocích",
+          "what": "pokrytí okna v 30 krocích",
           "ok": true,
-          "detail": "min 30.6 % (8.0 obr.), varování 18"
+          "detail": "min 34.9 % (3.5 obr.), varování 9"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
@@ -393,194 +395,179 @@
         }
       ],
       "sections": [
-        "stack-on #stack",
-        "stages-on #postup"
+        "stack-on #stack"
       ],
       "coverage": [
         {
           "y": 0,
           "at": "0.0 obr.",
-          "pct": 67
+          "pct": 45.9
         },
         {
           "y": 450,
           "at": "0.5 obr.",
-          "pct": 65.1
+          "pct": 49.8
         },
         {
           "y": 900,
           "at": "1.0 obr.",
-          "pct": 67
+          "pct": 44
         },
         {
           "y": 1350,
           "at": "1.5 obr.",
-          "pct": 57.9
+          "pct": 55.5
         },
         {
           "y": 1800,
           "at": "2.0 obr.",
-          "pct": 57.9
+          "pct": 59.3
         },
         {
           "y": 2250,
           "at": "2.5 obr.",
-          "pct": 57.4
+          "pct": 59.8
         },
         {
           "y": 2700,
           "at": "3.0 obr.",
-          "pct": 40.2
+          "pct": 47.8
         },
         {
           "y": 3150,
           "at": "3.5 obr.",
-          "pct": 40.7
+          "pct": 34.9
         },
         {
           "y": 3600,
           "at": "4.0 obr.",
-          "pct": 45.9
+          "pct": 49.8
         },
         {
           "y": 4050,
           "at": "4.5 obr.",
-          "pct": 57.4
+          "pct": 50.2
         },
         {
-          "y": 4173,
+          "y": 4216,
           "at": "stack-on #stack poslední obrazovka",
-          "pct": 65.1
+          "pct": 55.5
         },
         {
           "y": 4500,
           "at": "5.0 obr.",
-          "pct": 44
+          "pct": 56
         },
         {
-          "y": 4623,
+          "y": 4666,
           "at": "stack-on #stack ½ obr. po konci",
-          "pct": 50.2
+          "pct": 53.6
         },
         {
           "y": 4950,
           "at": "5.5 obr.",
-          "pct": 40.2
+          "pct": 40.7
         },
         {
           "y": 5400,
           "at": "6.0 obr.",
-          "pct": 56
+          "pct": 54.1
         },
         {
           "y": 5850,
           "at": "6.5 obr.",
-          "pct": 76.6
+          "pct": 80.4
         },
         {
           "y": 6300,
           "at": "7.0 obr.",
-          "pct": 72.7
+          "pct": 54.1
         },
         {
           "y": 6750,
           "at": "7.5 obr.",
-          "pct": 47.8
+          "pct": 63.6
         },
         {
           "y": 7200,
           "at": "8.0 obr.",
-          "pct": 30.6
+          "pct": 82.3
         },
         {
           "y": 7650,
           "at": "8.5 obr.",
-          "pct": 42.6
+          "pct": 88.5
         },
         {
           "y": 8100,
           "at": "9.0 obr.",
-          "pct": 38.3
+          "pct": 82.8
         },
         {
           "y": 8550,
           "at": "9.5 obr.",
-          "pct": 38.3
+          "pct": 57.4
         },
         {
           "y": 9000,
           "at": "10.0 obr.",
-          "pct": 38.3
+          "pct": 47.8
         },
         {
           "y": 9450,
           "at": "10.5 obr.",
-          "pct": 38.3
-        },
-        {
-          "y": 9871,
-          "at": "stages-on #postup poslední obrazovka",
-          "pct": 38.3
+          "pct": 57.9
         },
         {
           "y": 9900,
           "at": "11.0 obr.",
-          "pct": 44
-        },
-        {
-          "y": 10321,
-          "at": "stages-on #postup ½ obr. po konci",
-          "pct": 38.3
+          "pct": 70.8
         },
         {
           "y": 10350,
           "at": "11.5 obr.",
-          "pct": 40.7
+          "pct": 55.5
         },
         {
           "y": 10800,
           "at": "12.0 obr.",
-          "pct": 56
+          "pct": 55.5
         },
         {
           "y": 11250,
           "at": "12.5 obr.",
-          "pct": 45.9
+          "pct": 61.7
         },
         {
-          "y": 11433,
-          "at": "12.7 obr.",
-          "pct": 44
+          "y": 11700,
+          "at": "13.0 obr.",
+          "pct": 67
+        },
+        {
+          "y": 12138,
+          "at": "13.5 obr.",
+          "pct": 49.8
         }
       ],
       "warnings": [
-        "3.0 obr. (y 2700): 40.2 % (probe-invariants-_en_-desktop-2700.jpg)",
-        "3.5 obr. (y 3150): 40.7 % (probe-invariants-_en_-desktop-3150.jpg)",
-        "4.0 obr. (y 3600): 45.9 % (probe-invariants-_en_-desktop-3600.jpg)",
-        "5.0 obr. (y 4500): 44 % (probe-invariants-_en_-desktop-4500.jpg)",
-        "5.5 obr. (y 4950): 40.2 % (probe-invariants-_en_-desktop-4950.jpg)",
-        "7.5 obr. (y 6750): 47.8 % (probe-invariants-_en_-desktop-6750.jpg)",
-        "8.0 obr. (y 7200): 30.6 % (probe-invariants-_en_-desktop-7200.jpg)",
-        "8.5 obr. (y 7650): 42.6 % (probe-invariants-_en_-desktop-7650.jpg)",
-        "9.0 obr. (y 8100): 38.3 % (probe-invariants-_en_-desktop-8100.jpg)",
-        "9.5 obr. (y 8550): 38.3 % (probe-invariants-_en_-desktop-8550.jpg)",
-        "10.0 obr. (y 9000): 38.3 % (probe-invariants-_en_-desktop-9000.jpg)",
-        "10.5 obr. (y 9450): 38.3 % (probe-invariants-_en_-desktop-9450.jpg)",
-        "stages-on #postup poslední obrazovka (y 9871): 38.3 % (probe-invariants-_en_-desktop-9871.jpg)",
-        "11.0 obr. (y 9900): 44 % (probe-invariants-_en_-desktop-9900.jpg)",
-        "stages-on #postup ½ obr. po konci (y 10321): 38.3 % (probe-invariants-_en_-desktop-10321.jpg)",
-        "11.5 obr. (y 10350): 40.7 % (probe-invariants-_en_-desktop-10350.jpg)",
-        "12.5 obr. (y 11250): 45.9 % (probe-invariants-_en_-desktop-11250.jpg)",
-        "12.7 obr. (y 11433): 44 % (probe-invariants-_en_-desktop-11433.jpg)"
+        "0.0 obr. (y 0): 45.9 % (probe-invariants-_en_-desktop-0.jpg)",
+        "0.5 obr. (y 450): 49.8 % (probe-invariants-_en_-desktop-450.jpg)",
+        "1.0 obr. (y 900): 44 % (probe-invariants-_en_-desktop-900.jpg)",
+        "3.0 obr. (y 2700): 47.8 % (probe-invariants-_en_-desktop-2700.jpg)",
+        "3.5 obr. (y 3150): 34.9 % (probe-invariants-_en_-desktop-3150.jpg)",
+        "4.0 obr. (y 3600): 49.8 % (probe-invariants-_en_-desktop-3600.jpg)",
+        "5.5 obr. (y 4950): 40.7 % (probe-invariants-_en_-desktop-4950.jpg)",
+        "10.0 obr. (y 9000): 47.8 % (probe-invariants-_en_-desktop-9000.jpg)",
+        "13.5 obr. (y 12138): 49.8 % (probe-invariants-_en_-desktop-12138.jpg)"
       ],
       "errors": []
     },
     "/en/ mobil": {
       "checks": [
         {
-          "what": "pokrytí okna v 31 krocích",
+          "what": "pokrytí okna v 35 krocích",
           "ok": true,
-          "detail": "min 34.9 % (8.5 obr.), varování 8"
+          "detail": "min 61 % (1.5 obr.), varování 0"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
@@ -589,176 +576,186 @@
         }
       ],
       "sections": [
-        "stack-on #stack",
-        "stages-on #postup"
+        "stack-on #stack"
       ],
       "coverage": [
         {
           "y": 0,
           "at": "0.0 obr.",
-          "pct": 85.6
+          "pct": 73.3
         },
         {
           "y": 422,
           "at": "0.5 obr.",
-          "pct": 69.2
+          "pct": 73.8
         },
         {
           "y": 844,
           "at": "1.0 obr.",
-          "pct": 69.7
+          "pct": 91.8
         },
         {
           "y": 1266,
           "at": "1.5 obr.",
-          "pct": 75.4
+          "pct": 61
         },
         {
           "y": 1688,
           "at": "2.0 obr.",
-          "pct": 67.7
+          "pct": 77.4
         },
         {
           "y": 2110,
           "at": "2.5 obr.",
-          "pct": 81.5
+          "pct": 67.2
         },
         {
           "y": 2532,
           "at": "3.0 obr.",
-          "pct": 75.4
-        },
-        {
-          "y": 2891,
-          "at": "stack-on #stack poslední obrazovka",
-          "pct": 73.8
+          "pct": 91.8
         },
         {
           "y": 2954,
           "at": "3.5 obr.",
-          "pct": 69.7
+          "pct": 83.6
         },
         {
-          "y": 3313,
-          "at": "stack-on #stack ½ obr. po konci",
-          "pct": 69.2
+          "y": 3312,
+          "at": "stack-on #stack poslední obrazovka",
+          "pct": 80
         },
         {
           "y": 3376,
           "at": "4.0 obr.",
-          "pct": 69.2
+          "pct": 75.9
+        },
+        {
+          "y": 3734,
+          "at": "stack-on #stack ½ obr. po konci",
+          "pct": 63.1
         },
         {
           "y": 3798,
           "at": "4.5 obr.",
-          "pct": 69.2
+          "pct": 61.5
         },
         {
           "y": 4220,
           "at": "5.0 obr.",
-          "pct": 67.2
+          "pct": 71.8
         },
         {
           "y": 4642,
           "at": "5.5 obr.",
-          "pct": 87.7
+          "pct": 80
         },
         {
           "y": 5064,
           "at": "6.0 obr.",
-          "pct": 79.5
+          "pct": 71.8
         },
         {
           "y": 5486,
           "at": "6.5 obr.",
-          "pct": 77.9
+          "pct": 65.1
         },
         {
           "y": 5908,
           "at": "7.0 obr.",
-          "pct": 67.2
+          "pct": 77.4
         },
         {
           "y": 6330,
           "at": "7.5 obr.",
-          "pct": 67.2
+          "pct": 88.2
         },
         {
           "y": 6752,
           "at": "8.0 obr.",
-          "pct": 46.7
+          "pct": 93.8
         },
         {
           "y": 7174,
           "at": "8.5 obr.",
-          "pct": 34.9
+          "pct": 91.8
         },
         {
           "y": 7596,
           "at": "9.0 obr.",
-          "pct": 39
+          "pct": 85.6
         },
         {
           "y": 8018,
           "at": "9.5 obr.",
-          "pct": 39
+          "pct": 77.4
         },
         {
           "y": 8440,
           "at": "10.0 obr.",
-          "pct": 36.9
+          "pct": 75.4
         },
         {
           "y": 8862,
           "at": "10.5 obr.",
-          "pct": 36.9
-        },
-        {
-          "y": 9025,
-          "at": "stages-on #postup poslední obrazovka",
-          "pct": 36.9
+          "pct": 61
         },
         {
           "y": 9284,
           "at": "11.0 obr.",
-          "pct": 57.4
-        },
-        {
-          "y": 9447,
-          "at": "stages-on #postup ½ obr. po konci",
-          "pct": 46.7
+          "pct": 77.4
         },
         {
           "y": 9706,
           "at": "11.5 obr.",
-          "pct": 61.5
+          "pct": 71.8
         },
         {
           "y": 10128,
           "at": "12.0 obr.",
-          "pct": 91.8
+          "pct": 75.4
         },
         {
           "y": 10550,
           "at": "12.5 obr.",
+          "pct": 91.8
+        },
+        {
+          "y": 10972,
+          "at": "13.0 obr.",
+          "pct": 100
+        },
+        {
+          "y": 11394,
+          "at": "13.5 obr.",
+          "pct": 85.6
+        },
+        {
+          "y": 11816,
+          "at": "14.0 obr.",
+          "pct": 80
+        },
+        {
+          "y": 12238,
+          "at": "14.5 obr.",
+          "pct": 73.3
+        },
+        {
+          "y": 12660,
+          "at": "15.0 obr.",
           "pct": 77.9
         },
         {
-          "y": 10565,
-          "at": "12.5 obr.",
-          "pct": 75.9
+          "y": 13082,
+          "at": "15.5 obr.",
+          "pct": 82.1
+        },
+        {
+          "y": 13342,
+          "at": "15.8 obr.",
+          "pct": 73.8
         }
       ],
-      "warnings": [
-        "8.0 obr. (y 6752): 46.7 % (probe-invariants-_en_-mobil-6752.jpg)",
-        "8.5 obr. (y 7174): 34.9 % (probe-invariants-_en_-mobil-7174.jpg)",
-        "9.0 obr. (y 7596): 39 % (probe-invariants-_en_-mobil-7596.jpg)",
-        "9.5 obr. (y 8018): 39 % (probe-invariants-_en_-mobil-8018.jpg)",
-        "10.0 obr. (y 8440): 36.9 % (probe-invariants-_en_-mobil-8440.jpg)",
-        "10.5 obr. (y 8862): 36.9 % (probe-invariants-_en_-mobil-8862.jpg)",
-        "stages-on #postup poslední obrazovka (y 9025): 36.9 % (probe-invariants-_en_-mobil-9025.jpg)",
-        "stages-on #postup ½ obr. po konci (y 9447): 46.7 % (probe-invariants-_en_-mobil-9447.jpg)"
-      ],
+      "warnings": [],
       "errors": []
     }
   },

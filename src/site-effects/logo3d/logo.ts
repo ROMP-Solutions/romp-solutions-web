@@ -27,6 +27,57 @@ export const LOGO = {
   },
 };
 
+/** jednotek SVG na 1 jednotku světa 3D scény */
+export const K = 30;
+
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+
+/**
+ * Dráha složení loga podle průběhu p (0 → 1), sdílená 3D scénou (scene.ts) i 2D vrstvami (index.ts).
+ * Jednotky světa (1 = K jednotek SVG), osa y nahoru, z ke kameře; posuny tahu jsou relativně k jeho domovu.
+ *  0 – 0,72  P se otočí o 360° (+ dorovnání náklonu) a přiblíží se z hloubky
+ *  0 – 0,18  na začátku je jen červená kapka, proudy z ní vytečou
+ *  0 – 0,7   červené proudy (jako voda) krouží PROTI směru otáčení P kolem jeho dolní části (theta = úhel čela
+ *            proudů, klesá; P se točí s rostoucím úhlem)
+ *  0,42 – 0,8 proudy se sbíhají: čelo každého proudu doteče na horní hranu nohy R a proud se srovná do šikmého
+ *            pruhu v jejím tvaru (form; proudy postupně, čelo dřív než konec)
+ *  0,74 – 0,9 noha se z pruhů naplní zdola nahoru (fill), pruhy zmizí v plné noze
+ *  0,9 – 1   zacvaknutí (krátký dosed)
+ * 2D vrstvy (bez WebGL) proudy nemají: tah oběhne P po stejné dráze (ox, oy, oz) a dosedne.
+ */
+export function motionAt(p: number) {
+  const tp = smoother(clamp01(p / 0.72));
+  const x = clamp01(p / 0.7);
+  const to = smoother(x);
+  const vel = (30 * x * x * (1 - x) * (1 - x)) / 1.875; // rychlost oběhu 0 → 1 → 0
+  const form = clamp01((p - 0.42) / 0.38);
+  const fill = smoother(clamp01((p - 0.74) / 0.16));
+  const loose = 1 - smoother(form);
+  // P se otáčí s rostoucím úhlem, proudy s klesajícím → tečou proti němu (1,25 otáčky)
+  const theta = 2.5 * Math.PI * (1 - to);
+  const dx = (LOGO.pivot.r[0] - LOGO.pivot.p[0]) / K; // vzdálenost nohy od osy P
+  const rx = dx * (1 + 0.32 * loose);
+  const rz = 0.62 * loose;
+  return {
+    pRotX: 0.04 * (1 - tp),
+    pRotY: -(2 * Math.PI + 0.4) * (1 - tp),
+    pZ: -0.45 * (1 - tp),
+    theta,
+    /** proudy vytékají z kapky (0 = jen kapka) */
+    emerge: smoother(clamp01(p / 0.18)),
+    vel,
+    form,
+    fill,
+    // 2D tah (bez WebGL): oběh kolem P a dosednutí
+    ox: rx * Math.cos(theta) - dx,
+    oy: (0.1 * Math.sin(2 * theta) + 0.05) * loose,
+    oz: -rz * Math.sin(theta),
+    stretch: 1 + 0.3 * vel * loose,
+    bump: Math.sin(clamp01((p - 0.9) / 0.1) * Math.PI),
+  };
+}
+
 /** transform-origin dílu v % výřezu LOGO.view */
 export const origin = (pt: readonly [number, number]) => {
   const [x, y, w, h] = LOGO.view;

@@ -1,21 +1,26 @@
 /**
- * 3D scéna loga ROMP (běží ve workeru na OffscreenCanvas). Dva vytažené díly z geometrie LOGO (logo.ts):
- * bílé P a červený tah. Přední stěna dílu = přesná barva značky (emissive, bez tone mappingu), boky a zkosení
- * stínuje světlo a prostředí (RoomEnvironment) → hloubka. Kamera je nastavená tak, aby se hotové logo ve 3D
- * krylo s 2D vrstvami (canvas = výřez LOGO.view + 20 % na každou stranu, přední stěna v rovině z = 0).
- * Kreslí jen při změně: dotahuje průběh a náklon k cíli (1 − e^(−12·dt)), pak stojí.
+ * 3D scéna loga ROMP (běží ve workeru na OffscreenCanvas). Díly z geometrie LOGO (logo.ts):
+ *  - bílé P: vytažený tvar se zkosením, při scrollu se otočí o 360°;
+ *  - červené proudy: N tenkých trubiček (jedna geometrie, jeden draw call), které jako proudy vody krouží proti
+ *    otáčení P kolem jeho dolní části, vlní se, pak se čelem napřed srovnají do šikmých pruhů v místě nohy R;
+ *  - noha R: vytažený rovnoběžník, který se z pruhů naplní zdola nahoru (měřítko y od spodní hrany), pruhy
+ *    pod hladinou zmizí. Hotová noha = přesná barva značky.
+ * Dráha je sdílená s 2D vrstvami (motionAt v logo.ts). Přední stěny hotových dílů = emissive v barvě značky
+ * (bez tone mappingu), boky a proudy stínuje světlo a prostředí (RoomEnvironment).
+ * Kamera je nastavená tak, aby se hotové logo ve 3D krylo s 2D vrstvami (canvas = výřez LOGO.view + 20 % na každou
+ * stranu, přední stěna v rovině z = 0). Kreslí jen při změně; dokud proudy tečou, vlní se i bez scrollu.
  */
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, Shape, Path, ExtrudeGeometry, Mesh, MeshStandardMaterial, Group,
-  Color, PMREMGenerator, DirectionalLight, SRGBColorSpace, NoToneMapping, Vector3, MathUtils,
+  WebGLRenderer, Scene, PerspectiveCamera, Shape, Path, ExtrudeGeometry, BufferGeometry, BufferAttribute,
+  DynamicDrawUsage, Mesh, MeshStandardMaterial, Group, Color, PMREMGenerator,
+  DirectionalLight, SRGBColorSpace, NoToneMapping, Vector3, MathUtils, IcosahedronGeometry,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { LOGO } from './logo';
+import { LOGO, K, motionAt } from './logo';
 
 type State = { p: number; mx: number; my: number; w: number; h: number; dpr: number; mobile: boolean; visible: boolean };
 export type SceneApi = { state: (s: State) => void };
 
-const K = 30; // jednotek SVG na 1 jednotku světa
 const [CX, CY] = LOGO.center;
 const v = (pt: readonly [number, number]): [number, number] => [(pt[0] - CX) / K, (CY - pt[1]) / K];
 const DEPTH = 0.32;
@@ -25,8 +30,7 @@ const BLEED = 1.4;
 const FOV = 28;
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-const inOut3 = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
 
 function shapeP() {
   const P = LOGO.shape.p;
@@ -68,7 +72,134 @@ function part(shape: Shape, pivot: readonly [number, number], color: string, mob
   const mesh = new Mesh(geo, [cap, side]);
   const home = new Vector3(px, py, 0);
   mesh.position.copy(home);
-  return { mesh, home, cap };
+  return { mesh, home, cap, side };
+}
+
+/**
+ * Proudy: N trubiček po M bodech, průřez K vrcholů. Středová čára se počítá v každém snímku (update), z ní
+ * prstence (rámec z tečny a osy y). Souřadnice skupiny (stejné jako díly).
+ * Na začátku je jen kapka; proudy z ní vytečou čelem napřed (emerge) a krouží kolem osy P.
+ * Bez průniku písmenem: poloměr víru > nejvzdálenější bod dříku od osy otáčení P (√(0,81² + 0,35²) ≈ 0,88 + náklon),
+ * osa víru jede s P do hloubky (axisZ = pZ); při sbíhání proud nejdřív oběhne PŘED písmeno (swing) a teprve odtud
+ * vteče do pruhu nohy (cíl je vedle dříku a pod obloukem, mimo P).
+ */
+const TAU = Math.PI * 2;
+function streams(color: string, mobile: boolean) {
+  const N = mobile ? 5 : 7, M = mobile ? 36 : 52, KR = 6;
+  const verts = N * M * KR;
+  const pos = new BufferAttribute(new Float32Array(verts * 3), 3).setUsage(DynamicDrawUsage);
+  const nor = new BufferAttribute(new Float32Array(verts * 3), 3).setUsage(DynamicDrawUsage);
+  const idx: number[] = [];
+  for (let s = 0; s < N; s++) for (let m = 0; m < M - 1; m++) for (let j = 0; j < KR; j++) {
+    const a = (s * M + m) * KR + j, b = (s * M + m) * KR + ((j + 1) % KR);
+    const c = a + KR, d = b + KR;
+    idx.push(a, b, c, b, d, c); // normála ven (rámec N, B = T × N)
+  }
+  const geo = new BufferGeometry();
+  geo.setAttribute('position', pos);
+  geo.setAttribute('normal', nor);
+  geo.setIndex(idx);
+  const col = new Color(color);
+  // jeden typ materiálu pro celou scénu (MeshStandard, bez vlastních shaderů a ořezu) = jeden program: překlad
+  // shaderů v GPU procesu (ANGLE / D3D) při startu blokoval i hlavní vlákno stránky (Lighthouse TBT)
+  const mat = new MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.22, roughness: 0.14, metalness: 0, envMapIntensity: 1.3 });
+  const mesh = new Mesh(geo, mat);
+  mesh.frustumCulled = false;
+
+  // kapka na začátku (vlní se měřítkem v JS, stejný materiál jako proudy), proudy z ní vytečou
+  const drop = new Mesh(new IcosahedronGeometry(0.26, mobile ? 3 : 5), mat);
+
+  // osa víru = osa otáčení P (x = pivot P, z = pZ), výška = pás dolní části P; cíl = šikmé pruhy v noze R
+  const [pcx] = v(LOGO.pivot.p);
+  const [, rcy] = v(LOGO.pivot.r);
+  const [A, B, C, D] = LOGO.shape.r.map(v); // vlevo nahoře, vpravo nahoře, vpravo dole, vlevo dole
+  const legW = Math.hypot(B[0] - A[0], B[1] - A[1]);
+  const stripeR = (legW / N) * 0.36;
+  const cfg = Array.from({ length: N }, (_, i) => ({
+    phase: (i / N) * 1.1,
+    r: 1.1 + 0.05 * Math.sin(i * 2.3),
+    y: rcy + 0.12 + ((i + 0.5) / N - 0.5) * 0.62,
+    len: 1.5 + 0.45 * ((i * 0.618) % 1),
+    delay: N > 1 ? (i / (N - 1)) * 0.35 : 0,
+    s: (i + 0.5) / N,
+  }));
+  const mid = cfg[Math.floor(N / 2)];
+  const line = new Float32Array(M * 3);
+  const rad = new Float32Array(M);
+  const T = new Vector3(), Nn = new Vector3(), Bn = new Vector3(), UP = new Vector3(0, 1, 0);
+  const dropAt = new Vector3();
+
+  /** kapka = čelo prostředního proudu v okamžiku startu (theta0, axisZ0) */
+  const setDrop = (theta0: number, axisZ0: number) => {
+    const ang = theta0 + mid.phase;
+    dropAt.set(pcx + mid.r * Math.cos(ang), mid.y, axisZ0 - mid.r * Math.sin(ang));
+  };
+
+  /** level = výška hladiny plnění nohy (pod ní pruhy mizí); vrací, zda je ještě něco vidět */
+  const update = (theta: number, form: number, level: number, time: number, vel: number, emerge: number, axisZ: number) => {
+    let any = false;
+    const ds = Math.max(0.001, 1 - smooth(emerge * 1.25));
+    drop.visible = ds > 0.01;
+    drop.position.copy(dropAt);
+    drop.scale.set(ds * (1 + 0.06 * Math.sin(time * 2.3)), ds * (1 + 0.06 * Math.sin(time * 1.9 + 1)), ds * (1 + 0.05 * Math.sin(time * 3.1 + 2)));
+    cfg.forEach((c, s) => {
+      const f = clamp01((form - c.delay) / 0.65);
+      const tx = A[0] + (B[0] - A[0]) * c.s, ty = A[1] + (B[1] - A[1]) * c.s; // horní konec pruhu
+      const bx = D[0] + (C[0] - D[0]) * c.s, by = D[1] + (C[1] - D[1]) * c.s; // dolní konec
+      const w1Base = f * 2, w2Base = (f * 2 - 1) * 1.5;
+      for (let m = 0; m < M; m++) {
+        const u = m / (M - 1); // 0 = čelo proudu, 1 = konec
+        // vír: čelo jde s klesajícím úhlem, zbytek proudu za ním
+        let ang = theta + c.phase + u * c.len * (1 + 0.25 * vel);
+        // swing: proud oběhne (dál po směru toku, po válci víru) před písmeno
+        const af = -Math.PI / 2 + 0.55 - u * 1.0;
+        const w1 = smooth(w1Base - u * 0.5);
+        ang -= ((((ang - af) % TAU) + TAU) % TAU) * w1;
+        const R = c.r * (1 + 0.04 * Math.sin(u * 5 + time * 1.5 + s));
+        let hx = pcx + R * Math.cos(ang);
+        let hz = axisZ - R * Math.sin(ang);
+        let hy = c.y + (0.05 * Math.sin(u * 7 - time * 2.2 + s * 1.3) + 0.035 * Math.sin(ang * 2)) * (1 - 0.5 * w1);
+        // vytečení z kapky: čelo první, konec proudu poslední
+        const ew = smooth(emerge * 1.6 - u * 0.6);
+        hx = dropAt.x + (hx - dropAt.x) * ew;
+        hy = dropAt.y + (hy - dropAt.y) * ew;
+        hz = dropAt.z + (hz - dropAt.z) * ew;
+        // z oblouku před písmenem do pruhu: čelo na horní hranu, konec na dolní; po cestě drží před P (z +)
+        const gx = tx + (bx - tx) * u, gy = ty + (by - ty) * u, gz = -0.05;
+        const w2 = smooth(w2Base - u * 0.5);
+        const x = hx + (gx - hx) * w2, y = hy + (gy - hy) * w2;
+        const z = hz + (gz - hz) * w2 + 0.3 * Math.sin(Math.PI * w2);
+        line[m * 3] = x; line[m * 3 + 1] = y; line[m * 3 + 2] = z;
+        const taper = smooth(u / 0.08) * (1 - 0.6 * u) * ew;
+        let r = 0.04 * taper + (stripeR - 0.04 * taper) * w2;
+        r *= clamp01((y - level) / 0.07); // pod hladinou plné nohy pruh zmizí
+        rad[m] = r;
+        if (r > 0.001) any = true;
+      }
+      // prstence
+      for (let m = 0; m < M; m++) {
+        const m0 = Math.max(0, m - 1), m1 = Math.min(M - 1, m + 1);
+        T.set(line[m1 * 3] - line[m0 * 3], line[m1 * 3 + 1] - line[m0 * 3 + 1], line[m1 * 3 + 2] - line[m0 * 3 + 2]);
+        if (T.lengthSq() < 1e-10) T.set(1, 0, 0);
+        T.normalize();
+        Nn.crossVectors(T, UP);
+        if (Nn.lengthSq() < 1e-6) Nn.set(1, 0, 0);
+        Nn.normalize();
+        Bn.crossVectors(T, Nn).normalize();
+        for (let j = 0; j < KR; j++) {
+          const a = (j / KR) * TAU, ca = Math.cos(a), sa = Math.sin(a);
+          const ox = Nn.x * ca + Bn.x * sa, oy = Nn.y * ca + Bn.y * sa, oz = Nn.z * ca + Bn.z * sa;
+          const vi = (s * M + m) * KR + j;
+          pos.setXYZ(vi, line[m * 3] + ox * rad[m], line[m * 3 + 1] + oy * rad[m], line[m * 3 + 2] + oz * rad[m]);
+          nor.setXYZ(vi, ox, oy, oz);
+        }
+      }
+    });
+    pos.needsUpdate = true;
+    nor.needsUpdate = true;
+    return any || drop.visible;
+  };
+  return { mesh, drop, update, setDrop };
 }
 
 export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.colors; mobile: boolean }, post: (msg: unknown) => void): SceneApi {
@@ -84,6 +215,9 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
   const key = new DirectionalLight(0xffffff, 1.6);
   key.position.set(-3, 4, 5);
   scene.add(key);
+  const rim = new DirectionalLight(0xffffff, 0.8);
+  rim.position.set(4, -1, -3);
+  scene.add(rim);
 
   const camera = new PerspectiveCamera(FOV, 0.9, 0.1, 50);
   // střed výřezu LOGO.view (ne středu loga) → hotové 3D logo sedí na 2D vrstvách
@@ -93,18 +227,21 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
   camera.position.set(cx, cy, dist);
   camera.lookAt(cx, cy, 0);
 
-  const mobile = m.mobile; // detail geometrie (segmenty) podle zařízení při startu
+  const mobile = m.mobile; // detail geometrie podle zařízení při startu
   const group = new Group();
   scene.add(group);
   const P = part(shapeP(), LOGO.pivot.p, m.colors.p, mobile);
   const R = part(shapeR(), LOGO.pivot.r, m.colors.r, mobile);
-  group.add(P.mesh, R.mesh);
+  const S = streams(m.colors.r, mobile);
+  group.add(P.mesh, R.mesh, S.mesh, S.drop);
+  // úhel víru = motionAt.theta (sdílený s 2D) + posun: kapka na začátku vpravo před P (úhel čela 1,75π)
+  const k0 = motionAt(0);
+  const THETA_OFF = 1.75 * Math.PI - k0.theta - 0.55;
+  S.setDrop(k0.theta + THETA_OFF, k0.pZ);
 
-  // dráhy: start → konec (konec = home, rotace 0)
-  const pStart = { pos: new Vector3(-0.36, 0.04, -0.9), rot: new Vector3(0.12, -1.0, 0.05) };
-  const rStart = { pos: new Vector3(0.72, -0.3, 0.75), rot: new Vector3(0.85, -1.25, 0.95) };
-  const rCtrl = new Vector3(0.85, 0.35, 0.7); // oblouk letu tahu (kontrolní bod Bézierovy křivky, relativně k home)
-  const tmp = new Vector3();
+  // plnění nohy zdola nahoru: měřítko y kolem spodní hrany (bez roviny ořezu = bez další varianty shaderu)
+  const ys = LOGO.shape.r.map((pt) => v(pt)[1]);
+  const legBottom = Math.min(...ys) - BEVEL.s, legTop = Math.max(...ys) + BEVEL.s;
 
   const target: State = { p: 1, mx: 0, my: 0, w: 0, h: 0, dpr: 1, mobile: false, visible: true };
   const cur = { p: -1, mx: 0, my: 0 };
@@ -112,30 +249,35 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
   let frames = 0;
   let running = false;
   let lastT = 0;
+  let time = 0;
 
+  /** vrací true, dokud proudy tečou (pak se kreslí i bez scrollu) */
   const pose = (p: number) => {
-    // P: z hloubky a z profilu do čela
-    const tp = smoother(clamp01(p / 0.8));
-    P.mesh.position.copy(P.home).addScaledVector(pStart.pos, 1 - tp);
-    P.mesh.rotation.set(pStart.rot.x * (1 - tp), pStart.rot.y * (1 - tp), pStart.rot.z * (1 - tp));
-    // tah: kvadratická Bézierova křivka start → kontrolní bod → home
-    const tr = inOut3(clamp01((p - 0.08) / 0.8));
-    const a = (1 - tr) * (1 - tr), b = 2 * (1 - tr) * tr;
-    tmp.copy(rStart.pos).multiplyScalar(a).addScaledVector(rCtrl, b);
-    R.mesh.position.copy(R.home).add(tmp);
-    R.mesh.rotation.set(rStart.rot.x * (1 - tr), rStart.rot.y * (1 - tr), rStart.rot.z * (1 - tr));
-    // zacvaknutí (0.86 → 1): tah dosedne, P se lehce „prohne“, červená krátce zjasní
-    const bump = Math.sin(clamp01((p - 0.86) / 0.14) * Math.PI);
-    R.mesh.position.z += 0.1 * bump;
-    P.mesh.position.z -= 0.05 * bump;
-    R.cap.emissiveIntensity = 1 + 0.3 * bump;
-    // odlesky prostředí na přední stěně jen během letu; hotové logo = přesné barvy značky (#F4F3EF, #FF3355)
+    const k = motionAt(p);
+    // P: otočka o 360° z hloubky
+    P.mesh.position.copy(P.home);
+    P.mesh.position.z += k.pZ - 0.05 * k.bump;
+    P.mesh.rotation.set(k.pRotX, k.pRotY, 0);
+    // pointer náklon celé skupiny (desktop), víc u hotového loga
+    const tilt = 0.35 + 0.65 * p;
+    group.rotation.set(cur.my * 0.28 * tilt, cur.mx * 0.4 * tilt, 0);
+    group.updateMatrixWorld();
+    // noha: hladina od spodní hrany nahoru
+    const level = legBottom + (legTop - legBottom) * k.fill;
+    const fs = Math.max(0.001, k.fill);
+    R.mesh.visible = k.fill > 0.001;
+    R.mesh.scale.set(1, fs, 1);
+    R.mesh.position.set(R.home.x, R.home.y + (legBottom - R.home.y) * (1 - fs), R.home.z + 0.1 * k.bump);
+    R.cap.emissiveIntensity = 1 + 0.3 * k.bump;
+    // proudy
+    const flowing = k.fill < 0.999;
+    S.mesh.visible = flowing && S.update(k.theta + THETA_OFF, k.form, k.fill > 0.001 ? level : -9, time, k.vel, k.emerge, k.pZ);
+    if (!flowing) S.drop.visible = false;
+    // odlesky prostředí na přední stěně jen během pohybu; hotové logo = přesné barvy značky (#F4F3EF, #FF3355)
     const glare = 0.04 + 0.5 * (1 - clamp01((p - 0.78) / 0.2));
     P.cap.envMapIntensity = glare;
     R.cap.envMapIntensity = glare;
-    // náklon za myší (desktop), víc u hotového loga
-    const tilt = 0.35 + 0.65 * p;
-    group.rotation.set(cur.my * 0.28 * tilt, cur.mx * 0.4 * tilt, 0);
+    return flowing;
   };
 
   const resize = () => {
@@ -162,11 +304,13 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
     cur.my += (target.my - cur.my) * k;
     const settled = Math.abs(target.p - cur.p) < 0.0005 && Math.abs(target.mx - cur.mx) < 0.001 && Math.abs(target.my - cur.my) < 0.001;
     if (settled) { cur.p = target.p; cur.mx = target.mx; cur.my = target.my; }
+    time += dt;
     resize();
-    pose(cur.p);
+    const flowing = pose(cur.p);
     renderer.render(scene, camera);
     if (frames++ === 0) post({ type: 'frame' });
-    if (settled) { running = false; lastT = 0; return; }
+    // proudy se vlní i v klidu; hotové logo stojí (kreslí se jen při změně)
+    if (settled && !flowing) { running = false; lastT = 0; return; }
     raf(tick);
   };
   const kick = () => { if (!running) { running = true; raf(tick); } };

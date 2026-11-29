@@ -1,18 +1,19 @@
 import { gsap } from '../../scripts/motion/core';
 import { MQ } from '../../scripts/bp';
 import { isCalm } from '../../scripts/calm';
-import { LOGO } from './logo';
+import { LOGO, K, motionAt } from './logo';
 
 /**
- * PROTOTYP EFEKTU WEBU (kandidát do starteru: logo3d, viz HANDOFF.md). Hlavní moment hera: bílé P a červený tah
- * se podle scrollu složí do loga ROMP (tah přiletí zprava zdola a zacvakne pod oblouk P jako noha R).
+ * PROTOTYP EFEKTU WEBU (kandidát do starteru: logo3d, viz HANDOFF.md). Hlavní moment hera: bílé P se otočí o 360°
+ * a červené proudy (jako voda) krouží proti jeho otáčení kolem dolní části P, srovnají se do šikmých pruhů a noha R
+ * se z nich naplní zdola nahoru; nakonec zacvakne (dráha motionAt v logo.ts).
  *
- * Slovník: trigger hero [data-logo3d] → rozsah desktop sticky 120svh (rodič 220svh, CSS .motion, top top →
- * bottom bottom = sticky bez dojezdu), mobil bez sticky: 1,8 s po načtení (zpoždění 0,6 s, power2.inOut; scroll
- * hera je na mobilu na řízení moc krátký) → z: P natočené v hloubce, tah mimo logo vpravo dole → do: hotové logo čelně → easing scrub, ve 3D
- * dotahování 1 − e^(−12·dt) → mobil: menší logo nad textem, DPR ≤ 1,5 → fallback: bez JS / reduced motion /
- * klidný režim = hotové logo (2D SVG), bez WebGL / OffscreenCanvas / Save-Data / ?nogl = 2D vrstvy se skládají
- * stejně (transform), jen bez hloubky.
+ * Slovník: trigger hero [data-logo3d] → rozsah desktop sticky 110svh (rodič 210svh, CSS .motion, top top →
+ * bottom bottom = sticky bez dojezdu), mobil bez sticky: 2,1 s po načtení (zpoždění 0,3 s, power1.inOut; scroll
+ * hera je na mobilu na řízení moc krátký) → z: P natočené v hloubce, proudy kolem P → do: hotové logo čelně
+ * → easing scrub, ve 3D dotahování 1 − e^(−12·dt) → mobil: menší logo nad nadpisem, DPR ≤ 1,5 → fallback: bez JS /
+ * reduced motion / klidný režim = hotové logo (2D SVG), bez WebGL / OffscreenCanvas / Save-Data / ?nogl = 2D vrstvy
+ * jedou po stejné dráze (transform: otočka P, oběh tahu se změnou měřítka místo hloubky), jen bez proudů.
  *
  * Vrstvy (LogoStage.astro): 2 SVG (P, tah) přes sebe = vždy čitelné logo, nad nimi canvas (aria-hidden).
  * 3D: po LCP + idle (nebo při prvním scrollu) worker zkusí WebGL bez softwarového rendereru, teprve pak stáhne
@@ -58,7 +59,17 @@ export function initLogo3d() {
   const state = { p: 1, mx: 0, my: 0, mobile: matchMedia(MQ.mobile).matches, visible: true };
   let worker: Worker | null = null;
   let booted = false;
+  let live = false; // 3D kreslí (první snímek doručen)
   let allowed = false; // smí běžet 3D (motion a nic jiného nebrání)
+
+  // ── rozměr plátna z ResizeObserveru jeviště (canvas = jeviště × 1,4, CSS inset −20 %): žádné měření layoutu
+  //    v každém snímku (getBoundingClientRect po zápisu transformů = vynucený layout → dlouhé úlohy, TBT)
+  const size = { w: 0, h: 0 };
+  new ResizeObserver(([e]) => {
+    size.w = Math.round(e.contentRect.width * 1.4);
+    size.h = Math.round(e.contentRect.height * 1.4);
+    wake();
+  }).observe(stage);
 
   // ── stav do workeru: max. 1× za snímek, jen při změně
   let raf = 0;
@@ -66,10 +77,9 @@ export function initLogo3d() {
   const send = () => {
     raf = 0;
     if (!worker) return;
-    const r = canvas.getBoundingClientRect();
     const msg = {
       type: 'state', p: +state.p.toFixed(4), mx: +state.mx.toFixed(3), my: +state.my.toFixed(3),
-      w: Math.round(r.width), h: Math.round(r.height), dpr: Math.min(window.devicePixelRatio || 1, state.mobile ? 1.5 : 2),
+      w: size.w, h: size.h, dpr: Math.min(window.devicePixelRatio || 1, state.mobile ? 1.5 : 2),
       mobile: state.mobile, visible: state.visible && !document.hidden,
     };
     const key = JSON.stringify(msg);
@@ -89,7 +99,9 @@ export function initLogo3d() {
       canvas = fresh;
     }
     booted = false;
+    live = false;
     root.classList.remove('logo3d-live');
+    flat(state.p); // 2D vrstvy se během 3D nepřepočítávaly → dorovnat
   };
   const why = () => (params.has('nogl') ? 'nogl' : saveData() ? 'save-data' : !canOffscreen() ? 'no-offscreen' : null);
 
@@ -108,6 +120,7 @@ export function initLogo3d() {
         last = '';
         send();
       } else if (m.type === 'frame') {
+        live = true;
         root.classList.add('logo3d-live');
       } else if (m.type === 'error') {
         console.warn('[logo3d] scéna selhala → 2D logo', m.message);
@@ -117,7 +130,21 @@ export function initLogo3d() {
     w.postMessage({ type: 'caps' });
   };
 
-  // ── 2D skládání (stejná dráha jako 3D, jen v rovině): časová osa 0 → 1 = průběh scrollu
+  // ── 2D skládání: stejná dráha jako 3D (motionAt), převedená na transformy vrstev v % výřezu LOGO.view
+  const [, , VW, VH] = LOGO.view;
+  const setP = gsap.quickSetter(flatP, 'css') as (v: gsap.TweenVars) => void;
+  const setR = gsap.quickSetter(flatR, 'css') as (v: gsap.TweenVars) => void;
+  const flat = (p: number) => {
+    if (live) return; // 2D vrstvy jsou pod 3D skryté (opacity 0): nepřepočítávat styl v každém snímku
+    const k = motionAt(p);
+    setP({ rotationY: (k.pRotY * 180) / Math.PI, rotationX: (k.pRotX * 180) / Math.PI, scale: 1 + k.pZ * 0.25, transformPerspective: 900 });
+    const depth = 1 + k.oz * 0.45 + 0.06 * k.bump;
+    setR({
+      xPercent: (k.ox * K * 100) / VW, yPercent: (-k.oy * K * 100) / VH,
+      scaleX: depth * k.stretch, scaleY: depth / Math.sqrt(k.stretch),
+    });
+  };
+  const clearFlat = () => gsap.set([flatP, flatR], { clearProps: 'transform' });
   let mm: ReturnType<typeof gsap.matchMedia>;
   const setup = () => {
     mm = gsap.matchMedia();
@@ -127,22 +154,13 @@ export function initLogo3d() {
       allowed = c.motion;
       if (!c.motion) { state.p = 1; stop3d(); return; }
 
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
-      tl.fromTo(flatP, { rotationY: -38, xPercent: -7, scale: 0.9, transformPerspective: 900 },
-        { rotationY: 0, xPercent: 0, scale: 1, duration: 0.8, ease: 'power2.inOut' }, 0)
-        .fromTo(flatR, { xPercent: 24, yPercent: 17, rotation: -48, scale: 1.3 },
-          { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, duration: 0.8, ease: 'power3.inOut' }, 0.08)
-        // zacvaknutí: krátký „dosed“ tahu
-        .to(flatR, { scale: 1.06, duration: 0.06, ease: 'power2.out' }, 0.88)
-        .to(flatR, { scale: 1, duration: 0.06, ease: 'power2.in' }, 0.94);
-
-      const apply = (p: number) => { state.p = p; tl.progress(p); wake(); };
+      const apply = (p: number) => { state.p = p; flat(p); wake(); };
       if (!c.desktop) {
         // mobil: hero bez sticky, na řízení scrollem je krátký → logo se složí samo po načtení (jediný moment při načtení)
         const o = { p: 0 };
         apply(0);
-        const tw = gsap.to(o, { p: 1, duration: 1.8, delay: 0.6, ease: 'power2.inOut', onUpdate() { apply(o.p); } });
-        return () => { tw.kill(); tl.revert(); };
+        const tw = gsap.to(o, { p: 1, duration: 2.1, delay: 0.3, ease: 'power1.inOut', onUpdate() { apply(o.p); } });
+        return () => { tw.kill(); clearFlat(); };
       }
       // desktop: průběh přímo z polohy hera (top top → bottom bottom), bez vlastního ScrollTriggeru: pořadí triggerů
       // knihovny (registr, probe fonts) pak nezávisí na tom, kdy se tento modul spustí. Lenis hýbe nativním scrollem.
@@ -161,7 +179,7 @@ export function initLogo3d() {
         removeEventListener('scroll', onScroll);
         removeEventListener('resize', onScroll);
         cancelAnimationFrame(frame);
-        tl.revert();
+        clearFlat();
       };
     });
   };

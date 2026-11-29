@@ -6,6 +6,14 @@
 >
 > **Stav 2026-11-29:** zadání od Tonyho z chatu; návrh agenta schválen s úpravami: animace loga varianta A, barvy
 > přesně z loga, formulář zatím nefunkční, reference = projekty z CV webů obou majitelů.
+> **Úpravy 2026-11-29 (2. kolo, Tony):** logo uprostřed hera a méně textu; animace = otočka P o 360° a červený tah
+> jako tekutá kapka oběhne pod písmenem a ztuhne do nohy R; Chalupuj.cz zatím pryč; u projektů neuvádět, kdo co dělal,
+> ani spolupráci s PekneWeby; projekty s odkazy a interaktivními náhledy; MADMONQ = karta Discord bota (zelený stav);
+> tým s avatary a pohybem při scrollu; lepší formulář; výraznější typografie. Sekce „Ukázka“ zůstává, předělaná.
+> Pak: místo kapky proudy (čáry jako voda) kolem P, které vytvoří znak; „Jak to probíhá“ kratší, jiný typ zobrazení.
+> Pak: na začátek kapka, z ní proudy (bez průniku písmenem); kratší hero; „Proč pohyb“ → integrace a automatizace;
+> čísla v Ukázce jen ověřená; „Na čem jsme pracovali“; odkaz na usladovnychrudim.cz; bez výčtu technologií;
+> bez LinkedIn; nový kontakt; **redesign celého webu: geometrie z loga** (šikmé tvary, seříznuté rohy, pásky).
 
 ## 0. Zařazení
 - **Byznys model:** 2 – studio / B2B
@@ -24,7 +32,7 @@ Služby:
 3. IT / další služby
 
 ROMP Solutions = dva majitelé: Antonín Pecka (apecka.com) a Šimon Hrdý (simonhrdy.com). Portfolio = projekty z obou
-CV webů (u projektů z PekneWeby s.r.o. uvedená spolupráce jako na CV), sekce „Kdo za tím je“ s oběma majiteli.
+CV webů (bez uvedení, kdo co dělal), sekce „Tým“ s oběma majiteli a jejich fotkami z CV webů.
 
 ## 2. Obsah
 Texty dodá Tony přes Claude Code (do `src/data/*.ts`). Do té doby jen pracovní texty označené `TODO text` – ne jako
@@ -46,23 +54,24 @@ finální obsah. Jazyky: CZ (výchozí, `/`) a EN (`/en/`), přepínač `LangSwi
 ## 4. Storyboard (schváleno)
 | Sekce | Co se děje | Rozsah scrollu | Efekt |
 |---|---|---|---|
-| hero | Nadpis + CTA, vpravo 3D logo: P se otočí do čela, tah přiletí a zacvakne jako noha R (varianta A) | desktop sticky 1,2 obr.; mobil složení po načtení | nový efekt `logo3d` (prototyp v `src/site-effects/`), LCP = text hera |
-| manifest | 2–3 věty o přístupu, dobarvují se po slovech | běžný tok | `data-scrub-words` |
+| hero | 3D logo uprostřed, nadpis po stranách, pod ním věta + CTA. P se otočí o 360°, červené proudy (jako voda) krouží proti otáčení kolem dolní části P, srovnají se do pruhů a noha R se z nich naplní zdola nahoru, zacvakne | desktop sticky 1,5 obr.; mobil složení po načtení (2,8 s) | nový efekt `logo3d` (prototyp v `src/site-effects/`), LCP = text hera |
+| integrace | „Propojíme, co potřebujete“: tvrzení (dobarvuje se po slovech) + 4 doklady z projektů (Discord bot, Shoptet / Shopify, aplikace s backendem, web napojený na data) | běžný tok | `data-scrub-words` |
 | služby | 3 karty služeb se skládají na sebe | sticky na kartách ~2 obr. | `data-stack` |
-| ukázka | „Tenhle web je ukázka“: čísla z brány (Lighthouse, váha) | běžný tok | – |
-| projekty | 2 projekty se screenshotem + řádky ostatních | běžný tok | `data-reveal` (inset), `data-speed-inner` |
-| tým | Antonín a Šimon | běžný tok | – |
-| proces | 4 kroky poptávka → návrh → stavba → spuštění, červený tah jako postup | sticky ~2,5 obr. | `data-stages` + `data-rule` |
-| technologie | pás Shoptet, Shopify, Astro, GSAP… | běžný tok | `data-marquee` |
-| kontakt | formulář poptávky, e-mail, telefon | běžný tok | bez efektu |
+| ukázka | „Tenhle web je ukázka“: co se právě stalo, přepínač animací (klidný režim), čísla z brány jako přínos | běžný tok | – |
+| projekty | 4 okna prohlížeče se screenshotem (hover / fokus = projetí celého webu, na dotyku se scrollem), karta Discord bota MADMONQ, 2 řádky | běžný tok | `data-reveal` (inset) + CSS posun screenshotu |
+| tým | Antonín a Šimon: portrét v kruhu, jméno, role, dovednosti, odkazy | běžný tok | `data-speed` (sloupce jinou rychlostí), `data-reveal="circle"` |
+| proces | časová osa: 4 kroky vedle sebe (mobil pod sebou), červená osa se narýsuje scrollem (Tony: sticky příběh byl moc dlouhý) | běžný tok | `data-rule` |
+| pásky | dvě šikmé pásky přes stránku „co dodáváme“ (bez výčtu technologií, Tony: nástroj se volí podle projektu) | běžný tok | `data-marquee` |
+| kontakt | červený šikmý panel „Máte projekt? Napište nám.“ + formulář poptávky | běžný tok | bez efektu |
 | patička | finální 2D logo, kontakty, jazyk | běžný tok | – |
 
-Hlavní moment: složení 3D loga v heru · Součet pinů: 0 (max. 2) · Řízený scroll celkem: ~6 obrazovek (max. 10).
+Hlavní moment: složení 3D loga v heru · Součet pinů: 0 (max. 2) · Řízený scroll celkem: ~5,5 obrazovky (max. 10).
 
 ## 5. Assety
 Logo `src/assets/logo/romp-doplnek.svg` (bílé P + červený tah naznačující R). Z něj: 3D díly (vytažení cest),
-favicon, 2D logo v hlavičce a patičce, 2D vrstvy hera. Screenshoty apecka.com a chalupuj.cz (pořídil agent
-2026-11-29, `src/assets/projects/`).
+favicon, 2D logo v hlavičce a patičce, 2D vrstvy hera. Celostránkové screenshoty apecka.com, vaskouzelnik.cz
+a pankravata.cz (pořídil agent 2026-11-29, oříznuté na 3600 px), náhled Sladovny ze simonhrdy.com (web usladovny.cz
+už neběží), avatar bota MADMONQ ze screenshotu od Tonyho, portréty z apecka.com a simonhrdy.com (`src/assets/team/`).
 
 ## 6. Technické
 - Hosting: GitHub Pages, organizace https://github.com/ROMP-Solutions, doména později. Repozitář zatím nezaložený;
