@@ -15,30 +15,42 @@ body { overflow-x: clip; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-/* ───── hlavička (components/SiteHeader.astro): fixed, logo vlevo, navigace + CTA vpravo; výška + 8 px = --header-h */
+/* ───── hlavička (components/SiteHeader.astro): pás přes celou šířku, obsah zarovnaný na šířku .wrap (logo nad levým
+   okrajem obsahu, navigace a CTA nad pravým); výška 44 + 2 × 6 = 56 px, + 8 px = --header-h. Pozadí (tmavé, rozmazané,
+   linka) až po odscrollování (html.scrolled z Home.astro), nahoře nad herem průhledná. */
 .site-header {
   position: fixed;
-  top: 12px;
-  left: 16px;
-  right: 16px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 0.5rem;
+  padding: 6px max(var(--gutter), (100% - var(--max)) / 2);
+  border-bottom: 1px solid transparent;
   pointer-events: none;
+  transition: background-color 0.3s, border-color 0.3s;
 }
+.scrolled .site-header { background: color-mix(in srgb, var(--bg) 84%, transparent); border-bottom-color: var(--line); backdrop-filter: blur(12px); }
 .site-header > * { pointer-events: auto; }
 .site-header-logo { margin-right: auto; }
-.site-logo { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
-.site-logo .logo { width: 34px; height: auto; }
-.site-header-nav { display: flex; gap: 0.25rem; padding: 0 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(8px); }
+.site-logo { display: inline-flex; align-items: flex-end; min-width: 44px; height: 44px; color: var(--fg); text-decoration: none; }
+.site-logo .logo { flex: none; width: 30px; height: auto; }
+/* nápis za logem: R z loga + „omp Solutions“ = ROMP Solutions; „omp“ tučně a zúžené ve výšce písmene loga,
+   „Solutions“ tence (dvoutónová typografie webu). Dekorace (aria-hidden), název nese <title> loga. */
+.site-wordmark { margin: 0 0 -3px -1px; font-family: var(--display); font-size: 2.2rem; line-height: 1; font-weight: 800; font-stretch: 82%; letter-spacing: -0.035em; white-space: nowrap; }
+.site-wordmark span { font-size: 0.62em; font-weight: 300; font-stretch: 100%; letter-spacing: -0.01em; }
+.site-header-nav { display: flex; gap: 0.25rem; padding: 0 0.5rem; }
 .site-header-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; font-size: var(--t-sm); text-decoration: none; color: var(--muted); }
 .site-header-nav a:hover { color: var(--fg); }
 .site-header-cta { display: flex; gap: 0.5rem; }
 .site-header-cta:empty { display: none; }
 
-/* tlačítko = šikmý tah: pozadí je zkosený ::before, text rovně; fokus kreslí obrys kolem zkoseného tvaru */
+/* tlačítko = šikmý tah: pozadí je zkosený ::before, text rovně; fokus kreslí obrys kolem zkoseného tvaru.
+   Hlavní CTA (Poptat web, odeslat) je BÍLÉ s červeným tahem posunutým za ním (::after) – jediný prvek webu v tomhle
+   provedení, aby nesplynulo s červenými plochami (odznaky, panel kontaktu, logo). */
 .site-cta, .btn {
   position: relative;
   isolation: isolate;
@@ -49,28 +61,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   padding: 0 1.4rem;
   border: 0;
   background: none;
-  color: var(--on-accent);
+  color: var(--bg);
   font: inherit;
   font-size: var(--t-sm);
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   cursor: pointer;
 }
-.site-cta::before, .btn::before {
+.site-cta::before, .btn::before, .site-cta::after, .btn::after {
   content: '';
   position: absolute;
   inset: 0 0.35rem;
-  z-index: -1;
-  background: var(--accent);
   transform: skewX(18deg);
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.site-cta:hover::before, .btn:hover::before { background: var(--fg); }
+.site-cta::before, .btn::before { z-index: -1; background: var(--fg); }
+.site-cta::after, .btn::after { z-index: -2; background: var(--accent); transform: translate(5px, 5px) skewX(18deg); }
+.site-cta:hover::after, .btn:hover::after { transform: translate(8px, 8px) skewX(18deg); }
+.site-cta:hover::before, .btn:hover::before { background: #fff; }
 .site-cta:focus-visible, .btn:focus-visible { outline: none; }
-.site-cta:focus-visible::before, .btn:focus-visible::before { outline: 2px solid var(--fg); outline-offset: 3px; }
-.btn-lg { min-height: 56px; padding: 0 2rem; font-size: var(--t-base); }
+.site-cta:focus-visible::before, .btn:focus-visible::before { outline: 2px solid var(--accent); outline-offset: 4px; }
+.btn-lg { min-height: 58px; padding: 0 2.25rem; font-size: var(--t-md); }
+.btn-lg::after { transform: translate(7px, 7px) skewX(18deg); }
+.btn-lg:hover::after { transform: translate(10px, 10px) skewX(18deg); }
 .btn-line { color: var(--fg); }
 .btn-line::before { background: transparent; box-shadow: inset 0 0 0 1px rgba(244, 243, 239, 0.4); }
+.btn-line::after { display: none; }
 .btn-line:hover { color: var(--bg); }
 .btn-line:hover::before { background: var(--fg); }
 .btn:disabled { cursor: default; opacity: 0.7; }
@@ -173,13 +189,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
   display: grid;
   grid-template-columns: subgrid;
   align-items: center;
-  font-size: clamp(2.25rem, 0.25rem + 4.3vw, 5.75rem);
+  font-size: clamp(2.25rem, 0.25rem + 4.1vw, 4.75rem);
   line-height: 0.94;
   font-weight: 800;
   font-stretch: 84%;
   letter-spacing: -0.03em;
 }
 .ht { position: relative; z-index: 1; }
+.ht .ln { display: block; }
 .ht-a { grid-column: 1; text-align: right; }
 .ht-b { grid-column: 3; font-weight: 250; font-stretch: 100%; }
 .hero-title em { font-weight: 800; font-stretch: 84%; color: var(--accent); }
@@ -193,6 +210,31 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .logo3d-live .logo-canvas { opacity: 1; }
 .logo3d-live .logo-layer { opacity: 0 !important; transition: opacity 0.4s; }
 
+/* nápověda ke scrollu (Home.astro: .is-on po 2,5 s bez scrollu na začátku / v heru): vpravo dole, svislá linka, po
+   které padá červený tah; v klidném režimu / reduced motion bez pohybu. Dekorace (aria-hidden). */
+.scroll-hint {
+  position: fixed;
+  right: max(var(--gutter), (100% - var(--max)) / 2);
+  bottom: 1.5rem;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--fg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+}
+.scroll-hint.is-on { opacity: 1; transform: none; }
+.scroll-hint-track { position: relative; width: 2px; height: 3.25rem; overflow: hidden; background: var(--line); }
+.scroll-hint-track::after { content: ''; position: absolute; left: 0; top: 0; width: 2px; height: 1.1rem; background: var(--accent); }
+.motion .scroll-hint.is-on .scroll-hint-track::after { animation: hint-drop 1.5s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+@keyframes hint-drop { from { transform: translateY(-100%); } to { transform: translateY(300%); } }
+
 /* desktop s pohybem: sticky bez dojezdu, scéna 110svh (rodič 210svh); bez JS / reduced / klidný režim normální tok */
 @media (min-width: 900px) {
   .motion .hero { height: 210svh; }
@@ -203,38 +245,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
   .hero-sticky > .logo-stage { grid-column: 1; grid-row: 1; width: min(62vw, 17rem); }
   .hero-title { grid-column: 1; grid-row: 2; display: block; text-align: center; font-size: clamp(2.25rem, 1rem + 6vw, 3.5rem); }
   .ht-a { text-align: center; }
+  .ht .ln { display: inline; }
   .hero-foot { grid-column: 1; grid-row: 3; flex-direction: column; }
 }
 
-/* ───── integrace: tvrzení (scrub-words) + doklady z projektů v kartách se seříznutým rohem ───── */
-.integrate { padding-block: clamp(5rem, 11vw, 9rem) clamp(3rem, 7vw, 5rem); }
-.manifest-text { max-width: 30ch; margin-top: clamp(2rem, 4vw, 3rem); font-family: var(--display); font-size: var(--t-lg); line-height: 1.15; font-weight: 600; font-stretch: 92%; }
-.proofs-title { margin-top: clamp(2.5rem, 5vw, 4rem); }
-.proofs { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.75rem, 1.5vw, 1.25rem); }
-.proof {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
-  min-height: 15rem;
-  padding: 1.25rem 1.25rem 1.75rem;
-  background: var(--surface);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut) * 0.7) 100%, 0 100%);
-}
-/* horní hrana karty: červený šikmý pruh */
-.proof::before { content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 6px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }
-.proof-n { font-family: var(--display); font-size: 2.75rem; line-height: 0.9; font-weight: 800; font-stretch: 78%; color: var(--accent); }
-.proof h3 { font-size: var(--t-md); line-height: 1.1; }
-.proof p:not(.proof-ref) { font-size: var(--t-sm); color: var(--muted); }
-.proof-ref { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.8125rem; font-weight: 600; }
-@media (max-width: 1099.98px) { .proofs { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* bp-ok: 4 → 2 sloupce dokladů, ne mobilní hranice */
-@media (max-width: 899.98px) {
-  .proofs { grid-template-columns: 1fr; }
-  .proof { min-height: 0; }
-}
-
 /* ───── služby: stoh karet (data-stack); karta se seříznutým rohem, číslo v obrysu tahu ───── */
-.services { padding-block: clamp(3rem, 8vw, 6rem); }
+.services { padding-block: clamp(4.5rem, 10vw, 8rem) clamp(3rem, 8vw, 6rem); }
 .services .sec-head { margin-bottom: 2.5rem; }
 .stack { display: grid; gap: 1.5rem; }
 .card {
@@ -329,7 +345,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .work:has(.work-link:focus-visible) .work-meta, .row:has(.work-link:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 /* karta Discord bota (MADMONQ): na šikmém pásu; Discord vzhled karty zůstává (avatar se zeleným stavem online) */
-.work-bot { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); padding: clamp(1.5rem, 4vw, 3rem); background: linear-gradient(115deg, var(--surface) 0 62%, transparent 62.1%); }
+/* celá karta na plném pozadí se seříznutým rohem (jako okna projektů); text uvnitř nepřeteče */
+.work-bot { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
+.work-bot .work-meta p:not(.tags) { max-width: 46ch; }
 .dc { overflow: hidden; padding: 0 1.1rem 1.1rem; border-radius: 12px; background: #232428; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .dc-banner { height: 5.25rem; margin-inline: -1.1rem; background: linear-gradient(120deg, #4b2470, #1d5f78 70%, #1b8f8a); }
 .dc-avatar { position: relative; width: 6rem; height: 6rem; margin-top: -3rem; border: 6px solid #232428; border-radius: 50%; background: #232428; }
@@ -436,19 +454,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
   .tl-dot { left: -0.15rem; width: 1.5rem; height: 0.9rem; }
   .tl-step .step-n { font-size: 3rem; }
 }
-
-/* ───── pás „co dodáváme“: dvě šikmé pásky přes celou šířku (červená a tmavá s obrysem), data-marquee ───── */
-.band { position: relative; padding-block: clamp(3.5rem, 7vw, 6rem); overflow: clip; }
-.band-strip { width: 110vw; margin-left: -5vw; padding-block: 0.9rem; }
-.band-red { position: relative; z-index: 1; background: var(--accent); color: var(--on-accent); transform: rotate(-3deg); }
-.band-dark { margin-top: -0.75rem; background: var(--bg-deep); border-block: 1px solid var(--line); transform: rotate(2deg); }
-.band .marquee [data-marquee-track] { --marquee-gap: 2.25rem; padding-inline: var(--gutter); }
-.band .marquee li { display: flex; align-items: center; gap: var(--marquee-gap, 2.25rem); font-family: var(--display); font-size: var(--t-lg); font-weight: 800; font-stretch: 82%; line-height: 1.1; white-space: nowrap; }
-.band .marquee li::after { content: ''; width: 1.4rem; height: 0.6rem; clip-path: var(--tah); }
-.band-red .marquee li::after { background: var(--on-accent); }
-.band-dark .marquee li { color: transparent; -webkit-text-stroke: 1px rgba(244, 243, 239, 0.55); }
-.band-dark .marquee li::after { background: var(--accent); }
-.band .marquee-on [data-marquee-track] { padding-inline: 0; }
 
 /* ───── kontakt: červený šikmý panel s nadpisem (tmavý text) + formulář se seříznutým rohem ───── */
 .contact { padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(4rem, 10vw, 8rem); }

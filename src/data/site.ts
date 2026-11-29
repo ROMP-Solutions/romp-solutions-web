@@ -35,8 +35,8 @@ const cs = {
   lang: 'cs' as Lang,
   path: '/',
   name: 'ROMP Solutions',
-  title: 'ROMP Solutions – scroll weby na míru a doplňky pro Shoptet a Shopify',
-  description: 'Prezentační weby řízené scrollem, doplňky pro Shoptet a Shopify a IT pro malé firmy a živnostníky. Rychlé, změřené, v češtině i angličtině.',
+  title: 'ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace',
+  description: 'Prezentační weby řízené scrollem, doplňky pro Shoptet a Shopify, integrace a automatizace. Rychlé, změřené, v češtině i angličtině.',
   langSwitch: { href: '/en/', label: 'EN', description: 'přepnout do angličtiny', lang: 'en' },
   calmLabel: 'Klidný režim',
   nav: [
@@ -47,26 +47,13 @@ const cs = {
   cta: { label: 'Poptat web', href: '#kontakt' },
   logoAlt: 'ROMP Solutions – úvod',
   hero: {
-    /** dvě části nadpisu po stranách loga (desktop), na mobilu pod logem */
-    title: ['Weby, které', 'vyprávějí *scrollem.*'],
-    lead: 'Scroll weby, doplňky pro Shoptet a Shopify a IT pro malé firmy.',
-  },
-  manifest: {
-    n: '01',
-    kicker: 'Integrace',
-    title: 'Propojíme, *co potřebujete.*',
-    // TODO text; tvrzení jen z projektů v portfoliu a z CV obou majitelů (důkazy níž)
-    text: 'Discord boti, doplňky pro Shoptet, napojení na Shopify i aplikace s vlastním backendem. Když se ve firmě něco dělá ručně a pořád dokola, hledáme, jak to zautomatizovat.',
-    proofsTitle: 'Už jsme propojili',
-    proofs: [
-      { title: 'Discord bot', text: 'Hlídá a automatizuje komunitu značky MADMONQ. Udržujeme ho dodnes.', ref: 'MADMONQ' },
-      { title: 'Shoptet a Shopify', text: 'Doplňky, úpravy šablon a napojení e-shopů na externí služby.', ref: 'E-shopy' },
-      { title: 'Aplikace s backendem', text: 'Android aplikace pro AR studio Blendlens, backend běží v Azure.', ref: 'Blendscan' },
-      { title: 'Web napojený na data', text: 'Jídelní a polední lístek restaurace se ukazuje rovnou na webu.', ref: 'U Sladovny' },
-    ],
+    /** dvě části nadpisu po stranách loga (desktop), na mobilu pod logem; | = konec řádku na desktopu */
+    title: ['Weby,|e-shopy', 'a integrace|*na míru.*'],
+    lead: 'Scroll weby, doplňky pro Shoptet a Shopify, integrace a automatizace.',
+    scrollHint: 'Scrollujte',
   },
   services: {
-    n: '02',
+    n: '01',
     kicker: 'Služby',
     title: 'Tři věci, které *děláme dobře.*',
     items: [
@@ -86,15 +73,16 @@ const cs = {
       },
       {
         n: '03',
-        title: 'IT a další služby',
-        text: 'Webové aplikace v Reactu a TypeScriptu, mobilní aplikace, Discord boti a automatizace, které ušetří ruční práci.',
-        forWho: 'Pro firmy, které potřebují aplikaci na míru, propojit systémy nebo zbavit lidi opakované práce.',
-        list: ['Webové aplikace a napojení na API', 'Android a Flutter aplikace', 'Automatizace, reporty a boti', 'Konzultace a odhad před začátkem'],
+        title: 'Integrace, automatizace a IT',
+        text: 'Propojíme, co vaše firma používá: web, e-shop, Discord nebo vlastní aplikaci. Když se něco dělá ručně a pořád dokola, hledáme, jak to zautomatizovat.',
+        forWho: 'Pro firmy, které potřebují propojit systémy, aplikaci na míru nebo zbavit lidi opakované práce.',
+        // doklady z portfolia: MADMONQ (Discord bot), Blendscan (Android + Azure), CV obou majitelů (API, React)
+        list: ['Discord boti (pro MADMONQ ho udržujeme dodnes)', 'Napojení webů a e-shopů na externí služby a API', 'Aplikace s vlastním backendem (Android a Azure pro Blendlens)', 'Webové aplikace v Reactu a konzultace před začátkem'],
       },
     ],
   },
   showcase: {
-    n: '03',
+    n: '02',
     kicker: 'Ukázka',
     title: 'Tenhle web *je ukázka.*',
     lead: 'Netvrdíme, že umíme rychlé weby s animacemi. Právě jeden scrollujete.',
@@ -116,7 +104,7 @@ const cs = {
     ],
   },
   projects: {
-    n: '04',
+    n: '03',
     kicker: 'Reference',
     title: 'Na čem jsme *pracovali.*',
     lead: 'Weby, e-shopy, aplikace i boti. Najeďte na náhled a projeďte si celý web, kliknutím ho otevřete.',
@@ -135,7 +123,7 @@ const cs = {
     ] as Project[],
   },
   team: {
-    n: '05',
+    n: '04',
     kicker: 'Tým',
     title: 'Dva vývojáři, *jedna firma.*',
     lead: 'Žádný prostředník mezi vámi a kódem. Píšete přímo těm, kdo web staví.',
@@ -145,7 +133,7 @@ const cs = {
     ],
   },
   process: {
-    n: '06',
+    n: '05',
     kicker: 'Postup',
     title: 'Jak to *probíhá.*',
     getsLabel: 'Dostanete',
@@ -156,13 +144,8 @@ const cs = {
       { title: 'Spuštění a péče', text: 'Nasadíme web na hosting, připojíme doménu a předáme vše potřebné. Úpravy a rozšíření řešíme i potom.', gets: ['Web na vaší doméně', 'Předané přístupy a stručný návod'] },
     ],
   },
-  // pás přes stránku: co dodáváme (výčet technologií záměrně ne – nástroj vybíráme podle projektu, Tony 2026-11-29)
-  tech: {
-    title: 'Co dodáváme',
-    work: ['Prezentační weby', 'Doplňky pro Shoptet', 'Shopify témata', 'E-shopy na klíč', 'Webové aplikace', 'Napojení na API', 'Discord boti', 'Automatizace', 'Mobilní aplikace'],
-  },
   contact: {
-    n: '07',
+    n: '06',
     kicker: 'Kontakt',
     title: 'Máte projekt? *Napište nám.*',
     lead: 'Popište, co potřebujete. Odpovíme do dvou pracovních dnů.',
@@ -190,7 +173,7 @@ const cs = {
     ...contact,
   },
   footer: {
-    claim: 'Scroll weby, doplňky pro e-shopy a IT.',
+    claim: 'Weby, doplňky pro e-shopy a integrace.',
     rights: 'ROMP Solutions',
   },
 };
@@ -201,8 +184,8 @@ const en: Content = {
   lang: 'en',
   path: '/en/',
   name: 'ROMP Solutions',
-  title: 'ROMP Solutions – custom scroll websites and Shoptet & Shopify add-ons',
-  description: 'Scroll-driven presentation websites, Shoptet and Shopify add-ons and IT for small businesses. Fast, measured, in Czech and English.',
+  title: 'ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations',
+  description: 'Scroll-driven presentation websites, Shoptet and Shopify add-ons, integrations and automation. Fast, measured, in Czech and English.',
   langSwitch: { href: '/', label: 'CZ', description: 'switch to Czech', lang: 'cs' },
   calmLabel: 'Calm mode',
   nav: [
@@ -213,24 +196,12 @@ const en: Content = {
   cta: { label: 'Get a quote', href: '#kontakt' },
   logoAlt: 'ROMP Solutions – home',
   hero: {
-    title: ['Websites that', 'tell a story *as you scroll.*'],
-    lead: 'Scroll websites, Shoptet and Shopify add-ons and IT for small businesses.',
-  },
-  manifest: {
-    n: '01',
-    kicker: 'Integrations',
-    title: 'We connect *what you need.*',
-    text: 'Discord bots, Shoptet add-ons, Shopify integrations and apps with their own backend. When something in your company is done by hand over and over, we look for a way to automate it.',
-    proofsTitle: 'Already connected',
-    proofs: [
-      { title: 'Discord bot', text: 'Guards and automates the MADMONQ brand community. Still maintained by us.', ref: 'MADMONQ' },
-      { title: 'Shoptet & Shopify', text: 'Add-ons, theme edits and connecting stores to external services.', ref: 'Online stores' },
-      { title: 'App with a backend', text: 'Android app for the AR studio Blendlens, backend running on Azure.', ref: 'Blendscan' },
-      { title: 'Website connected to data', text: 'The restaurant’s daily and regular menu shows right on the website.', ref: 'U Sladovny' },
-    ],
+    title: ['Websites,|stores', 'and integrations|*made to fit.*'],
+    lead: 'Scroll websites, Shoptet and Shopify add-ons, integrations and automation.',
+    scrollHint: 'Scroll',
   },
   services: {
-    n: '02',
+    n: '01',
     kicker: 'Services',
     title: 'Three things *we do well.*',
     items: [
@@ -250,15 +221,15 @@ const en: Content = {
       },
       {
         n: '03',
-        title: 'IT and more',
-        text: 'Web apps in React and TypeScript, mobile apps, Discord bots and automation that saves manual work.',
-        forWho: 'For companies that need a custom app, connected systems or less repetitive work.',
-        list: ['Web apps and API integrations', 'Android and Flutter apps', 'Automation, reports and bots', 'Consultation and estimate before we start'],
+        title: 'Integrations, automation and IT',
+        text: 'We connect what your company uses: website, online store, Discord or your own app. When something is done by hand over and over, we look for a way to automate it.',
+        forWho: 'For companies that need connected systems, a custom app or less repetitive work.',
+        list: ['Discord bots (we still maintain the one for MADMONQ)', 'Connecting websites and stores to external services and APIs', 'Apps with their own backend (Android and Azure for Blendlens)', 'React web apps and consultation before we start'],
       },
     ],
   },
   showcase: {
-    n: '03',
+    n: '02',
     kicker: 'Demo',
     title: 'This website *is the demo.*',
     lead: 'We don’t just claim we build fast websites with motion. You are scrolling one right now.',
@@ -278,7 +249,7 @@ const en: Content = {
     ],
   },
   projects: {
-    n: '04',
+    n: '03',
     kicker: 'Work',
     title: 'What we have *worked on.*',
     lead: 'Websites, online stores, apps and bots. Hover a preview to scroll through the whole site, click to open it.',
@@ -297,7 +268,7 @@ const en: Content = {
     ],
   },
   team: {
-    n: '05',
+    n: '04',
     kicker: 'Team',
     title: 'Two developers, *one company.*',
     lead: 'Nobody in between you and the code. You talk directly to the people who build it.',
@@ -307,7 +278,7 @@ const en: Content = {
     ],
   },
   process: {
-    n: '06',
+    n: '05',
     kicker: 'Process',
     title: 'How it *works.*',
     getsLabel: 'You get',
@@ -318,12 +289,8 @@ const en: Content = {
       { title: 'Launch and care', text: 'We deploy the site, connect your domain and hand over everything you need. Changes and extensions are welcome afterwards too.', gets: ['The website on your domain', 'Handed-over access and a short guide'] },
     ],
   },
-  tech: {
-    title: 'What we deliver',
-    work: ['Presentation websites', 'Shoptet add-ons', 'Shopify themes', 'Turnkey online stores', 'Web apps', 'API integrations', 'Discord bots', 'Automation', 'Mobile apps'],
-  },
   contact: {
-    n: '07',
+    n: '06',
     kicker: 'Contact',
     title: 'Got a project? *Write to us.*',
     lead: 'Describe what you need. We reply within two working days.',
@@ -350,7 +317,7 @@ const en: Content = {
     ...contact,
   },
   footer: {
-    claim: 'Scroll websites, e-shop add-ons and IT.',
+    claim: 'Websites, e-shop add-ons and integrations.',
     rights: 'ROMP Solutions',
   },
 };

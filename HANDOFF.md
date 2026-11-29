@@ -7,7 +7,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 |---|---|---|---|---|---|
 | baseline (npm run new) | baseline | 2026-11-29 11:58 | 12:04 | – | __ h |
 | 1. web: tokeny, písma, obsah CZ/EN, všechny sekce, 3D logo | 6d759e8 | 12:04 | 13:12 | ~68 min (agent; 3× plná brána à 13 min) | __ h |
-| 2. přepracování podle Tonyho: hero, logo (kapka → proudy), obsah, projekty, tým, postup, redesign „geometrie z loga“, výkon | (tento) | 13:12 | 16:50 | ~3,5 h (agent; 8× plná brána à 14 min, ladění TBT) | __ h |
+| 2. přepracování podle Tonyho: hero, logo (kapka → proudy), obsah, projekty, tým, postup, redesign „geometrie z loga“, výkon | 37884c4 | 13:12 | 16:50 | ~3,5 h (agent; 8× plná brána à 14 min, ladění TBT) | __ h |
+| 3. konec loga od středu, výrazné CTA, služby hned za herem (integrace do služby 03), bez pásek, nový nadpis hera, nápis „omp Solutions“ za logem, hlavička, karta bota, dobarvení nohy kruhem, nápověda ke scrollu | (tento) | 16:50 | 19:05 | ~55 min (agent; 1× plná brána) | __ h |
 
 ## Hotovo
 - **Tokeny** (`tokens.css`): barvy přesně z loga `#16171B` / `#F4F3EF` / `#FF3355` + odvozené; kontrasty v komentáři.
@@ -17,20 +18,25 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
   Jen doložitelná tvrzení: Integrace = projekty z portfolia a CV, čísla v Ukázce = poslední brána (zdroj v komentáři).
   Bez výčtu technologií (nástroj se volí podle projektu) a bez LinkedIn odkazů.
 - **Stránky** `/` a `/en/` z `src/components/Home.astro`; hlavička: logo vlevo (desktop), navigace, EN/CZ, CTA, klidný režim.
-- **Sekce (pořadí):** hero (3D logo uprostřed, nadpis po stranách) → 01 Integrace (`data-scrub-words` + 4 doklady
-  z projektů) → 02 Služby (`data-stack`) → šikmé pásky „co dodáváme“ (2× `data-marquee`) → 03 Ukázka (co se stalo,
-  přepínač animací = klidný režim, ověřená čísla) → 04 Reference „Na čem jsme pracovali“ (4 okna prohlížeče
-  s celostránkovým screenshotem: hover / fokus projede web, na dotyku jede se scrollem; karta Discord bota MADMONQ;
-  řádky Blendscan, MCDM) → 05 Tým (PNG portréty, `data-reveal="circle"`, paralaxa sloupců v CSS) → 06 Postup (časová
-  osa 4 kroků, osa se kreslí CSS scroll-driven) → 07 Kontakt (červený šikmý panel + formulář s dlaždicemi a čipy,
-  neodesílá) → patička.
+- **Sekce (pořadí):** hero (3D logo uprostřed, nadpis po stranách, bílé CTA) → 01 Služby (`data-stack`: weby,
+  Shoptet / Shopify, integrace a automatizace s doklady z projektů) → 02 Ukázka (co se stalo, přepínač animací =
+  klidný režim, ověřená čísla) → 03 Reference „Na čem jsme pracovali“ (4 okna prohlížeče s celostránkovým screenshotem:
+  hover / fokus projede web, na dotyku jede se scrollem; karta Discord bota MADMONQ; řádky Blendscan, MCDM) → 04 Tým
+  (PNG portréty, `data-reveal="circle"`, paralaxa sloupců v CSS) → 05 Postup (časová osa 4 kroků, osa se kreslí CSS
+  scroll-driven) → 06 Kontakt (červený šikmý panel + formulář s dlaždicemi a čipy, neodesílá) → patička.
+  Priorita obsahu (Tony): weby → doplňky → integrace. Hlavní CTA = bílé zkosené tlačítko s červeným tahem.
+  Hero: „Weby, e-shopy a integrace na míru.“ (ne jen scroll weby, bez „malých firem“). Hlavička desktop: logo R +
+  nápis „omp Solutions“ (Bricolage, „omp“ 800 ve výšce písmene loga, „Solutions“ 300; `.site-wordmark`, aria-hidden).
+  Hlavička = pás přes celou šířku, obsah zarovnaný na šířku `.wrap` (i na širokých monitorech), pozadí s rozmazáním až po
+  odscrollování (`html.scrolled`). Nadpis hera po řádcích (`|` v datech = konec řádku na desktopu, max. 4,75rem).
+  Nápověda ke scrollu (`[data-hint]` v heru, vpravo dole): po 2,5 s bez scrollu na začátku / v heru, při scrollu zmizí.
 - **Redesign „geometrie z loga“** (`site.css`, hlavička souboru): tvar tahu `--tah`, odznaky čísel sekcí, zkosená
-  tlačítka a čipy (`::before` se skewX), seříznuté rohy karet / oken / formuláře, šikmé pozadí Ukázky, šikmé pásky,
-  panel kontaktu.
+  tlačítka a čipy (`::before` se skewX), seříznuté rohy karet / oken / formuláře, šikmé pozadí Ukázky, panel kontaktu.
 - **3D logo** `src/site-effects/logo3d/` (index.ts = hlavní vlákno a 2D vrstvy, worker.ts, scene.ts = three.js, logo.ts =
   geometrie + dráha `motionAt()`): na začátku červená kapka, z ní při scrollu vytečou proudy (trubičky, jedna geometrie),
-  krouží proti otáčení P (P se otočí o 360°) širším vírem bez průniku písmenem, oběhnou před P, srovnají se do pruhů
-  nohy R a noha se naplní zdola (měřítko y). Desktop sticky 110svh, mobil složení 2,1 s po načtení. Jen
+  krouží proti otáčení P (P se otočí o 360°) širším vírem bez průniku písmenem, oběhnou před P a stáhnou se do středu
+  nohy R; z jejího středu se kruhově rozlije červená do tvaru nohy (plocha kruh ∩ rovnoběžník počítaná ve workeru,
+  stejný materiál jako hotové čelo), před tím z nohy není vidět nic; po dobarvení ji nahradí plná 3D noha. Desktop sticky 110svh, mobil složení 2,1 s po načtení. Jen
   `MeshStandardMaterial` bez vlastních shaderů a ořezu (překlad shaderů v GPU blokoval hlavní vlákno → TBT až 390 ms).
   Rozměr plátna z `ResizeObserver` (ne `getBoundingClientRect` v každém snímku), 2D vrstvy se během 3D nepřepočítávají.
 - **Výkon:** `content-visibility: auto` (`.cv`) na sekcích ukázka, projekty, tým, postup, kontakt, patička (zástupné
@@ -75,7 +81,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 1. web `/en/` | 99 · 100 · 100 · 100 | 75 / 150 ms | 1545 ms `p.hero-lead` | 454 KB / 6 MB | piny 0/2, řízený 8,3/10 obr., délka 13,7 obr. | PROŠLO |
 | 2. `/` | 99 · 100 · 100 · 100 | 117 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,2/10 obr., délka 14,3 obr. | PROŠLO |
 | 2. `/en/` | 99 · 100 · 100 · 100 | 101 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,1/10 obr., délka 14,5 obr. | PROŠLO |
+| 3. `/` | 99 · 100 · 100 · 100 | 94 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 12,9 obr. | PROŠLO |
+| 3. `/en/` | 99 · 100 · 100 · 100 | 86 / 150 ms | 754 ms `h1 span.ht` | 826 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,2 obr. | PROŠLO |
 
+Úkol 3: vše OK, invariants 18 varování pokrytí, doba brány 13,5 min. Build s `BASE_PATH=/romp-solutions-web/` ověřen
+(žádný odkaz mimo base, 3D logo, přepínač jazyka, 0 chyb, 0 × 404 při servírování z podadresáře).
 Úkol 2: CLS při scrollu 0 všude, 0 chyb konzole, bez JS 0 skrytých. Probe registry, cls, header, calm, fonts OK;
 invariants OK, **20 varování** pokrytí (30–50 %). Doba `npm run gate` 14 min. GPU: ano.
 **TBT na tomto stroji hodně kolísá** (stejný build 20–330 ms mezi běhy Lighthouse; dlouhé úlohy bez skriptu kolem
@@ -84,8 +94,10 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
 ## Zbývá
 - **Texty** od Tonyho (všechny `TODO text` v `src/data/site.ts`), **kontakty** (e-mail, telefon).
 - **Formulář:** napojení (Web3Forms / Formspree / vlastní backend), pak změnit zprávu `notConnected`.
-- **Repozitář:** založit `ROMP-Solutions/romp-solutions.github.io` (GitHub CLI na stroji chybí), pak `origin`, push
-  (jen po potvrzení), Pages → GitHub Actions, proměnné `SITE_URL=https://romp-solutions.github.io`, `BASE_PATH=/`.
+- **Repozitář:** `https://github.com/ROMP-Solutions/romp-solutions-web` (založil Tony), větev `main`, push 2026-11-29.
+  Projektová stránka → web na `https://romp-solutions.github.io/romp-solutions-web/`. Nastavit v repu (Tony):
+  Pages → Source: GitHub Actions; proměnné `SITE_URL=https://romp-solutions.github.io`, `BASE_PATH=/romp-solutions-web/`;
+  pak Actions → Run workflow. S vlastní doménou později `SITE_URL=https://domena.cz`, `BASE_PATH=/`.
 - Čísla v Ukázce aktualizovat po každém měření (ručně z brány, horší z obou stránek; zvážit generování z `gate.json`).
 - Zástupné výšky `.cv` sekcí v `site.css` přeměřit při velké změně obsahu.
 - 3D logo na skutečném iPhonu / Safari neověřené (Playwright WebKit nemá OffscreenCanvas → 2D skládání).

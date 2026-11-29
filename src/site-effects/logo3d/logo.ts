@@ -40,9 +40,8 @@ const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
  *  0 – 0,18  na začátku je jen červená kapka, proudy z ní vytečou
  *  0 – 0,7   červené proudy (jako voda) krouží PROTI směru otáčení P kolem jeho dolní části (theta = úhel čela
  *            proudů, klesá; P se točí s rostoucím úhlem)
- *  0,42 – 0,8 proudy se sbíhají: čelo každého proudu doteče na horní hranu nohy R a proud se srovná do šikmého
- *            pruhu v jejím tvaru (form; proudy postupně, čelo dřív než konec)
- *  0,74 – 0,9 noha se z pruhů naplní zdola nahoru (fill), pruhy zmizí v plné noze
+ *  0,42 – 0,72 proudy oběhnou před písmeno a stáhnou se do středu nohy R (form; čelo dřív než konec), mizí
+ *  0,62 – 0,88 ze středu nohy R se kruhově rozlije červená do jejího tvaru (fill); před tím noha není vidět
  *  0,9 – 1   zacvaknutí (krátký dosed)
  * 2D vrstvy (bez WebGL) proudy nemají: tah oběhne P po stejné dráze (ox, oy, oz) a dosedne.
  */
@@ -51,8 +50,8 @@ export function motionAt(p: number) {
   const x = clamp01(p / 0.7);
   const to = smoother(x);
   const vel = (30 * x * x * (1 - x) * (1 - x)) / 1.875; // rychlost oběhu 0 → 1 → 0
-  const form = clamp01((p - 0.42) / 0.38);
-  const fill = smoother(clamp01((p - 0.74) / 0.16));
+  const form = clamp01((p - 0.42) / 0.3);
+  const fill = smoother(clamp01((p - 0.62) / 0.26));
   const loose = 1 - smoother(form);
   // P se otáčí s rostoucím úhlem, proudy s klesajícím → tečou proti němu (1,25 otáčky)
   const theta = 2.5 * Math.PI * (1 - to);

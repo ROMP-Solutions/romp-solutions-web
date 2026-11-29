@@ -2,9 +2,10 @@
  * 3D scéna loga ROMP (běží ve workeru na OffscreenCanvas). Díly z geometrie LOGO (logo.ts):
  *  - bílé P: vytažený tvar se zkosením, při scrollu se otočí o 360°;
  *  - červené proudy: N tenkých trubiček (jedna geometrie, jeden draw call), které jako proudy vody krouží proti
- *    otáčení P kolem jeho dolní části, vlní se, pak se čelem napřed srovnají do šikmých pruhů v místě nohy R;
- *  - noha R: vytažený rovnoběžník, který se z pruhů naplní zdola nahoru (měřítko y od spodní hrany), pruhy
- *    pod hladinou zmizí. Hotová noha = přesná barva značky.
+ *    otáčení P kolem jeho dolní části, vlní se, pak oběhnou před písmeno a stáhnou se do středu nohy R;
+ *  - noha R: před dobarvením neviditelná; červená plocha (kruh ∩ rovnoběžník, počítaná ve workeru, stejný materiál
+ *    jako hotové čelo) se rozlije ze středu ke krajům, proudy v ní mizí; pak ji nahradí vytažená 3D noha.
+ *    Hotová noha = přesná barva značky.
  * Dráha je sdílená s 2D vrstvami (motionAt v logo.ts). Přední stěny hotových dílů = emissive v barvě značky
  * (bez tone mappingu), boky a proudy stínuje světlo a prostředí (RoomEnvironment).
  * Kamera je nastavená tak, aby se hotové logo ve 3D krylo s 2D vrstvami (canvas = výřez LOGO.view + 20 % na každou
@@ -81,7 +82,7 @@ function part(shape: Shape, pivot: readonly [number, number], color: string, mob
  * Na začátku je jen kapka; proudy z ní vytečou čelem napřed (emerge) a krouží kolem osy P.
  * Bez průniku písmenem: poloměr víru > nejvzdálenější bod dříku od osy otáčení P (√(0,81² + 0,35²) ≈ 0,88 + náklon),
  * osa víru jede s P do hloubky (axisZ = pZ); při sbíhání proud nejdřív oběhne PŘED písmeno (swing) a teprve odtud
- * vteče do pruhu nohy (cíl je vedle dříku a pod obloukem, mimo P).
+ * se stáhne do středu nohy (vedle dříku a pod obloukem, mimo P).
  */
 const TAU = Math.PI * 2;
 function streams(color: string, mobile: boolean) {
@@ -112,9 +113,8 @@ function streams(color: string, mobile: boolean) {
   // osa víru = osa otáčení P (x = pivot P, z = pZ), výška = pás dolní části P; cíl = šikmé pruhy v noze R
   const [pcx] = v(LOGO.pivot.p);
   const [, rcy] = v(LOGO.pivot.r);
-  const [A, B, C, D] = LOGO.shape.r.map(v); // vlevo nahoře, vpravo nahoře, vpravo dole, vlevo dole
-  const legW = Math.hypot(B[0] - A[0], B[1] - A[1]);
-  const stripeR = (legW / N) * 0.36;
+  const [rcx] = v(LOGO.pivot.r); // střed nohy R = cíl proudů
+  const rcz = -(DEPTH + BEVEL.t) / 2;
   const cfg = Array.from({ length: N }, (_, i) => ({
     phase: (i / N) * 1.1,
     r: 1.1 + 0.05 * Math.sin(i * 2.3),
@@ -135,8 +135,8 @@ function streams(color: string, mobile: boolean) {
     dropAt.set(pcx + mid.r * Math.cos(ang), mid.y, axisZ0 - mid.r * Math.sin(ang));
   };
 
-  /** level = výška hladiny plnění nohy (pod ní pruhy mizí); vrací, zda je ještě něco vidět */
-  const update = (theta: number, form: number, level: number, time: number, vel: number, emerge: number, axisZ: number) => {
+  /** grow = jak moc je noha vyplněná (proudy v ní mizí); vrací, zda je ještě něco vidět */
+  const update = (theta: number, form: number, grow: number, time: number, vel: number, emerge: number, axisZ: number) => {
     let any = false;
     const ds = Math.max(0.001, 1 - smooth(emerge * 1.25));
     drop.visible = ds > 0.01;
@@ -144,8 +144,6 @@ function streams(color: string, mobile: boolean) {
     drop.scale.set(ds * (1 + 0.06 * Math.sin(time * 2.3)), ds * (1 + 0.06 * Math.sin(time * 1.9 + 1)), ds * (1 + 0.05 * Math.sin(time * 3.1 + 2)));
     cfg.forEach((c, s) => {
       const f = clamp01((form - c.delay) / 0.65);
-      const tx = A[0] + (B[0] - A[0]) * c.s, ty = A[1] + (B[1] - A[1]) * c.s; // horní konec pruhu
-      const bx = D[0] + (C[0] - D[0]) * c.s, by = D[1] + (C[1] - D[1]) * c.s; // dolní konec
       const w1Base = f * 2, w2Base = (f * 2 - 1) * 1.5;
       for (let m = 0; m < M; m++) {
         const u = m / (M - 1); // 0 = čelo proudu, 1 = konec
@@ -164,15 +162,13 @@ function streams(color: string, mobile: boolean) {
         hx = dropAt.x + (hx - dropAt.x) * ew;
         hy = dropAt.y + (hy - dropAt.y) * ew;
         hz = dropAt.z + (hz - dropAt.z) * ew;
-        // z oblouku před písmenem do pruhu: čelo na horní hranu, konec na dolní; po cestě drží před P (z +)
-        const gx = tx + (bx - tx) * u, gy = ty + (by - ty) * u, gz = -0.05;
+        // z oblouku před písmenem do středu nohy (čelo první); po cestě drží před P (z +)
         const w2 = smooth(w2Base - u * 0.5);
-        const x = hx + (gx - hx) * w2, y = hy + (gy - hy) * w2;
-        const z = hz + (gz - hz) * w2 + 0.3 * Math.sin(Math.PI * w2);
+        const x = hx + (rcx - hx) * w2, y = hy + (rcy - hy) * w2;
+        const z = hz + (rcz - hz) * w2 + 0.3 * Math.sin(Math.PI * w2);
         line[m * 3] = x; line[m * 3 + 1] = y; line[m * 3 + 2] = z;
         const taper = smooth(u / 0.08) * (1 - 0.6 * u) * ew;
-        let r = 0.04 * taper + (stripeR - 0.04 * taper) * w2;
-        r *= clamp01((y - level) / 0.07); // pod hladinou plné nohy pruh zmizí
+        const r = 0.04 * taper * (1 - 0.85 * w2) * (1 - grow); // stažené proudy zeslábnou a ve vyplněné noze zmizí
         rad[m] = r;
         if (r > 0.001) any = true;
       }
@@ -200,6 +196,63 @@ function streams(color: string, mobile: boolean) {
     return any || drop.visible;
   };
   return { mesh, drop, update, setDrop };
+}
+
+/**
+ * Dobarvení čela nohy: kruh o poloměru r se středem v těžišti nohy, ořezaný rovnoběžníkem (Sutherland–Hodgman),
+ * vějíř trojúhelníků ze středu. Souřadnice dílu (pivot = těžiště, čelo v z = 0); plocha leží těsně před čelem.
+ */
+function legFill(pivot: readonly [number, number], mat: MeshStandardMaterial) {
+  const SEG = 64;
+  const [px, py] = v(pivot);
+  let poly = LOGO.shape.r.map((pt) => { const [x, y] = v(pt); return [x - px, y - py] as [number, number]; });
+  // orientace proti směru hodinových ručiček (vnitřek vlevo od hrany)
+  const area = poly.reduce((a, [x, y], i) => { const [x2, y2] = poly[(i + 1) % poly.length]; return a + x * y2 - x2 * y; }, 0);
+  if (area < 0) poly = poly.reverse();
+  const rMax = Math.max(...poly.map(([x, y]) => Math.hypot(x, y)));
+  const MAXV = (SEG + 8) * 3;
+  const pos = new BufferAttribute(new Float32Array(MAXV * 3), 3).setUsage(DynamicDrawUsage);
+  const nor = new BufferAttribute(new Float32Array(MAXV * 3), 3);
+  for (let i = 0; i < MAXV; i++) nor.setXYZ(i, 0, 0, 1);
+  const geo = new BufferGeometry();
+  geo.setAttribute('position', pos);
+  geo.setAttribute('normal', nor);
+  const mesh = new Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  mesh.position.z = 0.002;
+  const inside = (a: number[], b: number[], q: number[]) => (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) >= 0;
+  const cut = (a: number[], b: number[], p1: number[], p2: number[]) => {
+    const dx1 = b[0] - a[0], dy1 = b[1] - a[1], dx2 = p2[0] - p1[0], dy2 = p2[1] - p1[1];
+    const t = (dx1 * (p1[1] - a[1]) - dy1 * (p1[0] - a[0])) / (dy1 * dx2 - dx1 * dy2);
+    return [p1[0] + dx2 * t, p1[1] + dy2 * t];
+  };
+  /** f = 0 → nic, 1 → celé čelo */
+  const set = (f: number) => {
+    const r = f * rMax * 1.02;
+    mesh.visible = f > 0.001;
+    if (!mesh.visible) return;
+    let out: number[][] = Array.from({ length: SEG }, (_, i) => { const a = (i / SEG) * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r]; });
+    for (let e = 0; e < poly.length && out.length; e++) {
+      const a = poly[e], b = poly[(e + 1) % poly.length];
+      const inp = out;
+      out = [];
+      for (let i = 0; i < inp.length; i++) {
+        const cur = inp[i], prev = inp[(i + inp.length - 1) % inp.length];
+        const ci = inside(a, b, cur), pi = inside(a, b, prev);
+        if (ci) { if (!pi) out.push(cut(a, b, prev, cur)); out.push(cur); } else if (pi) out.push(cut(a, b, prev, cur));
+      }
+    }
+    const n = Math.min(out.length, SEG + 8);
+    for (let i = 0; i < n; i++) {
+      const q = out[i], w = out[(i + 1) % n];
+      pos.setXYZ(i * 3, 0, 0, 0);
+      pos.setXYZ(i * 3 + 1, q[0], q[1], 0);
+      pos.setXYZ(i * 3 + 2, w[0], w[1], 0);
+    }
+    geo.setDrawRange(0, n * 3);
+    pos.needsUpdate = true;
+  };
+  return { mesh, set };
 }
 
 export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.colors; mobile: boolean }, post: (msg: unknown) => void): SceneApi {
@@ -234,14 +287,15 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
   const R = part(shapeR(), LOGO.pivot.r, m.colors.r, mobile);
   const S = streams(m.colors.r, mobile);
   group.add(P.mesh, R.mesh, S.mesh, S.drop);
+  // noha: před dobarvením není vidět nic; červená plocha (kruh ∩ tvar nohy) se rozlije ze středu do krajů,
+  // po úplném dobarvení ji nahradí plná 3D noha (čelo na stejném místě → přechod není vidět, přibydou jen boky)
+  const fill = legFill(LOGO.pivot.r, R.cap);
+  group.add(fill.mesh);
   // úhel víru = motionAt.theta (sdílený s 2D) + posun: kapka na začátku vpravo před P (úhel čela 1,75π)
   const k0 = motionAt(0);
   const THETA_OFF = 1.75 * Math.PI - k0.theta - 0.55;
   S.setDrop(k0.theta + THETA_OFF, k0.pZ);
 
-  // plnění nohy zdola nahoru: měřítko y kolem spodní hrany (bez roviny ořezu = bez další varianty shaderu)
-  const ys = LOGO.shape.r.map((pt) => v(pt)[1]);
-  const legBottom = Math.min(...ys) - BEVEL.s, legTop = Math.max(...ys) + BEVEL.s;
 
   const target: State = { p: 1, mx: 0, my: 0, w: 0, h: 0, dpr: 1, mobile: false, visible: true };
   const cur = { p: -1, mx: 0, my: 0 };
@@ -262,16 +316,16 @@ export function startScene(m: { canvas: OffscreenCanvas; colors: typeof LOGO.col
     const tilt = 0.35 + 0.65 * p;
     group.rotation.set(cur.my * 0.28 * tilt, cur.mx * 0.4 * tilt, 0);
     group.updateMatrixWorld();
-    // noha: hladina od spodní hrany nahoru
-    const level = legBottom + (legTop - legBottom) * k.fill;
-    const fs = Math.max(0.001, k.fill);
-    R.mesh.visible = k.fill > 0.001;
-    R.mesh.scale.set(1, fs, 1);
-    R.mesh.position.set(R.home.x, R.home.y + (legBottom - R.home.y) * (1 - fs), R.home.z + 0.1 * k.bump);
+    // noha: čelo se dobarví kruhově od středu ke krajům (fill), pak plná 3D noha
+    const done = k.fill >= 0.999;
+    R.mesh.visible = done;
+    R.mesh.position.set(R.home.x, R.home.y, R.home.z + 0.1 * k.bump);
+    fill.mesh.position.set(R.home.x, R.home.y, R.home.z + 0.002);
+    fill.set(done ? 0 : k.fill);
     R.cap.emissiveIntensity = 1 + 0.3 * k.bump;
     // proudy
     const flowing = k.fill < 0.999;
-    S.mesh.visible = flowing && S.update(k.theta + THETA_OFF, k.form, k.fill > 0.001 ? level : -9, time, k.vel, k.emerge, k.pZ);
+    S.mesh.visible = flowing && S.update(k.theta + THETA_OFF, k.form, k.fill, time, k.vel, k.emerge, k.pZ);
     if (!flowing) S.drop.visible = false;
     // odlesky prostředí na přední stěně jen během pohybu; hotové logo = přesné barvy značky (#F4F3EF, #FF3355)
     const glare = 0.04 + 0.5 * (1 - clamp01((p - 0.78) / 0.2));

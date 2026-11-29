@@ -1,51 +1,51 @@
 {
-  "date": "2026-11-29T16:52:05.657Z",
+  "date": "2026-11-29T18:00:24.305Z",
   "runs": {
     " desktop 1440×900": {
-      "steps": 54,
+      "steps": 48,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 74,
+      "passingUnderInfo": 70,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
     " mobil 390×844": {
-      "steps": 63,
+      "steps": 56,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 66,
+      "passingUnderInfo": 75,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
     " mobil 360×740": {
-      "steps": 72,
+      "steps": 64,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 84,
+      "passingUnderInfo": 80,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
     "en/ desktop 1440×900": {
-      "steps": 54,
+      "steps": 49,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 73,
+      "passingUnderInfo": 69,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
     "en/ mobil 390×844": {
-      "steps": 64,
+      "steps": 57,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 72,
+      "passingUnderInfo": 64,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     },
     "en/ mobil 360×740": {
-      "steps": 73,
+      "steps": 65,
       "worst": null,
       "over5Stuck": [],
-      "passingUnderInfo": 86,
+      "passingUnderInfo": 85,
       "core3dMaxPctOfHeader": 0,
       "errors": []
     }

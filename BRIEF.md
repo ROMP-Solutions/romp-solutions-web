@@ -14,6 +14,8 @@
 > Pak: na začátek kapka, z ní proudy (bez průniku písmenem); kratší hero; „Proč pohyb“ → integrace a automatizace;
 > čísla v Ukázce jen ověřená; „Na čem jsme pracovali“; odkaz na usladovnychrudim.cz; bez výčtu technologií;
 > bez LinkedIn; nový kontakt; **redesign celého webu: geometrie z loga** (šikmé tvary, seříznuté rohy, pásky).
+> Pak: konec loga bez pruhů (noha se vyplní od středu); výraznější CTA; Integrace jako sekce pryč – priorita weby →
+> Shoptet → integrace (služba 03 s doklady), za herem rovnou služby; šikmé pásky s textem pryč.
 
 ## 0. Zařazení
 - **Byznys model:** 2 – studio / B2B
@@ -54,14 +56,12 @@ finální obsah. Jazyky: CZ (výchozí, `/`) a EN (`/en/`), přepínač `LangSwi
 ## 4. Storyboard (schváleno)
 | Sekce | Co se děje | Rozsah scrollu | Efekt |
 |---|---|---|---|
-| hero | 3D logo uprostřed, nadpis po stranách, pod ním věta + CTA. P se otočí o 360°, červené proudy (jako voda) krouží proti otáčení kolem dolní části P, srovnají se do pruhů a noha R se z nich naplní zdola nahoru, zacvakne | desktop sticky 1,5 obr.; mobil složení po načtení (2,8 s) | nový efekt `logo3d` (prototyp v `src/site-effects/`), LCP = text hera |
-| integrace | „Propojíme, co potřebujete“: tvrzení (dobarvuje se po slovech) + 4 doklady z projektů (Discord bot, Shoptet / Shopify, aplikace s backendem, web napojený na data) | běžný tok | `data-scrub-words` |
+| hero | 3D logo uprostřed, nadpis po stranách, pod ním věta + výrazné CTA. Kapka, z ní proudy (jako voda) krouží proti otáčení P (360°), stáhnou se do středu nohy R a noha se vyplní od středu ke krajům, zacvakne | desktop sticky 1,5 obr.; mobil složení po načtení (2,8 s) | nový efekt `logo3d` (prototyp v `src/site-effects/`), LCP = text hera |
 | služby | 3 karty služeb se skládají na sebe | sticky na kartách ~2 obr. | `data-stack` |
 | ukázka | „Tenhle web je ukázka“: co se právě stalo, přepínač animací (klidný režim), čísla z brány jako přínos | běžný tok | – |
 | projekty | 4 okna prohlížeče se screenshotem (hover / fokus = projetí celého webu, na dotyku se scrollem), karta Discord bota MADMONQ, 2 řádky | běžný tok | `data-reveal` (inset) + CSS posun screenshotu |
 | tým | Antonín a Šimon: portrét v kruhu, jméno, role, dovednosti, odkazy | běžný tok | `data-speed` (sloupce jinou rychlostí), `data-reveal="circle"` |
 | proces | časová osa: 4 kroky vedle sebe (mobil pod sebou), červená osa se narýsuje scrollem (Tony: sticky příběh byl moc dlouhý) | běžný tok | `data-rule` |
-| pásky | dvě šikmé pásky přes stránku „co dodáváme“ (bez výčtu technologií, Tony: nástroj se volí podle projektu) | běžný tok | `data-marquee` |
 | kontakt | červený šikmý panel „Máte projekt? Napište nám.“ + formulář poptávky | běžný tok | bez efektu |
 | patička | finální 2D logo, kontakty, jazyk | běžný tok | – |
 

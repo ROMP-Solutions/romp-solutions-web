@@ -1,9 +1,9 @@
 ---
 /**
  * Úvodní stránka ROMP Solutions (CZ i EN, obsah z src/data/site.ts). Storyboard v BRIEF.md §4:
- * hero (3D logo uprostřed, src/site-effects/logo3d) → integrace (scrub-words + doklady) → služby (stack) → ukázka (přepínač
+ * hero (3D logo uprostřed, src/site-effects/logo3d) → služby (stack) → ukázka (přepínač
  * animací) → projekty (reveal, náhledy s posunem screenshotu) → tým (CSS paralaxa + reveal circle) → postup (časová osa)
- * → kontakt. Šikmé pásky (marquee) hned za službami. Pod sekcemi s content-visibility (.cv) není žádný ScrollTrigger:
+ * → kontakt. Pod sekcemi s content-visibility (.cv) není žádný ScrollTrigger:
  * jejich pozice by se počítaly ze zástupné výšky (probe calm); pohyb tam řeší CSS scroll-driven animace. Mezi sticky scénami vždy běžný obsah.
  */
 import Base from '../layouts/Base.astro';
@@ -33,9 +33,11 @@ const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
 /** nadpis se dvěma tóny: *slovo* → <em> (text z dat je náš, přesto escapovaný) */
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const rich = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+/** řádky nadpisu hera: | = nový řádek na desktopu (span.ln, na mobilu inline s mezerou) */
+const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)}</span>`).join(' ');
 ---
 <Base title={t.title} description={t.description} lang={t.lang} calmLabel={t.calmLabel}>
-  <a slot="logo" class="site-logo" href={withBase(t.path)}><Logo title={t.logoAlt} /></a>
+  <a slot="logo" class="site-logo" href={withBase(t.path)}><Logo title={t.logoAlt} /><span class="site-wordmark" aria-hidden="true">omp<span> Solutions</span></span></a>
   <Fragment slot="nav">{t.nav.map((n) => <a href={n.href}>{n.label}</a>)}</Fragment>
   <Fragment slot="cta">
     <LangSwitch {...t.langSwitch} href={withBase(t.langSwitch.href)} />
@@ -43,40 +45,22 @@ const rich = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
   </Fragment>
 
   <main>
-    <!-- HERO: logo uprostřed (desktop sticky 150svh, CSS .motion), nadpis po stranách; LCP = h1 -->
+    <!-- HERO: logo uprostřed (desktop sticky 110svh, CSS .motion), nadpis po stranách; LCP = h1 -->
     <header class="hero" data-logo3d>
       <div class="hero-sticky wrap">
         <h1 class="hero-title">
-          <span class="ht ht-a" set:html={rich(t.hero.title[0])} />{' '}
-          <span class="ht ht-b" set:html={rich(t.hero.title[1])} />
+          <span class="ht ht-a" set:html={lines(t.hero.title[0])} />{' '}
+          <span class="ht ht-b" set:html={lines(t.hero.title[1])} />
         </h1>
         <LogoStage />
         <div class="hero-foot">
           <p class="hero-lead">{t.hero.lead}</p>
-          <a class="btn" href={t.cta.href}>{t.cta.label}</a>
+          <a class="btn btn-lg" href={t.cta.href}>{t.cta.label}</a>
         </div>
       </div>
+      <!-- nápověda ke scrollu: jen když uživatel na začátku / v heru chvíli nescrolluje (Home.astro script) -->
+      <div class="scroll-hint" data-hint aria-hidden="true"><span class="scroll-hint-track"></span>{t.hero.scrollHint}</div>
     </header>
-
-    <!-- INTEGRACE: tvrzení (slova se rozsvěcují podle scrollu) + doklady z projektů -->
-    <section class="integrate wrap" id="integrace" aria-labelledby="integrace-h">
-      <div class="sec-head">
-        <p class="sec-n" aria-hidden="true"><b>{t.manifest.n}</b> {t.manifest.kicker}</p>
-        <h2 id="integrace-h" class="h2" set:html={rich(t.manifest.title)} />
-      </div>
-      <p class="manifest-text" data-scrub-words>{t.manifest.text}</p>
-      <p class="kicker proofs-title">{t.manifest.proofsTitle}</p>
-      <ul class="proofs" role="list">
-        {t.manifest.proofs.map((x, i) => (
-          <li class="proof">
-            <span class="proof-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{x.title}</h3>
-            <p>{x.text}</p>
-            <p class="proof-ref">{x.ref}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
 
     <!-- SLUŽBY: sticky stoh karet -->
     <section class="services wrap" id="sluzby" aria-labelledby="sluzby-h">
@@ -96,21 +80,6 @@ const rich = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
             </div>
           </article>
         ))}
-      </div>
-    </section>
-
-    <!-- PÁS: co dodáváme, dvě šikmé pásky přes stránku (motiv tahu z loga); druhá je jen dekorace -->
-    <section class="band" aria-labelledby="band-h">
-      <h2 id="band-h" class="visually-hidden">{t.tech.title}</h2>
-      <div class="band-strip band-red">
-        <div class="marquee" data-marquee data-marquee-speed="40">
-          <ul data-marquee-track role="list">{t.tech.work.map((x) => <li>{x}</li>)}</ul>
-        </div>
-      </div>
-      <div class="band-strip band-dark" aria-hidden="true">
-        <div class="marquee" data-marquee="right" data-marquee-speed="28">
-          <ul data-marquee-track role="list">{t.tech.work.map((x) => <li>{x}</li>)}</ul>
-        </div>
       </div>
     </section>
 
@@ -325,6 +294,34 @@ const rich = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
     for (const ev of ['scroll', 'pointerdown', 'keydown', 'touchstart']) addEventListener(ev, all, { passive: true });
     const start = () => setTimeout(() => idle(step), 0);
     if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  }
+
+  // nápověda ke scrollu: když uživatel 2,5 s nescrolluje a je ještě na začátku nebo v heru (animace loga čeká
+  // na scroll), ukáže se „Scrollujte“; při scrollu zmizí a při dalším zaváhání v heru se ukáže znovu
+  {
+    const hint = document.querySelector<HTMLElement>('[data-hint]');
+    const hero = document.querySelector<HTMLElement>('.hero');
+    if (hint && hero) {
+      let timer = 0;
+      const arm = () => {
+        clearTimeout(timer);
+        hint.classList.remove('is-on');
+        timer = window.setTimeout(() => {
+          const end = hero.offsetHeight - innerHeight;
+          if (scrollY < Math.max(40, end - 20)) hint.classList.add('is-on');
+        }, 2500);
+      };
+      addEventListener('scroll', arm, { passive: true });
+      arm();
+    }
+  }
+
+  // hlavička: pás s pozadím až po odscrollování (nahoře nad herem bez pozadí)
+  {
+    let raf = 0;
+    const sync = () => { raf = 0; document.documentElement.classList.toggle('scrolled', scrollY > 8); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+    sync();
   }
 
   // přepínač animací v sekci Ukázka = klidný režim celého webu (stejný stav jako tlačítko v hlavičce)
