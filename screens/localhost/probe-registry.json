@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T23:29:36.406Z",
+  "date": "2026-11-29T23:49:44.814Z",
   "pages": {
     "": {
       "initOrder": [
@@ -8,12 +8,10 @@
         "reveal",
         "reveal",
         "reveal",
-        "reveal",
         "reveal"
       ],
       "domOrder": [
         "stack",
-        "reveal",
         "reveal",
         "reveal",
         "reveal",
@@ -34,21 +32,21 @@
           "triggers": 2,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 7
+          "inits": 6
         },
         {
           "vw": 390,
           "triggers": 2,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 7
+          "inits": 6
         },
         {
           "vw": 1440,
           "triggers": 2,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 7
+          "inits": 6
         }
       ],
       "errors": []
@@ -60,12 +58,10 @@
         "reveal",
         "reveal",
         "reveal",
-        "reveal",
         "reveal"
       ],
       "domOrder": [
         "stack",
-        "reveal",
         "reveal",
         "reveal",
         "reveal",
@@ -86,21 +82,21 @@
           "triggers": 2,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 7
+          "inits": 6
         },
         {
           "vw": 390,
           "triggers": 2,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 7
+          "inits": 6
         },
         {
           "vw": 1440,
           "triggers": 2,
           "pinSpacers": 0,
           "pins": 0,
-          "inits": 7
+          "inits": 6
         }
       ],
       "errors": []
@@ -109,20 +105,20 @@
   "webkit": {
     "": {
       "yield": false,
-      "inits": 7,
+      "inits": 6,
       "ok": true,
       "afterFonts": true,
       "triggers": 2,
-      "chromiumInits": 7,
+      "chromiumInits": 6,
       "errors": []
     },
     "en/": {
       "yield": false,
-      "inits": 7,
+      "inits": 6,
       "ok": true,
       "afterFonts": true,
       "triggers": 2,
-      "chromiumInits": 7,
+      "chromiumInits": 6,
       "errors": []
     }
   },

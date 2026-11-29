@@ -234,20 +234,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 
 /* ───── výkon: sekce bez JS měření (ukázka, projekty, tým, postup, kontakt, patička) se mimo okno nevykreslují (content-visibility). První vykreslení dlouhé
    stránky a první layout vynucený ScrollTriggerem byly dlouhé úlohy (TBT). Zástupná výška ≈ skutečná výška
-   (výška obsahu bez paddingu, změřeno 2026-11-29 po kartě Blendscan: mobil 390–412 px / desktop 1280–1440 px); po prvním vykreslení si ji prohlížeč pamatuje
+   (výška obsahu bez paddingu, změřeno 2026-11-29 po kartě Blendscan, projekty 2026-11-30 bez apecka.com: mobil 390–412 px / desktop 1280–1440 px); po prvním vykreslení si ji prohlížeč pamatuje
    (auto). Třídu .cv odebírá Home.astro po načtení po jedné sekci při nečinnosti (při první interakci hned) → celá
    stránka vykreslená, délka stálá. Pod .cv sekcemi nesmí být efekt se ScrollTriggerem (pozice ze zástupné výšky); tým a osa postupu proto
    používají CSS scroll-driven animace. Při velké změně obsahu sekce výšky přeměřit. */
 .cv { content-visibility: auto; }
 .showcase.cv { contain-intrinsic-size: auto 1240px; }
-.projects.cv { contain-intrinsic-size: auto 3340px; }
+.projects.cv { contain-intrinsic-size: auto 2630px; }
 .contact.cv { contain-intrinsic-size: auto 1600px; }
 .team.cv { contain-intrinsic-size: auto 1390px; }
 .process.cv { contain-intrinsic-size: auto 1420px; }
 .footer.cv { contain-intrinsic-size: auto 194px; }
 @media (min-width: 900px) {
   .showcase.cv { contain-intrinsic-size: auto 900px; }
-  .projects.cv { contain-intrinsic-size: auto 2700px; }
+  .projects.cv { contain-intrinsic-size: auto 2850px; }
   .contact.cv { contain-intrinsic-size: auto 840px; }
   .team.cv { contain-intrinsic-size: auto 1020px; }
   .process.cv { contain-intrinsic-size: auto 600px; }
@@ -385,7 +385,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 
 /* ───── projekty: okno prohlížeče se screenshotem (seříznutý roh, číslo v tahu), karta bota, řádky ───── */
 .projects { padding-block: clamp(4rem, 10vw, 8rem); }
-.works { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(3rem, 7vw, 6rem); }
+.works { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 .work { position: relative; }
 .work:nth-child(even) { margin-top: clamp(0rem, 6vw, 5rem); } /* sloupce posunuté proti sobě */
 .window { background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
@@ -431,7 +431,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 
 /* karta Discord bota (MADMONQ): na šikmém pásu; Discord vzhled karty zůstává (avatar se zeleným stavem online) */
 /* celá karta na plném pozadí se seříznutým rohem (jako okna projektů); text uvnitř nepřeteče */
-.work-bot { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
+.work-bot { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
 .work-bot .work-meta p:not(.tags) { max-width: 46ch; }
 .dc { overflow: hidden; padding: 0 1.1rem 1.1rem; border-radius: 12px; background: #232428; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .dc-banner { height: 5.25rem; margin-inline: -1.1rem; background: linear-gradient(120deg, #4b2470, #1d5f78 70%, #1b8f8a); }
@@ -453,7 +453,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 /* karta mobilní aplikace (Blendscan): zrcadlově ke kartě bota, text vlevo, stylizovaný telefon vpravo.
    Telefon je jen motiv AR skenování (hledáček, drátěná kostka v červené, skenovací linka); při najetí se nakloní
    a linka projede displej (jen .motion, transform). */
-.work-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); align-items: start; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
+.work-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); align-items: center; gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut) * 1.4), calc(100% - var(--cut)) 100%, 0 100%); }
 .work-app .work-meta p:not(.tags) { max-width: 46ch; }
 .app-domain { margin-top: 1rem; font-size: var(--t-sm); color: var(--muted); }
 .phone { justify-self: center; width: min(13rem, 60vw); aspect-ratio: 9 / 18.5; padding: 0.55rem; border-radius: 2.1rem; background: #2b2d31; box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.06); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }

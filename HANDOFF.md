@@ -12,10 +12,18 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 4. přesná červená ve 3D, záře v pozadí (bgglow), vzdušnější hlavička, „Bez animací“, hero bez CTA | 3362be2 | 21:10 | 21:55 | ~45 min (agent; 1× plná brána) | __ h |
 | 5. texty pro zákazníky, ne pro vývojáře (štítky přínosu místo technologií, tým bez GitHubu, bez MCDM) | 42dbe63 | 21:55 | 22:30 | ~35 min (agent; 1× plná brána) | __ h |
 | 6. „had“ v pozadí (oblá trasa až přes patičku, tlumený), plynulý přechod pozadí Ukázky, přepnutí „Bez animací“ bez skoku, karta Blendscan s telefonem, bez linek mezi sekcemi a bez odkazů v Týmu | 6ba59da | 22:35 | 23:45 | ~2 h (agent; 2× plná brána – 1. NEPROŠLA na TBT hada, 6× zastavená kvůli dalším úpravám) | __ h |
-| 7. projekty v opačném pořadí (Blendscan, MADMONQ, weby od Sladovny po apecka.com) | (tento) | 23:05 | 23:40 | ~35 min (agent; 2× plná brána – 1. NEPROŠLA na pokrytí okna /en/ desktop 28,7 %) | __ h |
+| 7. projekty v opačném pořadí (Blendscan, MADMONQ, weby od Sladovny po apecka.com) | 9f09035 | 23:05 | 23:40 | ~35 min (agent; 2× plná brána – 1. NEPROŠLA na pokrytí okna /en/ desktop 28,7 %) | __ h |
+| 8. weby (Sladovna, Pan Kravata, Kellman), pak MADMONQ a Blendscan na konci; apecka.com vyřazena | (tento) | 23:42 | 00:15 | ~35 min (agent; 1× plná brána, 1× zastavená kvůli další úpravě) | __ h |
 
 ## Hotovo
-### 7. kolo: projekty v opačném pořadí (2026-11-30, Tony)
+### 8. kolo: pořadí projektů a bez apecka.com (2026-11-30, Tony)
+Weby v obráceném pořadí (U Sladovny, Pan Kravata, Kellman), za nimi karta bota MADMONQ a poslední karta aplikace
+Blendscan (rozložení karet zase pod mřížkou webů jako v 6. kole, text karty aplikace zase na střed).
+**apecka.com vyřazena** (Tony: vlastní CV není dobrá reference); screenshot `src/assets/projects/apecka.jpg` zůstal
+v repu nepoužitý pro případný návrat. Na webu teď na apecka.com nevede žádný odkaz. Mřížka má 3 weby → Kellman sám
+v druhé řadě vlevo. Zástupná výška `.projects.cv` přeměřena: desktop 2569–2684 px → 2630 px, mobil 2826–2893 px → 2850 px.
+
+### 7. kolo: projekty v opačném pořadí (2026-11-30, Tony; v 8. kole přepsáno)
 Pořadí v `site.ts` (CZ i EN) obrácené a v `Home.astro` nahoře karta aplikace (Blendscan), pak bot (MADMONQ),
 pak mřížka webů (U Sladovny, Pan Kravata, Kellman, apecka.com). Mezery v `site.css` prohozené podle nového pořadí.
 Karta aplikace má text zarovnaný nahoru (`align-items: start`): s centrovaným textem byla na `/en/` desktop v 6,0 obr.
@@ -159,7 +167,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 6. `/en/` | 100 · 100 · 100 · 100 | 12 / 150 ms | 753 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,6 obr. | PROŠLO |
 | 7. `/` | 99 · 100 · 100 · 100 | 75 / 150 ms | 754 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,4 obr. | PROŠLO |
 | 7. `/en/` | 99 · 100 · 100 · 100 | 101 / 150 ms | 753 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,6 obr. | PROŠLO |
+| 8. `/` | 99 · 100 · 100 · 100 | 102 / 150 ms | 755 ms `h1 span.ht` | 797 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,3 obr. | PROŠLO |
+| 8. `/en/` | 100 · 100 · 100 · 100 | 55 / 150 ms | 753 ms `h1 span.ht` | 797 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,5 obr. | PROŠLO |
 
+Úkol 8: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 20 varování pokrytí (min / desktop 34,4 %,
+/en/ desktop 38,8 %), brána 13 min 15 s, GPU ano. Ukázka beze změny (99 = horší z obou stránek).
 Úkol 7: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 22 varování pokrytí (min / desktop 40,2 %,
 /en/ desktop 34,9 %), brána 13 min 30 s, GPU ano. Ukázka beze změny (99 = horší z obou stránek).
 Úkol 6: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 21 varování pokrytí, brána 13 min 29 s, GPU ano.

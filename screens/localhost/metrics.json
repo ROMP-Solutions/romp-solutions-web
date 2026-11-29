@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4400/",
   "host": "localhost",
-  "date": "2026-11-29T23:23:49.986Z",
+  "date": "2026-11-29T23:44:02.968Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1430,
+      "loadMs": 694,
       "lcp": {
-        "ms": 628,
+        "ms": 540,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -38,17 +38,17 @@
       "errors": [],
       "transferKB": {
         "atLoad": 413,
-        "afterScroll": 818,
+        "afterScroll": 787,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 9,
+            "kb": 8,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -123,30 +123,23 @@
             "kb": 90,
             "t": "Image",
             "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
           }
         ],
         "byTypeKB": {
-          "Document": 9,
+          "Document": 8,
           "Stylesheet": 9,
           "Font": 183,
           "Script": 71,
           "Other": 0,
           "script": 142,
-          "Image": 405
+          "Image": 374
         },
         "byCategoryKB": {
-          "obrázky": 405,
+          "obrázky": 374,
           "JS": 213,
           "písma": 183,
           "CSS": 9,
-          "HTML": 9
+          "HTML": 8
         },
         "largest": [
           {
@@ -206,13 +199,6 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
             "c": "JS",
             "kb": 19,
@@ -227,9 +213,16 @@
             "m": "font/woff2"
           },
           {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 9,
+            "kb": 8,
             "t": "Document",
             "m": "text/html"
           }
@@ -243,7 +236,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0015,
+        "load": 0.0055,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -254,8 +247,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 12089,
-        "screens": 13.43,
+        "scrollHeight": 11953,
+        "screens": 13.28,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -267,17 +260,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 20,
+            "startPct": 20.3,
             "screens": 1.74,
             "cls": "card"
           },
           {
-            "startPct": 20,
+            "startPct": 20.3,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 20,
+            "startPct": 20.3,
             "screens": 1.68,
             "cls": "card"
           }
@@ -304,13 +297,13 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 12089,
-        "screens": 13.43,
+        "scrollHeight": 11953,
+        "screens": 13.28,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -322,17 +315,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 20,
+            "startPct": 20.3,
             "screens": 1.74,
             "cls": "card"
           },
           {
-            "startPct": 20,
+            "startPct": 20.3,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 20,
+            "startPct": 20.3,
             "screens": 1.68,
             "cls": "card"
           }
@@ -359,7 +352,7 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
+        "imgCount": 6
       },
       "sigs": {
         "gsap": 1,
@@ -394,9 +387,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 828,
+      "loadMs": 730,
       "lcp": {
-        "ms": 236,
+        "ms": 144,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -405,1958 +398,17 @@
       "errors": [],
       "transferKB": {
         "atLoad": 413,
-        "afterScroll": 829,
+        "afterScroll": 797,
         "requests": [
           {
             "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
-            "c": "JS",
-            "kb": 142,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/simon.ab87lnuI_Zvd67r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
-          }
-        ],
-        "byTypeKB": {
-          "Document": 9,
-          "Stylesheet": 9,
-          "Script": 71,
-          "Font": 183,
-          "Other": 0,
-          "script": 142,
-          "Image": 415
-        },
-        "byCategoryKB": {
-          "obrázky": 416,
-          "JS": 213,
-          "písma": 183,
-          "CSS": 9,
-          "HTML": 9
-        },
-        "largest": [
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
-            "c": "JS",
-            "kb": 142,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          }
-        ]
-      },
-      "overlays": {
-        "consent": null,
-        "gate": null,
-        "closed": [],
-        "ageGate": false,
-        "covered": []
-      },
-      "cls": {
-        "load": 0,
-        "scroll": {
-          "sum": 0,
-          "maxWindow": 0,
-          "shifts": 0,
-          "top": []
-        }
-      },
-      "atLoad": {
-        "vw": 390,
-        "vh": 844,
-        "scrollHeight": 12994,
-        "screens": 15.4,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.5,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "afterScroll": {
-        "vw": 390,
-        "vh": 844,
-        "scrollHeight": 12994,
-        "screens": 15.4,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.5,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "sigs": null,
-      "shots": [
-        "screens-raw/localhost/mobile/000.jpg",
-        "screens-raw/localhost/mobile/010.jpg",
-        "screens-raw/localhost/mobile/020.jpg",
-        "screens-raw/localhost/mobile/030.jpg",
-        "screens-raw/localhost/mobile/040.jpg",
-        "screens-raw/localhost/mobile/050.jpg",
-        "screens-raw/localhost/mobile/060.jpg",
-        "screens-raw/localhost/mobile/070.jpg",
-        "screens-raw/localhost/mobile/080.jpg",
-        "screens-raw/localhost/mobile/090.jpg",
-        "screens-raw/localhost/mobile/100.jpg"
-      ]
-    },
-    "reduced": {
-      "mode": "reduced",
-      "engine": "Chromium (Playwright)",
-      "scrollMode": "window",
-      "distinctShots": 6,
-      "shotsExpected": 6,
-      "status": 200,
-      "blocked": false,
-      "loadError": null,
-      "loadMs": 656,
-      "lcp": {
-        "ms": 100,
-        "el": "P.hero-lead"
-      },
-      "consent": null,
-      "gate": null,
-      "scroller": null,
-      "errors": [],
-      "transferKB": {
-        "atLoad": 271,
-        "afterScroll": 676,
-        "requests": [
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          }
-        ],
-        "byTypeKB": {
-          "Document": 9,
-          "Stylesheet": 9,
-          "Script": 71,
-          "Font": 183,
-          "Other": 0,
-          "Image": 405
-        },
-        "byCategoryKB": {
-          "obrázky": 405,
-          "písma": 183,
-          "JS": 71,
-          "CSS": 9,
-          "HTML": 9
-        },
-        "largest": [
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          }
-        ]
-      },
-      "overlays": {
-        "consent": null,
-        "gate": null,
-        "closed": [],
-        "ageGate": false,
-        "covered": []
-      },
-      "cls": {
-        "load": 0.0055,
-        "scroll": {
-          "sum": 0,
-          "maxWindow": 0,
-          "shifts": 0,
-          "top": []
-        }
-      },
-      "atLoad": {
-        "vw": 1440,
-        "vh": 900,
-        "scrollHeight": 10391,
-        "screens": 11.55,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "afterScroll": {
-        "vw": 1440,
-        "vh": 900,
-        "scrollHeight": 10391,
-        "screens": 11.55,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "sigs": null,
-      "shots": [
-        "screens-raw/localhost/reduced/000.jpg",
-        "screens-raw/localhost/reduced/020.jpg",
-        "screens-raw/localhost/reduced/040.jpg",
-        "screens-raw/localhost/reduced/060.jpg",
-        "screens-raw/localhost/reduced/080.jpg",
-        "screens-raw/localhost/reduced/100.jpg"
-      ]
-    },
-    "webkit-mobile": {
-      "mode": "webkit-mobile",
-      "engine": "WebKit (Playwright)",
-      "scrollMode": "window",
-      "distinctShots": 11,
-      "shotsExpected": 11,
-      "status": 200,
-      "blocked": false,
-      "loadError": null,
-      "loadMs": 589,
-      "lcp": {
-        "ms": 3650,
-        "el": "P"
-      },
-      "consent": null,
-      "gate": null,
-      "scroller": null,
-      "errors": [],
-      "transferKB": {
-        "atLoad": 271,
-        "afterScroll": 715,
-        "requests": [
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "document",
-            "m": "text/html; charset=utf-8"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "stylesheet",
-            "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_2mV1hi.webp",
-            "c": "obrázky",
-            "kb": 73,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_8XLfp.webp",
-            "c": "obrázky",
-            "kb": 182,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_20GQFf.webp",
-            "c": "obrázky",
-            "kb": 88,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z2n9pT1.webp",
-            "c": "obrázky",
-            "kb": 32,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_1tAVxD.webp",
-            "c": "obrázky",
-            "kb": 34,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/simon.ab87lnuI_ZvLJH8.webp",
-            "c": "obrázky",
-            "kb": 33,
-            "t": "image",
-            "m": "image/webp"
-          }
-        ],
-        "byTypeKB": {
-          "document": 9,
-          "font": 182,
-          "stylesheet": 9,
-          "script": 71,
-          "image": 445
-        },
-        "byCategoryKB": {
-          "obrázky": 445,
-          "písma": 182,
-          "JS": 71,
-          "CSS": 9,
-          "HTML": 9
-        },
-        "largest": [
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_8XLfp.webp",
-            "c": "obrázky",
-            "kb": 182,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_20GQFf.webp",
-            "c": "obrázky",
-            "kb": 88,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_2mV1hi.webp",
-            "c": "obrázky",
-            "kb": 73,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_1tAVxD.webp",
-            "c": "obrázky",
-            "kb": 34,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/simon.ab87lnuI_ZvLJH8.webp",
-            "c": "obrázky",
-            "kb": 33,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z2n9pT1.webp",
-            "c": "obrázky",
-            "kb": 32,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "font",
-            "m": "font/woff2"
-          }
-        ]
-      },
-      "overlays": {
-        "consent": null,
-        "gate": null,
-        "closed": [],
-        "ageGate": false,
-        "covered": []
-      },
-      "cls": {
-        "load": null,
-        "scroll": null
-      },
-      "atLoad": {
-        "vw": 390,
-        "vh": 844,
-        "scrollHeight": 13012,
-        "screens": 15.42,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.5,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "afterScroll": {
-        "vw": 390,
-        "vh": 844,
-        "scrollHeight": 13012,
-        "screens": 15.42,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.5,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.5,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 4,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "sigs": null,
-      "shots": [
-        "screens-raw/localhost/webkit-mobile/000.jpg",
-        "screens-raw/localhost/webkit-mobile/010.jpg",
-        "screens-raw/localhost/webkit-mobile/020.jpg",
-        "screens-raw/localhost/webkit-mobile/030.jpg",
-        "screens-raw/localhost/webkit-mobile/040.jpg",
-        "screens-raw/localhost/webkit-mobile/050.jpg",
-        "screens-raw/localhost/webkit-mobile/060.jpg",
-        "screens-raw/localhost/webkit-mobile/070.jpg",
-        "screens-raw/localhost/webkit-mobile/080.jpg",
-        "screens-raw/localhost/webkit-mobile/090.jpg",
-        "screens-raw/localhost/webkit-mobile/100.jpg"
-      ]
-    },
-    "nojs": {
-      "mode": "nojs",
-      "engine": "Chromium (Playwright)",
-      "scrollMode": "window",
-      "distinctShots": 6,
-      "shotsExpected": 6,
-      "status": 200,
-      "blocked": false,
-      "loadError": null,
-      "loadMs": 615,
-      "lcp": null,
-      "consent": null,
-      "gate": null,
-      "scroller": null,
-      "errors": [],
-      "transferKB": {
-        "atLoad": 605,
-        "afterScroll": 605,
-        "requests": [
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          }
-        ],
-        "byTypeKB": {
-          "Document": 9,
-          "Stylesheet": 9,
-          "Image": 405,
-          "Font": 183,
-          "Other": 0
-        },
-        "byCategoryKB": {
-          "obrázky": 405,
-          "písma": 183,
-          "CSS": 9,
-          "HTML": 9
-        },
-        "largest": [
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          }
-        ]
-      },
-      "overlays": {
-        "consent": null,
-        "gate": null,
-        "closed": [],
-        "ageGate": false,
-        "covered": []
-      },
-      "cls": {
-        "load": null,
-        "scroll": null
-      },
-      "visibility": {
-        "checked": 142,
-        "hidden": [],
-        "skipped": [
-          {
-            "el": "div.snake",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.logo-stage",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.scroll-hint",
-            "why": "aria-hidden",
-            "text": "Scrollujte"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "01 Služby"
-          },
-          {
-            "el": "p.card-n",
-            "why": "aria-hidden",
-            "text": "01"
-          },
-          {
-            "el": "p.card-n",
-            "why": "aria-hidden",
-            "text": "02"
-          },
-          {
-            "el": "p.card-n",
-            "why": "aria-hidden",
-            "text": "03"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "02 Ukázka"
-          },
-          {
-            "el": "span.hn",
-            "why": "aria-hidden",
-            "text": "01"
-          },
-          {
-            "el": "span.hn",
-            "why": "aria-hidden",
-            "text": "02"
-          },
-          {
-            "el": "span.hn",
-            "why": "aria-hidden",
-            "text": "03"
-          },
-          {
-            "el": "span.calm-demo-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "03 Reference"
-          },
-          {
-            "el": "p.app-domain",
-            "why": "aria-hidden",
-            "text": "blendlens.com"
-          },
-          {
-            "el": "div.phone",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.dc",
-            "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "01usladovnychrudim.cz"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "02pankravata.cz"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "03vaskouzelnik.cz"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "04apecka.com"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "04 Tým"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "05 Postup"
-          },
-          {
-            "el": "div.timeline-axis",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "01"
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "02"
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "03"
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "04"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "06 Kontakt"
-          },
-          {
-            "el": "span.tile-mark",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "span.tile-mark",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "span.tile-mark",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "button.btn.btn-line",
-            "why": "hidden",
-            "text": "Vypnout animace"
-          }
-        ]
-      },
-      "atLoad": {
-        "vw": 1440,
-        "vh": 900,
-        "scrollHeight": 10245,
-        "screens": 11.38,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "afterScroll": {
-        "vw": 1440,
-        "vh": 900,
-        "scrollHeight": 10391,
-        "screens": 11.55,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "sigs": null,
-      "shots": [
-        "screens-raw/localhost/nojs/000.jpg",
-        "screens-raw/localhost/nojs/020.jpg",
-        "screens-raw/localhost/nojs/040.jpg",
-        "screens-raw/localhost/nojs/060.jpg",
-        "screens-raw/localhost/nojs/080.jpg",
-        "screens-raw/localhost/nojs/100.jpg"
-      ]
-    },
-    "nojs-mobile": {
-      "mode": "nojs-mobile",
-      "engine": "Chromium (Playwright)",
-      "scrollMode": "window",
-      "distinctShots": 6,
-      "shotsExpected": 6,
-      "status": 200,
-      "blocked": false,
-      "loadError": null,
-      "loadMs": 613,
-      "lcp": null,
-      "consent": null,
-      "gate": null,
-      "scroller": null,
-      "errors": [],
-      "transferKB": {
-        "atLoad": 616,
-        "afterScroll": 616,
-        "requests": [
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/simon.ab87lnuI_Zvd67r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          }
-        ],
-        "byTypeKB": {
-          "Document": 9,
-          "Stylesheet": 9,
-          "Image": 415,
-          "Font": 183,
-          "Other": 0
-        },
-        "byCategoryKB": {
-          "obrázky": 416,
-          "písma": 183,
-          "CSS": 9,
-          "HTML": 9
-        },
-        "largest": [
-          {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
-            "c": "obrázky",
-            "kb": 195,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
-            "c": "obrázky",
-            "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
-            "c": "písma",
-            "kb": 56,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
-            "c": "písma",
-            "kb": 31,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
-            "c": "písma",
-            "kb": 19,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/simon.ab87lnuI_Zvd67r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
-          }
-        ]
-      },
-      "overlays": {
-        "consent": null,
-        "gate": null,
-        "closed": [],
-        "ageGate": false,
-        "covered": []
-      },
-      "cls": {
-        "load": null,
-        "scroll": null
-      },
-      "visibility": {
-        "checked": 142,
-        "hidden": [],
-        "skipped": [
-          {
-            "el": "div.snake",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.logo-stage",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.scroll-hint",
-            "why": "aria-hidden",
-            "text": "Scrollujte"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "01 Služby"
-          },
-          {
-            "el": "p.card-n",
-            "why": "aria-hidden",
-            "text": "01"
-          },
-          {
-            "el": "p.card-n",
-            "why": "aria-hidden",
-            "text": "02"
-          },
-          {
-            "el": "p.card-n",
-            "why": "aria-hidden",
-            "text": "03"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "02 Ukázka"
-          },
-          {
-            "el": "span.hn",
-            "why": "aria-hidden",
-            "text": "01"
-          },
-          {
-            "el": "span.hn",
-            "why": "aria-hidden",
-            "text": "02"
-          },
-          {
-            "el": "span.hn",
-            "why": "aria-hidden",
-            "text": "03"
-          },
-          {
-            "el": "span.calm-demo-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "03 Reference"
-          },
-          {
-            "el": "p.app-domain",
-            "why": "aria-hidden",
-            "text": "blendlens.com"
-          },
-          {
-            "el": "div.phone",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.dc",
-            "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "01usladovnychrudim.cz"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "02pankravata.cz"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "03vaskouzelnik.cz"
-          },
-          {
-            "el": "div.window-bar",
-            "why": "aria-hidden",
-            "text": "04apecka.com"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "04 Tým"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "05 Postup"
-          },
-          {
-            "el": "div.timeline-axis",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "01"
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "02"
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "03"
-          },
-          {
-            "el": "span.tl-dot",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "p.step-n",
-            "why": "aria-hidden",
-            "text": "04"
-          },
-          {
-            "el": "p.sec-n",
-            "why": "aria-hidden",
-            "text": "06 Kontakt"
-          },
-          {
-            "el": "span.tile-mark",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "span.tile-mark",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "span.tile-mark",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "button.btn.btn-line",
-            "why": "hidden",
-            "text": "Vypnout animace"
-          }
-        ]
-      },
-      "atLoad": {
-        "vw": 390,
-        "vh": 844,
-        "scrollHeight": 12795,
-        "screens": 15.16,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "afterScroll": {
-        "vw": 390,
-        "vh": 844,
-        "scrollHeight": 12855,
-        "screens": 15.23,
-        "innerScroller": false,
-        "pins": [],
-        "pinCount": 0,
-        "pinScreens": 0,
-        "sticky": [],
-        "gsapVersion": null,
-        "smoothWrapper": false,
-        "lenis": false,
-        "locomotive": false,
-        "three": null,
-        "canvas": 1,
-        "ctx": {},
-        "video": 0,
-        "lottieDom": 0,
-        "framework": [
-          "Astro"
-        ],
-        "generator": "",
-        "fontFaces": 6,
-        "fontFamilies": [
-          "Bricolage Grotesque",
-          "Instrument Sans",
-          "Bricolage Grotesque Fallback",
-          "Instrument Sans Fallback"
-        ],
-        "lang": "cs",
-        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 7
-      },
-      "sigs": null,
-      "shots": [
-        "screens-raw/localhost/nojs-mobile/000.jpg",
-        "screens-raw/localhost/nojs-mobile/020.jpg",
-        "screens-raw/localhost/nojs-mobile/040.jpg",
-        "screens-raw/localhost/nojs-mobile/060.jpg",
-        "screens-raw/localhost/nojs-mobile/080.jpg",
-        "screens-raw/localhost/nojs-mobile/100.jpg"
-      ]
-    },
-    "desktop-en": {
-      "mode": "desktop",
-      "engine": "Chromium (Playwright)",
-      "scrollMode": "window",
-      "distinctShots": 11,
-      "shotsExpected": 11,
-      "status": 200,
-      "blocked": false,
-      "loadError": null,
-      "loadMs": 1246,
-      "lcp": {
-        "ms": 644,
-        "el": "SPAN.ln"
-      },
-      "consent": null,
-      "gate": null,
-      "scroller": null,
-      "errors": [],
-      "transferKB": {
-        "atLoad": 413,
-        "afterScroll": 818,
-        "requests": [
-          {
-            "u": "http://localhost:4400/en/",
             "c": "HTML",
             "kb": 8,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2370,18 +422,18 @@
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
             "c": "písma",
             "kb": 76,
             "t": "Font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
@@ -2433,9 +485,16 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
             "c": "obrázky",
-            "kb": 31,
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/simon.ab87lnuI_Zvd67r.avif",
+            "c": "obrázky",
+            "kb": 9,
             "t": "Image",
             "m": "image/avif"
           }
@@ -2447,10 +506,10 @@
           "Font": 183,
           "Other": 0,
           "script": 142,
-          "Image": 405
+          "Image": 384
         },
         "byCategoryKB": {
-          "obrázky": 405,
+          "obrázky": 385,
           "JS": 213,
           "písma": 183,
           "CSS": 9,
@@ -2514,13 +573,6 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
             "c": "JS",
             "kb": 19,
@@ -2535,11 +587,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
+            "c": "obrázky",
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
           }
         ]
       },
@@ -2560,39 +619,34 @@
         }
       },
       "atLoad": {
-        "vw": 1440,
-        "vh": 900,
-        "scrollHeight": 12256,
-        "screens": 13.62,
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 12467,
+        "screens": 14.77,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 0,
-            "screens": 1.1,
-            "cls": "hero-sticky wrap"
-          },
-          {
-            "startPct": 19.7,
+            "startPct": 6.8,
             "screens": 1.74,
             "cls": "card"
           },
           {
-            "startPct": 19.7,
-            "screens": 1.78,
+            "startPct": 6.8,
+            "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 19.7,
-            "screens": 1.68,
+            "startPct": 6.8,
+            "screens": 1.69,
             "cls": "card"
           }
         ],
         "gsapVersion": null,
         "smoothWrapper": false,
-        "lenis": true,
+        "lenis": false,
         "locomotive": false,
         "three": null,
         "canvas": 1,
@@ -2610,15 +664,1826 @@
           "Bricolage Grotesque Fallback",
           "Instrument Sans Fallback"
         ],
-        "lang": "en",
-        "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 12467,
+        "screens": 14.77,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 6.8,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.8,
+            "screens": 1.77,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.8,
+            "screens": 1.69,
+            "cls": "card"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/mobile/000.jpg",
+        "screens-raw/localhost/mobile/010.jpg",
+        "screens-raw/localhost/mobile/020.jpg",
+        "screens-raw/localhost/mobile/030.jpg",
+        "screens-raw/localhost/mobile/040.jpg",
+        "screens-raw/localhost/mobile/050.jpg",
+        "screens-raw/localhost/mobile/060.jpg",
+        "screens-raw/localhost/mobile/070.jpg",
+        "screens-raw/localhost/mobile/080.jpg",
+        "screens-raw/localhost/mobile/090.jpg",
+        "screens-raw/localhost/mobile/100.jpg"
+      ]
+    },
+    "reduced": {
+      "mode": "reduced",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 616,
+      "lcp": {
+        "ms": 72,
+        "el": "P.hero-lead"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 271,
+        "afterScroll": 645,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 9,
+          "Script": 71,
+          "Font": 183,
+          "Other": 0,
+          "Image": 374
+        },
+        "byCategoryKB": {
+          "obrázky": 374,
+          "písma": 183,
+          "JS": 71,
+          "CSS": 9,
+          "HTML": 8
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0.0055,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 10255,
+        "screens": 11.39,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 12256,
-        "screens": 13.62,
+        "scrollHeight": 10255,
+        "screens": 11.39,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/reduced/000.jpg",
+        "screens-raw/localhost/reduced/020.jpg",
+        "screens-raw/localhost/reduced/040.jpg",
+        "screens-raw/localhost/reduced/060.jpg",
+        "screens-raw/localhost/reduced/080.jpg",
+        "screens-raw/localhost/reduced/100.jpg"
+      ]
+    },
+    "webkit-mobile": {
+      "mode": "webkit-mobile",
+      "engine": "WebKit (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 585,
+      "lcp": {
+        "ms": 3631,
+        "el": "P"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 270,
+        "afterScroll": 683,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "document",
+            "m": "text/html; charset=utf-8"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_2mV1hi.webp",
+            "c": "obrázky",
+            "kb": 73,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_8XLfp.webp",
+            "c": "obrázky",
+            "kb": 182,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_20GQFf.webp",
+            "c": "obrázky",
+            "kb": 88,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_1tAVxD.webp",
+            "c": "obrázky",
+            "kb": 34,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/simon.ab87lnuI_ZvLJH8.webp",
+            "c": "obrázky",
+            "kb": 33,
+            "t": "image",
+            "m": "image/webp"
+          }
+        ],
+        "byTypeKB": {
+          "document": 8,
+          "font": 182,
+          "stylesheet": 9,
+          "script": 71,
+          "image": 412
+        },
+        "byCategoryKB": {
+          "obrázky": 412,
+          "písma": 182,
+          "JS": 71,
+          "CSS": 9,
+          "HTML": 8
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_8XLfp.webp",
+            "c": "obrázky",
+            "kb": 182,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_20GQFf.webp",
+            "c": "obrázky",
+            "kb": 88,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_2mV1hi.webp",
+            "c": "obrázky",
+            "kb": 73,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_1tAVxD.webp",
+            "c": "obrázky",
+            "kb": 34,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/simon.ab87lnuI_ZvLJH8.webp",
+            "c": "obrázky",
+            "kb": 33,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "stylesheet",
+            "m": "text/css"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 12485,
+        "screens": 14.79,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 6.8,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.8,
+            "screens": 1.77,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.8,
+            "screens": 1.69,
+            "cls": "card"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 12485,
+        "screens": 14.79,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 6.8,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.8,
+            "screens": 1.77,
+            "cls": "card"
+          },
+          {
+            "startPct": 6.8,
+            "screens": 1.69,
+            "cls": "card"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 4,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/webkit-mobile/000.jpg",
+        "screens-raw/localhost/webkit-mobile/010.jpg",
+        "screens-raw/localhost/webkit-mobile/020.jpg",
+        "screens-raw/localhost/webkit-mobile/030.jpg",
+        "screens-raw/localhost/webkit-mobile/040.jpg",
+        "screens-raw/localhost/webkit-mobile/050.jpg",
+        "screens-raw/localhost/webkit-mobile/060.jpg",
+        "screens-raw/localhost/webkit-mobile/070.jpg",
+        "screens-raw/localhost/webkit-mobile/080.jpg",
+        "screens-raw/localhost/webkit-mobile/090.jpg",
+        "screens-raw/localhost/webkit-mobile/100.jpg"
+      ]
+    },
+    "nojs": {
+      "mode": "nojs",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 607,
+      "lcp": null,
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 574,
+        "afterScroll": 574,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 9,
+          "Image": 374,
+          "Font": 183,
+          "Other": 0
+        },
+        "byCategoryKB": {
+          "obrázky": 374,
+          "písma": 183,
+          "CSS": 9,
+          "HTML": 8
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "visibility": {
+        "checked": 136,
+        "hidden": [],
+        "skipped": [
+          {
+            "el": "div.snake",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.logo-stage",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.scroll-hint",
+            "why": "aria-hidden",
+            "text": "Scrollujte"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "01 Služby"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "01"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "02"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "03"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "02 Ukázka"
+          },
+          {
+            "el": "span.hn",
+            "why": "aria-hidden",
+            "text": "01"
+          },
+          {
+            "el": "span.hn",
+            "why": "aria-hidden",
+            "text": "02"
+          },
+          {
+            "el": "span.hn",
+            "why": "aria-hidden",
+            "text": "03"
+          },
+          {
+            "el": "span.calm-demo-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "03 Reference"
+          },
+          {
+            "el": "div.window-bar",
+            "why": "aria-hidden",
+            "text": "01usladovnychrudim.cz"
+          },
+          {
+            "el": "div.window-bar",
+            "why": "aria-hidden",
+            "text": "02pankravata.cz"
+          },
+          {
+            "el": "div.window-bar",
+            "why": "aria-hidden",
+            "text": "03vaskouzelnik.cz"
+          },
+          {
+            "el": "div.dc",
+            "why": "aria-hidden",
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
+          },
+          {
+            "el": "p.app-domain",
+            "why": "aria-hidden",
+            "text": "blendlens.com"
+          },
+          {
+            "el": "div.phone",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "04 Tým"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "05 Postup"
+          },
+          {
+            "el": "div.timeline-axis",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "01"
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "02"
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "03"
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "04"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "06 Kontakt"
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "button.btn.btn-line",
+            "why": "hidden",
+            "text": "Vypnout animace"
+          }
+        ]
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 10395,
+        "screens": 11.55,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 10255,
+        "screens": 11.39,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/nojs/000.jpg",
+        "screens-raw/localhost/nojs/020.jpg",
+        "screens-raw/localhost/nojs/040.jpg",
+        "screens-raw/localhost/nojs/060.jpg",
+        "screens-raw/localhost/nojs/080.jpg",
+        "screens-raw/localhost/nojs/100.jpg"
+      ]
+    },
+    "nojs-mobile": {
+      "mode": "nojs-mobile",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 598,
+      "lcp": null,
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 584,
+        "afterScroll": 584,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
+            "c": "obrázky",
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/simon.ab87lnuI_Zvd67r.avif",
+            "c": "obrázky",
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 9,
+          "Image": 384,
+          "Font": 183,
+          "Other": 0
+        },
+        "byCategoryKB": {
+          "obrázky": 385,
+          "písma": 183,
+          "CSS": 9,
+          "HTML": 8
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
+            "c": "obrázky",
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/simon.ab87lnuI_Zvd67r.avif",
+            "c": "obrázky",
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "visibility": {
+        "checked": 136,
+        "hidden": [],
+        "skipped": [
+          {
+            "el": "div.snake",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.logo-stage",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.scroll-hint",
+            "why": "aria-hidden",
+            "text": "Scrollujte"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "01 Služby"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "01"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "02"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "03"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "02 Ukázka"
+          },
+          {
+            "el": "span.hn",
+            "why": "aria-hidden",
+            "text": "01"
+          },
+          {
+            "el": "span.hn",
+            "why": "aria-hidden",
+            "text": "02"
+          },
+          {
+            "el": "span.hn",
+            "why": "aria-hidden",
+            "text": "03"
+          },
+          {
+            "el": "span.calm-demo-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "03 Reference"
+          },
+          {
+            "el": "div.window-bar",
+            "why": "aria-hidden",
+            "text": "01usladovnychrudim.cz"
+          },
+          {
+            "el": "div.window-bar",
+            "why": "aria-hidden",
+            "text": "02pankravata.cz"
+          },
+          {
+            "el": "div.window-bar",
+            "why": "aria-hidden",
+            "text": "03vaskouzelnik.cz"
+          },
+          {
+            "el": "div.dc",
+            "why": "aria-hidden",
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
+          },
+          {
+            "el": "p.app-domain",
+            "why": "aria-hidden",
+            "text": "blendlens.com"
+          },
+          {
+            "el": "div.phone",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "04 Tým"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "05 Postup"
+          },
+          {
+            "el": "div.timeline-axis",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "01"
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "02"
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "03"
+          },
+          {
+            "el": "span.tl-dot",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "p.step-n",
+            "why": "aria-hidden",
+            "text": "04"
+          },
+          {
+            "el": "p.sec-n",
+            "why": "aria-hidden",
+            "text": "06 Kontakt"
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "button.btn.btn-line",
+            "why": "hidden",
+            "text": "Vypnout animace"
+          }
+        ]
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 12085,
+        "screens": 14.32,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 12329,
+        "screens": 14.61,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "cs",
+        "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
+        "imgCount": 6
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/nojs-mobile/000.jpg",
+        "screens-raw/localhost/nojs-mobile/020.jpg",
+        "screens-raw/localhost/nojs-mobile/040.jpg",
+        "screens-raw/localhost/nojs-mobile/060.jpg",
+        "screens-raw/localhost/nojs-mobile/080.jpg",
+        "screens-raw/localhost/nojs-mobile/100.jpg"
+      ]
+    },
+    "desktop-en": {
+      "mode": "desktop",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 1130,
+      "lcp": {
+        "ms": 544,
+        "el": "SPAN.ln"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 413,
+        "afterScroll": 787,
+        "requests": [
+          {
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "c": "JS",
+            "kb": 142,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 8,
+          "Stylesheet": 9,
+          "Script": 71,
+          "Font": 183,
+          "Other": 0,
+          "script": 142,
+          "Image": 374
+        },
+        "byCategoryKB": {
+          "obrázky": 374,
+          "JS": 213,
+          "písma": 183,
+          "CSS": 9,
+          "HTML": 8
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "c": "obrázky",
+            "kb": 195,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "c": "JS",
+            "kb": 142,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "c": "obrázky",
+            "kb": 90,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
+            "c": "písma",
+            "kb": 56,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
+            "c": "písma",
+            "kb": 31,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/instrument-sans-latin-ext-wdth-normal.C5E2Gvlv.woff2",
+            "c": "písma",
+            "kb": 19,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 8,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0.003,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 12120,
+        "screens": 13.47,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -2630,17 +2495,17 @@
             "cls": "hero-sticky wrap"
           },
           {
-            "startPct": 19.7,
+            "startPct": 20,
             "screens": 1.74,
             "cls": "card"
           },
           {
-            "startPct": 19.7,
+            "startPct": 20,
             "screens": 1.78,
             "cls": "card"
           },
           {
-            "startPct": 19.7,
+            "startPct": 20,
             "screens": 1.68,
             "cls": "card"
           }
@@ -2667,7 +2532,62 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 12120,
+        "screens": 13.47,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 0,
+            "screens": 1.1,
+            "cls": "hero-sticky wrap"
+          },
+          {
+            "startPct": 20,
+            "screens": 1.74,
+            "cls": "card"
+          },
+          {
+            "startPct": 20,
+            "screens": 1.78,
+            "cls": "card"
+          },
+          {
+            "startPct": 20,
+            "screens": 1.68,
+            "cls": "card"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 6,
+        "fontFamilies": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Bricolage Grotesque Fallback",
+          "Instrument Sans Fallback"
+        ],
+        "lang": "en",
+        "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
+        "imgCount": 6
       },
       "sigs": {
         "gsap": 1,
@@ -2702,9 +2622,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 741,
+      "loadMs": 749,
       "lcp": {
-        "ms": 136,
+        "ms": 152,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -2713,7 +2633,7 @@
       "errors": [],
       "transferKB": {
         "atLoad": 413,
-        "afterScroll": 829,
+        "afterScroll": 797,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
@@ -2723,7 +2643,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2800,13 +2720,6 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
             "c": "obrázky",
             "kb": 9,
@@ -2828,10 +2741,10 @@
           "Font": 183,
           "Other": 0,
           "script": 142,
-          "Image": 415
+          "Image": 384
         },
         "byCategoryKB": {
-          "obrázky": 416,
+          "obrázky": 385,
           "JS": 213,
           "písma": 183,
           "CSS": 9,
@@ -2895,13 +2808,6 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
             "c": "JS",
             "kb": 19,
@@ -2916,11 +2822,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
+            "c": "obrázky",
+            "kb": 9,
+            "t": "Image",
+            "m": "image/avif"
           }
         ]
       },
@@ -2943,25 +2856,25 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 13194,
-        "screens": 15.63,
+        "scrollHeight": 12640,
+        "screens": 14.98,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.71,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -2988,30 +2901,30 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 13194,
-        "screens": 15.63,
+        "scrollHeight": 12640,
+        "screens": 14.98,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.71,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -3038,7 +2951,7 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "sigs": null,
       "shots": [
@@ -3064,9 +2977,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 662,
+      "loadMs": 667,
       "lcp": {
-        "ms": 76,
+        "ms": 84,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -3075,7 +2988,7 @@
       "errors": [],
       "transferKB": {
         "atLoad": 271,
-        "afterScroll": 676,
+        "afterScroll": 644,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
@@ -3085,7 +2998,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3153,13 +3066,6 @@
             "kb": 90,
             "t": "Image",
             "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
           }
         ],
         "byTypeKB": {
@@ -3168,10 +3074,10 @@
           "Script": 71,
           "Font": 183,
           "Other": 0,
-          "Image": 405
+          "Image": 374
         },
         "byCategoryKB": {
-          "obrázky": 405,
+          "obrázky": 374,
           "písma": 183,
           "JS": 71,
           "CSS": 9,
@@ -3228,13 +3134,6 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
             "c": "JS",
             "kb": 19,
@@ -3249,7 +3148,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3283,8 +3182,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10618,
-        "screens": 11.8,
+        "scrollHeight": 10482,
+        "screens": 11.65,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -3312,13 +3211,13 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10618,
-        "screens": 11.8,
+        "scrollHeight": 10482,
+        "screens": 11.65,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -3346,7 +3245,7 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "sigs": null,
       "shots": [
@@ -3367,9 +3266,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 761,
+      "loadMs": 744,
       "lcp": {
-        "ms": 165,
+        "ms": 162,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3378,7 +3277,7 @@
       "errors": [],
       "transferKB": {
         "atLoad": 270,
-        "afterScroll": 715,
+        "afterScroll": 682,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
@@ -3395,7 +3294,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "stylesheet",
@@ -3405,6 +3304,13 @@
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
             "c": "JS",
             "kb": 19,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
             "t": "script",
             "m": "text/javascript"
           },
@@ -3421,13 +3327,6 @@
             "kb": 19,
             "t": "font",
             "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "script",
-            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
@@ -3458,13 +3357,6 @@
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z2n9pT1.webp",
-            "c": "obrázky",
-            "kb": 32,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
             "u": "http://localhost:4400/assets/antonin.v32cw7Au_1tAVxD.webp",
             "c": "obrázky",
             "kb": 34,
@@ -3484,10 +3376,10 @@
           "font": 182,
           "stylesheet": 9,
           "script": 71,
-          "image": 445
+          "image": 412
         },
         "byCategoryKB": {
-          "obrázky": 445,
+          "obrázky": 412,
           "písma": 182,
           "JS": 71,
           "CSS": 9,
@@ -3551,13 +3443,6 @@
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z2n9pT1.webp",
-            "c": "obrázky",
-            "kb": 32,
-            "t": "image",
-            "m": "image/webp"
-          },
-          {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
             "c": "písma",
             "kb": 31,
@@ -3577,6 +3462,13 @@
             "kb": 19,
             "t": "font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -3594,25 +3486,25 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 13211,
-        "screens": 15.65,
+        "scrollHeight": 12658,
+        "screens": 15,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.71,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -3639,30 +3531,30 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 13211,
-        "screens": 15.65,
+        "scrollHeight": 12658,
+        "screens": 15,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.71,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.77,
             "cls": "card"
           },
           {
-            "startPct": 6.7,
+            "startPct": 7,
             "screens": 1.69,
             "cls": "card"
           }
@@ -3687,7 +3579,7 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "sigs": null,
       "shots": [
@@ -3713,15 +3605,15 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 609,
+      "loadMs": 612,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 574,
-        "afterScroll": 605,
+        "atLoad": 543,
+        "afterScroll": 574,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
@@ -3731,11 +3623,18 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
           },
           {
             "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
@@ -3748,20 +3647,6 @@
             "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
             "c": "obrázky",
             "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
             "t": "Image",
             "m": "image/avif"
           },
@@ -3797,12 +3682,12 @@
         "byTypeKB": {
           "Document": 8,
           "Stylesheet": 9,
-          "Image": 405,
+          "Image": 374,
           "Font": 183,
           "Other": 0
         },
         "byCategoryKB": {
-          "obrázky": 405,
+          "obrázky": 374,
           "písma": 183,
           "CSS": 9,
           "HTML": 8
@@ -3844,13 +3729,6 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
             "c": "písma",
             "kb": 31,
@@ -3865,7 +3743,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3892,7 +3770,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 142,
+        "checked": 136,
         "hidden": [],
         "skipped": [
           {
@@ -3961,21 +3839,6 @@
             "text": "03 Work"
           },
           {
-            "el": "p.app-domain",
-            "why": "aria-hidden",
-            "text": "blendlens.com"
-          },
-          {
-            "el": "div.phone",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.dc",
-            "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
-          },
-          {
             "el": "div.window-bar",
             "why": "aria-hidden",
             "text": "01usladovnychrudim.cz"
@@ -3991,9 +3854,19 @@
             "text": "03vaskouzelnik.cz"
           },
           {
-            "el": "div.window-bar",
+            "el": "div.dc",
             "why": "aria-hidden",
-            "text": "04apecka.com"
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
+          },
+          {
+            "el": "p.app-domain",
+            "why": "aria-hidden",
+            "text": "blendlens.com"
+          },
+          {
+            "el": "div.phone",
+            "why": "aria-hidden",
+            "text": ""
           },
           {
             "el": "p.sec-n",
@@ -4080,8 +3953,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10339,
-        "screens": 11.49,
+        "scrollHeight": 10489,
+        "screens": 11.65,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4109,13 +3982,13 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10617,
-        "screens": 11.8,
+        "scrollHeight": 10481,
+        "screens": 11.65,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4143,7 +4016,7 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "sigs": null,
       "shots": [
@@ -4164,15 +4037,15 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 599,
+      "loadMs": 605,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 585,
-        "afterScroll": 616,
+        "atLoad": 553,
+        "afterScroll": 584,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
@@ -4182,7 +4055,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4206,13 +4079,6 @@
             "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
             "c": "obrázky",
             "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
             "t": "Image",
             "m": "image/avif"
           },
@@ -4262,12 +4128,12 @@
         "byTypeKB": {
           "Document": 8,
           "Stylesheet": 9,
-          "Image": 415,
+          "Image": 384,
           "Font": 183,
           "Other": 0
         },
         "byCategoryKB": {
-          "obrázky": 416,
+          "obrázky": 385,
           "písma": 183,
           "CSS": 9,
           "HTML": 8
@@ -4309,13 +4175,6 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/apecka.zAj5PoEA_Z1mQdiL.avif",
-            "c": "obrázky",
-            "kb": 31,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
             "c": "písma",
             "kb": 31,
@@ -4330,7 +4189,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CI-F5kJg.css",
+            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4371,7 +4230,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 142,
+        "checked": 136,
         "hidden": [],
         "skipped": [
           {
@@ -4440,21 +4299,6 @@
             "text": "03 Work"
           },
           {
-            "el": "p.app-domain",
-            "why": "aria-hidden",
-            "text": "blendlens.com"
-          },
-          {
-            "el": "div.phone",
-            "why": "aria-hidden",
-            "text": ""
-          },
-          {
-            "el": "div.dc",
-            "why": "aria-hidden",
-            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
-          },
-          {
             "el": "div.window-bar",
             "why": "aria-hidden",
             "text": "01usladovnychrudim.cz"
@@ -4470,9 +4314,19 @@
             "text": "03vaskouzelnik.cz"
           },
           {
-            "el": "div.window-bar",
+            "el": "div.dc",
             "why": "aria-hidden",
-            "text": "04apecka.com"
+            "text": "MadmonqGuard 2.0 APPOnlineDiscordAutomat"
+          },
+          {
+            "el": "p.app-domain",
+            "why": "aria-hidden",
+            "text": "blendlens.com"
+          },
+          {
+            "el": "div.phone",
+            "why": "aria-hidden",
+            "text": ""
           },
           {
             "el": "p.sec-n",
@@ -4559,8 +4413,8 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12859,
-        "screens": 15.24,
+        "scrollHeight": 12149,
+        "screens": 14.39,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4588,13 +4442,13 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 13081,
-        "screens": 15.5,
+        "scrollHeight": 12528,
+        "screens": 14.84,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -4622,7 +4476,7 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 7
+        "imgCount": 6
       },
       "sigs": null,
       "shots": [
@@ -4645,40 +4499,27 @@
       "flags": "--headless=new --enable-gpu --use-angle=d3d11",
       "median": {
         "runs": 3,
-        "perf": 99,
+        "perf": 100,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 101,
+        "tbtMs": 55,
         "cls": 0,
         "weightKB": 413
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 127,
+          "tbtMs": 55,
           "cls": 0,
           "weightKB": 413,
-          "fetched": "2026-11-29T23:28:34.965Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 755,
-          "tbtMs": 101,
-          "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:28:49.560Z",
+          "fetched": "2026-11-29T23:48:44.719Z",
           "version": "13.6.0"
         },
         {
@@ -4688,10 +4529,23 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 7,
+          "tbtMs": 56,
           "cls": 0,
           "weightKB": 413,
-          "fetched": "2026-11-29T23:29:04.189Z",
+          "fetched": "2026-11-29T23:48:58.839Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 100,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 753,
+          "tbtMs": 54,
+          "cls": 0,
+          "weightKB": 413,
+          "fetched": "2026-11-29T23:49:13.173Z",
           "version": "13.6.0"
         }
       ]
@@ -4704,8 +4558,8 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 754,
-        "tbtMs": 9,
+        "lcpMs": 753,
+        "tbtMs": 69,
         "cls": 0,
         "weightKB": 271
       },
@@ -4716,11 +4570,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 9,
+          "lcpMs": 753,
+          "tbtMs": 69,
           "cls": 0,
           "weightKB": 271,
-          "fetched": "2026-11-29T23:29:18.425Z",
+          "fetched": "2026-11-29T23:49:27.140Z",
           "version": "13.6.0"
         }
       ],
@@ -4741,8 +4595,8 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 754,
-        "tbtMs": 75,
+        "lcpMs": 755,
+        "tbtMs": 102,
         "cls": 0,
         "weightKB": 413
       },
@@ -4753,24 +4607,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 1534,
-          "tbtMs": 75,
-          "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:25:45.759Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 100,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 23,
+          "tbtMs": 104,
           "cls": 0,
           "weightKB": 413,
-          "fetched": "2026-11-29T23:26:00.087Z",
+          "fetched": "2026-11-29T23:45:57.150Z",
           "version": "13.6.0"
         },
         {
@@ -4779,11 +4620,24 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 123,
+          "lcpMs": 1532,
+          "tbtMs": 72,
           "cls": 0,
           "weightKB": 413,
-          "fetched": "2026-11-29T23:26:14.232Z",
+          "fetched": "2026-11-29T23:46:11.315Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 755,
+          "tbtMs": 102,
+          "cls": 0,
+          "weightKB": 413,
+          "fetched": "2026-11-29T23:46:25.411Z",
           "version": "13.6.0"
         }
       ]
@@ -4796,8 +4650,8 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 755,
-        "tbtMs": 86,
+        "lcpMs": 754,
+        "tbtMs": 11,
         "cls": 0,
         "weightKB": 271
       },
@@ -4808,11 +4662,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 755,
-          "tbtMs": 86,
+          "lcpMs": 754,
+          "tbtMs": 11,
           "cls": 0,
           "weightKB": 271,
-          "fetched": "2026-11-29T23:26:28.719Z",
+          "fetched": "2026-11-29T23:46:39.701Z",
           "version": "13.6.0"
         }
       ],
@@ -4821,7 +4675,7 @@
   },
   "history": [
     {
-      "date": "2026-11-29T23:23:49.986Z",
+      "date": "2026-11-29T23:44:02.968Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4832,7 +4686,7 @@
       ]
     },
     {
-      "date": "2026-11-29T23:23:49.986Z",
+      "date": "2026-11-29T23:44:02.968Z",
       "modes": [
         "desktop",
         "mobile",

@@ -1,20 +1,20 @@
 {
-  "date": "2026-11-29T23:32:34.426Z",
+  "date": "2026-11-29T23:52:38.223Z",
   "pages": {
     "/ desktop": {
       "start": {
         "triggers": 2,
         "pinSpacers": 0,
-        "height": 12089,
-        "screens": 13.43
+        "height": 11953,
+        "screens": 13.28
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10391,
-            "screens": 11.55,
+            "height": 10255,
+            "screens": 11.39,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -24,8 +24,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12089,
-            "screens": 13.43,
+            "height": 11953,
+            "screens": 13.28,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -38,8 +38,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10391,
-            "screens": 11.55,
+            "height": 10255,
+            "screens": 11.39,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -49,8 +49,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12089,
-            "screens": 13.43,
+            "height": 11953,
+            "screens": 13.28,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -63,8 +63,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10391,
-            "screens": 11.55,
+            "height": 10255,
+            "screens": 11.39,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -74,8 +74,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12089,
-            "screens": 13.43,
+            "height": 11953,
+            "screens": 13.28,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -96,16 +96,16 @@
       "start": {
         "triggers": 2,
         "pinSpacers": 0,
-        "height": 12994,
-        "screens": 15.4
+        "height": 12467,
+        "screens": 14.77
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12856,
-            "screens": 15.23,
+            "height": 12329,
+            "screens": 14.61,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -115,8 +115,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12994,
-            "screens": 15.4,
+            "height": 12467,
+            "screens": 14.77,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -129,8 +129,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12856,
-            "screens": 15.23,
+            "height": 12329,
+            "screens": 14.61,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -140,8 +140,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12994,
-            "screens": 15.4,
+            "height": 12467,
+            "screens": 14.77,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -154,8 +154,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12856,
-            "screens": 15.23,
+            "height": 12329,
+            "screens": 14.61,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -165,8 +165,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12994,
-            "screens": 15.4,
+            "height": 12467,
+            "screens": 14.77,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -187,16 +187,16 @@
       "start": {
         "triggers": 2,
         "pinSpacers": 0,
-        "height": 12256,
-        "screens": 13.62
+        "height": 12120,
+        "screens": 13.47
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10618,
-            "screens": 11.8,
+            "height": 10482,
+            "screens": 11.65,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -206,8 +206,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12256,
-            "screens": 13.62,
+            "height": 12120,
+            "screens": 13.47,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -220,8 +220,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10618,
-            "screens": 11.8,
+            "height": 10482,
+            "screens": 11.65,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -231,8 +231,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12256,
-            "screens": 13.62,
+            "height": 12120,
+            "screens": 13.47,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -245,8 +245,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10618,
-            "screens": 11.8,
+            "height": 10482,
+            "screens": 11.65,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -256,8 +256,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 12256,
-            "screens": 13.62,
+            "height": 12120,
+            "screens": 13.47,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -278,16 +278,16 @@
       "start": {
         "triggers": 2,
         "pinSpacers": 0,
-        "height": 13194,
-        "screens": 15.63
+        "height": 12640,
+        "screens": 14.98
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 13081,
-            "screens": 15.5,
+            "height": 12528,
+            "screens": 14.84,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -297,8 +297,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 13193,
-            "screens": 15.63,
+            "height": 12640,
+            "screens": 14.98,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -311,8 +311,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 13081,
-            "screens": 15.5,
+            "height": 12528,
+            "screens": 14.84,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -322,8 +322,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 13193,
-            "screens": 15.63,
+            "height": 12640,
+            "screens": 14.98,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -336,8 +336,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 13081,
-            "screens": 15.5,
+            "height": 12528,
+            "screens": 14.84,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -347,8 +347,8 @@
           "off": {
             "triggers": 2,
             "pinSpacers": 0,
-            "height": 13193,
-            "screens": 15.63,
+            "height": 12640,
+            "screens": 14.98,
             "section": "projekty",
             "drift": 0,
             "calm": false,
