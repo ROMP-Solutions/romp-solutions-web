@@ -1,39 +1,6 @@
 ---
-// Úvodní stránka webu: textové hero (LCP = text hera, CLAUDE.md) a sekce s obsahem ze src/data/site.ts.
-// Kostra musí projít bránou: probe-invariants chce v každém kroku ½ obrazovky aspoň 30 % okna s obsahem
-// (hero se samotným nadpisem a větou neprojde), proto má hero body a stránka sekci nabídky.
-import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+// Úvodní stránka (CZ). Obsah: src/data/site.ts, markup: components/Home.astro.
+import Home from '../components/Home.astro';
+import { content } from '../data/site';
 ---
-<Base title={site.title} description={site.description} lang={site.lang} noindex={site.noindex}>
-  <a slot="cta" class="site-cta" href={site.cta.href}>{site.cta.label}</a>
-  <main>
-    <header class="hero wrap">
-      <h1>{site.hero.title}</h1>
-      <p class="hero-lead">{site.hero.lead}</p>
-      <p><a class="hero-cta" href={site.cta.href}>{site.cta.label}</a></p>
-      <ul class="hero-points" role="list">
-        {site.hero.points.map((x) => <li><b>{x.title}</b> {x.text}</li>)}
-      </ul>
-    </header>
-    {site.sections.map((s) => (
-      <section class="wrap section" id={s.id} aria-labelledby={`${s.id}-h`}>
-        <h2 id={`${s.id}-h`}>{s.title}</h2>
-        <p class="section-lead">{s.lead}</p>
-        <ul class="section-items" role="list">
-          {s.items.map((x) => <li><h3>{x.title}</h3><p>{x.text}</p></li>)}
-        </ul>
-      </section>
-    ))}
-    <section class="wrap section" id="kontakt" aria-labelledby="kontakt-h">
-      <h2 id="kontakt-h">Kontakt</h2>
-      <p class="section-lead">{site.contactLead}</p>
-      <dl class="contact">
-        {site.contact.address && <div><dt>Adresa</dt><dd>{site.contact.address}</dd></div>}
-        {site.contact.hours && <div><dt>Otevírací doba</dt><dd>{site.contact.hours}</dd></div>}
-        {site.contact.phone && <div><dt>Telefon</dt><dd><a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}>{site.contact.phone}</a></dd></div>}
-      </dl>
-      <p><a class="hero-cta" href={site.cta.href}>{site.cta.label}</a></p>
-    </section>
-  </main>
-</Base>
+<Home t={content.cs} />

@@ -1,14 +1,105 @@
 {
   "$comment": "Brána webu (npm run gate). Stránky typu web mají rozpočet scrollu, preloader (18e) a váhu podle version. Novou stránku přidej sem. Probe: obecné (registry, cls, header, calm, fonts, invariants) nad stránkami webu.",
   "pages": [
-    { "path": "/", "label": "", "type": "web", "version": "plna", "modes": ["desktop", "mobile", "reduced", "webkit-mobile", "nojs", "nojs-mobile"], "seo": true, "lighthouse": { "gpuRuns": 3, "nogpuRuns": 1 } }
+    {
+      "path": "/",
+      "label": "",
+      "type": "web",
+      "version": "plna",
+      "modes": [
+        "desktop",
+        "mobile",
+        "reduced",
+        "webkit-mobile",
+        "nojs",
+        "nojs-mobile"
+      ],
+      "seo": true,
+      "lighthouse": {
+        "gpuRuns": 3,
+        "nogpuRuns": 1
+      }
+    },
+    {
+      "path": "/en/",
+      "label": "en",
+      "type": "web",
+      "version": "plna",
+      "modes": [
+        "desktop",
+        "mobile",
+        "reduced",
+        "webkit-mobile",
+        "nojs",
+        "nojs-mobile"
+      ],
+      "seo": true,
+      "lighthouse": {
+        "gpuRuns": 3,
+        "nogpuRuns": 1
+      }
+    }
   ],
   "probes": [
-    { "name": "registry", "args": ["tools/probe-registry.mjs", "--base", "{base}", "--pages", "/"] },
-    { "name": "cls", "args": ["tools/probe-cls.mjs", "--base", "{base}", "--pages", "/"] },
-    { "name": "header", "args": ["tools/probe-header.mjs", "--base", "{base}", "--pages", "/"] },
-    { "name": "calm", "args": ["tools/probe-calm.mjs", "--base", "{base}", "--pages", "/"] },
-    { "name": "fonts", "args": ["tools/probe-fonts.mjs", "--base", "{base}", "--pages", "/"] },
-    { "name": "invariants", "args": ["tools/probe-invariants.mjs", "--base", "{base}", "--pages", "/"] }
+    {
+      "name": "registry",
+      "args": [
+        "tools/probe-registry.mjs",
+        "--base",
+        "{base}",
+        "--pages",
+        "/,/en/"
+      ]
+    },
+    {
+      "name": "cls",
+      "args": [
+        "tools/probe-cls.mjs",
+        "--base",
+        "{base}",
+        "--pages",
+        "/,/en/"
+      ]
+    },
+    {
+      "name": "header",
+      "args": [
+        "tools/probe-header.mjs",
+        "--base",
+        "{base}",
+        "--pages",
+        "/,/en/"
+      ]
+    },
+    {
+      "name": "calm",
+      "args": [
+        "tools/probe-calm.mjs",
+        "--base",
+        "{base}",
+        "--pages",
+        "/,/en/"
+      ]
+    },
+    {
+      "name": "fonts",
+      "args": [
+        "tools/probe-fonts.mjs",
+        "--base",
+        "{base}",
+        "--pages",
+        "/,/en/"
+      ]
+    },
+    {
+      "name": "invariants",
+      "args": [
+        "tools/probe-invariants.mjs",
+        "--base",
+        "{base}",
+        "--pages",
+        "/,/en/"
+      ]
+    }
   ]
 }

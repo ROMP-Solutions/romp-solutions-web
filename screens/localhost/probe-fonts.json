@@ -1,50 +1,87 @@
 {
-  "date": "2026-11-29T11:03:31.948Z",
+  "date": "2026-11-29T12:06:13.712Z",
   "delayMs": 3000,
   "label": "",
   "runs": {
     " desktop": {
       "clsLoadReference": 0,
-      "clsLoadSlowFont": 0.0242,
+      "clsLoadSlowFont": 0.0048,
       "slowShifts": [
         {
-          "v": 0.0242,
-          "t": 4202,
+          "v": 0.0048,
+          "t": 3137,
           "src": [
-            "H1"
+            "DIV.hero-text",
+            "NAV.site-header-nav"
           ]
         }
       ],
       "fontsReadyMs": {
-        "reference": 87,
-        "slow": 4210
+        "reference": 162,
+        "slow": 3148
       },
-      "fontRequestsDelayed": 2,
-      "triggers": 0,
-      "startsBeforeVsAfterFontsMaxPx": 0,
+      "fontRequestsDelayed": 4,
+      "triggers": 10,
+      "startsBeforeVsAfterFontsMaxPx": 27,
       "afterFontsSlowVsReferenceMaxPx": 0,
       "errors": []
     },
     " mobile": {
       "clsLoadReference": 0,
-      "clsLoadSlowFont": 0.0062,
+      "clsLoadSlowFont": 0.0022,
       "slowShifts": [
         {
-          "v": 0.0062,
-          "t": 3476,
+          "v": 0.0022,
+          "t": 3130,
           "src": [
-            "H1",
-            "P.hero-lead"
+            "LI",
+            "DIV.site-header-cta"
           ]
         }
       ],
       "fontsReadyMs": {
-        "reference": 74,
-        "slow": 3483
+        "reference": 142,
+        "slow": 3142
       },
-      "fontRequestsDelayed": 2,
-      "triggers": 0,
-      "startsBeforeVsAfterFontsMaxPx": 0,
+      "fontRequestsDelayed": 4,
+      "triggers": 8,
+      "startsBeforeVsAfterFontsMaxPx": 137,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    },
+    "en/ desktop": {
+      "clsLoadReference": 0.0323,
+      "clsLoadSlowFont": 0.0046,
+      "slowShifts": [
+        {
+          "v": 0.0046,
+          "t": 3126,
+          "src": [
+            "DIV.hero-text"
+          ]
+        }
+      ],
+      "fontsReadyMs": {
+        "reference": 135,
+        "slow": 3139
+      },
+      "fontRequestsDelayed": 4,
+      "triggers": 10,
+      "startsBeforeVsAfterFontsMaxPx": 87,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    },
+    "en/ mobile": {
+      "clsLoadReference": 0,
+      "clsLoadSlowFont": 0,
+      "slowShifts": [],
+      "fontsReadyMs": {
+        "reference": 130,
+        "slow": 3128
+      },
+      "fontRequestsDelayed": 4,
+      "triggers": 8,
+      "startsBeforeVsAfterFontsMaxPx": 117,
       "afterFontsSlowVsReferenceMaxPx": 0,
       "errors": []
     }

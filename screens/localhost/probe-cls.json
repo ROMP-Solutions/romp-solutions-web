@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T11:02:38.167Z",
+  "date": "2026-11-29T12:02:42.546Z",
   "step": 40,
   "limit": 0.01,
   "pages": {
@@ -11,6 +11,20 @@
       "errors": []
     },
     " mobile": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [],
+      "errors": []
+    },
+    "en/ desktop": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [],
+      "errors": []
+    },
+    "en/ mobile": {
       "total": 0,
       "bySection": {},
       "pinSpacers": 0,

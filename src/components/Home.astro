@@ -1,0 +1,222 @@
+---
+/**
+ * Úvodní stránka ROMP Solutions (CZ i EN, obsah z src/data/site.ts). Storyboard v BRIEF.md §4:
+ * hero (3D logo, src/site-effects/logo3d) → manifest (scrub-words) → služby (stack) → ukázka → projekty (reveal,
+ * speed-inner) → tým → postup (stages) → technologie (marquee) → kontakt. Mezi sticky scénami vždy běžný obsah.
+ */
+import Base from '../layouts/Base.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+import LogoStage from './LogoStage.astro';
+import { Picture } from 'astro:assets';
+import { withBase } from '../lib/url';
+import type { Content } from '../data/site';
+import apecka from '../assets/projects/apecka.jpg';
+import chalupuj from '../assets/projects/chalupuj.jpg';
+
+interface Props { t: Content }
+const { t } = Astro.props;
+const shots = { apecka, chalupuj } as const;
+const pic = { formats: ['avif', 'webp'] as ('avif' | 'webp')[], widths: [480, 800, 1200], quality: 68 };
+const featured = t.projects.items.filter((p) => p.shot);
+const rest = t.projects.items.filter((p) => !p.shot);
+const tel = (s: string) => `tel:${s.replace(/\s/g, '')}`;
+---
+<Base title={t.title} description={t.description} lang={t.lang} calmLabel={t.calmLabel}>
+  <a slot="logo" class="site-logo" href={withBase(t.path)}><Logo title={t.logoAlt} /></a>
+  <Fragment slot="nav">{t.nav.map((n) => <a href={n.href}>{n.label}</a>)}</Fragment>
+  <Fragment slot="cta">
+    <LangSwitch {...t.langSwitch} href={withBase(t.langSwitch.href)} />
+    <a class="site-cta" href={t.cta.href}>{t.cta.label}</a>
+  </Fragment>
+
+  <main>
+    <!-- HERO: desktop sticky 120svh (CSS .motion), logo se složí; LCP = h1 -->
+    <header class="hero" data-logo3d>
+      <div class="hero-sticky wrap">
+        <div class="hero-text">
+          <h1>{t.hero.title}</h1>
+          <p class="hero-lead">{t.hero.lead}</p>
+          <p><a class="btn" href={t.cta.href}>{t.cta.label}</a></p>
+          <ul class="hero-points" role="list">
+            {t.hero.points.map((x) => <li><b>{x.title}</b> {x.text}</li>)}
+          </ul>
+        </div>
+        <LogoStage />
+      </div>
+    </header>
+
+    <!-- MANIFEST: slova se rozsvěcují podle scrollu -->
+    <section class="manifest wrap" aria-labelledby="manifest-h">
+      <h2 id="manifest-h" class="kicker">{t.manifest.title}</h2>
+      <div class="tah" data-rule></div>
+      <p class="manifest-text" data-scrub-words>{t.manifest.text}</p>
+    </section>
+
+    <!-- SLUŽBY: sticky stoh karet -->
+    <section class="services wrap" id="sluzby" aria-labelledby="sluzby-h">
+      <h2 id="sluzby-h" class="h2">{t.services.title}</h2>
+      <div class="stack" data-stack data-stack-top="15vh">
+        {t.services.items.map((s) => (
+          <article class="card" data-stack-card>
+            <p class="card-n" aria-hidden="true">{s.n}</p>
+            <div class="card-body">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <p class="card-for">{s.forWho}</p>
+              <ul role="list">{s.list.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- UKÁZKA: tenhle web je reference -->
+    <section class="showcase wrap" id="ukazka" aria-labelledby="ukazka-h">
+      <h2 id="ukazka-h" class="h2">{t.showcase.title}</h2>
+      <div class="showcase-grid">
+        <p class="showcase-text">{t.showcase.text}</p>
+        <div>
+          <h3 class="kicker">{t.showcase.metricsTitle}</h3>
+          <dl class="metrics">
+            {t.showcase.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section class="projects wrap" id="projekty" aria-labelledby="projekty-h">
+      <h2 id="projekty-h" class="h2">{t.projects.title}</h2>
+      <div class="tah" data-rule></div>
+      <p class="lead">{t.projects.lead}</p>
+      <div class="featured">
+        {featured.map((p) => (
+          <article class="feat">
+            <div class="feat-shot" data-reveal>
+              <div class="feat-frame" data-speed-inner>
+                <Picture src={shots[p.shot!]} {...pic} sizes="(min-width: 900px) 44vw, 92vw" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="feat-meta">
+              <h3><a href={p.url}>{p.name}</a></h3>
+              <p>{p.text}</p>
+              <p class="tags">{p.stack.join(' · ')} <span class="by">— {p.by}</span></p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <ul class="rows" role="list">
+        {rest.map((p) => (
+          <li class="row">
+            <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+            <p>{p.text}</p>
+            <p class="tags">{p.stack.join(' · ')} <span class="by">— {p.by}</span></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- TÝM -->
+    <section class="team wrap" id="tym" aria-labelledby="tym-h">
+      <h2 id="tym-h" class="h2">{t.team.title}</h2>
+      <div class="people">
+        {t.team.people.map((m) => (
+          <article class="person">
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p>{m.text}</p>
+            <p class="links">{m.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- POSTUP: sticky příběh, 4 kroky (stav obsahu, běží i při reduced motion) -->
+    <section class="process" id="postup" data-stages aria-labelledby="postup-h">
+      {t.process.steps.map((_, i) => <div class="stages-mark" style={`--at:${i * 70}vh`} data-stages-mark aria-hidden="true"></div>)}
+      <div class="stages-sticky wrap">
+        <h2 id="postup-h" class="h2">{t.process.title}</h2>
+        <div class="process-grid">
+          <ol class="stages-steps" aria-hidden="true">{t.process.steps.map((s, i) => <li data-stages-step><span class="step-i">{String(i + 1).padStart(2, '0')}</span> <span class="step-t">{s.title}</span></li>)}</ol>
+          <div class="stages-panels">
+            {t.process.steps.map((s, i) => (
+              <article class="stages-panel" data-stages-panel>
+                <p class="step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <p class="gets-label">{t.process.getsLabel}</p>
+                  <ul class="gets" role="list">{s.gets.map((g) => <li>{g}</li>)}</ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGIE: nekonečný pás -->
+    <section class="tech" aria-labelledby="tech-h">
+      <h2 id="tech-h" class="kicker wrap">{t.tech.title}</h2>
+      <div class="marquee" data-marquee>
+        <ul data-marquee-track role="list">{t.tech.items.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="marquee marquee-work" data-marquee="right" data-marquee-speed="28">
+        <ul data-marquee-track role="list">{t.tech.work.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <!-- KONTAKT: formulář (zatím nenapojený, BRIEF §6) -->
+    <section class="contact wrap" id="kontakt" aria-labelledby="kontakt-h">
+      <h2 id="kontakt-h" class="h2">{t.contact.title}</h2>
+      <div class="tah" data-rule></div>
+      <div class="contact-grid">
+        <div>
+          <p class="lead">{t.contact.lead}</p>
+          {(t.contact.email || t.contact.phone) && (
+            <dl class="contact-dl">
+              {t.contact.email && <div><dt>{t.contact.emailLabel}</dt><dd><a href={`mailto:${t.contact.email}`}>{t.contact.email}</a></dd></div>}
+              {t.contact.phone && <div><dt>{t.contact.phoneLabel}</dt><dd><a href={tel(t.contact.phone)}>{t.contact.phone}</a></dd></div>}
+            </dl>
+          )}
+        </div>
+        <form class="form" data-form-stub novalidate>
+          <div class="field"><label for="f-name">{t.contact.form.name}</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-email">{t.contact.form.email}</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="f-phone">{t.contact.form.phone}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <fieldset class="field">
+            <legend>{t.contact.form.service}</legend>
+            <div class="choices">
+              {t.contact.form.services.map((s, i) => (
+                <label class="choice"><input type="checkbox" name="service" value={s} id={`f-s${i}`} /> <span>{s}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="field"><label for="f-msg">{t.contact.form.message}</label><textarea id="f-msg" name="message" rows="5"></textarea></div>
+          <p><button class="btn" type="submit">{t.contact.form.submit}</button></p>
+          <p class="form-status" role="status" data-form-status data-msg={t.contact.form.notConnected}></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <Logo class="footer-logo" />
+    <p class="footer-claim">{t.footer.claim}</p>
+    <p class="footer-meta">© {new Date().getFullYear()} {t.footer.rights}</p>
+  </footer>
+</Base>
+
+<script>
+  import { initLogo3d } from '../site-effects/logo3d';
+  try { initLogo3d(); } catch (e) { console.error('[logo3d] init selhal:', e); }
+  // formulář zatím neodesílá (BRIEF §6): zpráva místo odeslání
+  for (const f of document.querySelectorAll<HTMLFormElement>('[data-form-stub]')) {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = f.querySelector<HTMLElement>('[data-form-status]');
+      if (s) s.textContent = s.dataset.msg ?? '';
+    });
+  }
+</script>

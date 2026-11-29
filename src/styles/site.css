@@ -1,43 +1,246 @@
-/* Styly webu (patří webu, starter:update na ně nesahá). Knihovna je v library.css, tokeny v tokens.css. */
+/* Styly webu ROMP Solutions (patří webu, starter:update na ně nesahá). Knihovna je v library.css, tokeny v tokens.css.
+   Motiv: červený tah z loga (rovnoběžník) = jediný akcent: podtržení nadpisů, aktivní krok, odrážky, CTA. */
 
-/* hlavička (components/SiteHeader.astro): fixed vpravo nahoře, bez vlivu na layout; výška + 8 px = --header-h */
+html { scroll-padding-top: var(--header-h); }
+body { overflow-x: clip; }
+::selection { background: var(--accent); color: var(--on-accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ───── hlavička (components/SiteHeader.astro): fixed, logo vlevo, navigace + CTA vpravo; výška + 8 px = --header-h */
 .site-header {
   position: fixed;
   top: 12px;
+  left: 16px;
   right: 16px;
   z-index: 20;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.5rem;
+  pointer-events: none;
 }
+.site-header > * { pointer-events: auto; }
+.site-header-logo { margin-right: auto; }
+.site-logo { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+.site-logo .logo { width: 34px; height: auto; }
+.site-header-nav { display: flex; gap: 0.25rem; padding: 0 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(8px); }
+.site-header-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem; font-size: var(--t-sm); text-decoration: none; color: var(--muted); }
+.site-header-nav a:hover { color: var(--fg); }
+.site-header-cta { display: flex; gap: 0.5rem; }
 .site-header-cta:empty { display: none; }
-.site-cta {
+.site-cta, .btn {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 1.1rem;
+  padding: 0 1.15rem;
+  border: 0;
   border-radius: 999px;
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
   font-size: var(--t-sm);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
+}
+.site-cta:hover, .btn:hover { background: var(--fg); }
+@media (max-width: 899.98px) {
+  .site-header-nav { display: none; }
+  /* mobil: logo nese hero, v hlavičce jen jazyk, CTA a klidný režim (vejde se do 360 px) */
+  .site-header-logo { display: none; }
 }
 
-/* úvodní stránka (templates/site/index.astro) */
-.hero { min-height: min(100svh, 56rem); display: flex; flex-direction: column; justify-content: flex-end; padding-block: calc(var(--header-h) + 2rem) 4rem; }
-.hero h1 { font-family: var(--display); font-weight: 800; font-size: var(--t-hero); line-height: 0.95; max-width: 12ch; }
-.hero-lead { max-width: 42ch; margin-top: 1.25rem; font-size: var(--t-md); color: var(--muted); }
-.hero-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.5rem; color: var(--accent); font-weight: 600; }
-.section { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--line); }
-.section h2 { font-family: var(--display); font-weight: 800; font-size: var(--t-xl); margin-bottom: 1rem; }
-.hero-points { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem 2rem; color: var(--muted); }
-.hero-points b { display: block; color: var(--fg); }
-.section-lead { max-width: 60ch; color: var(--muted); }
-.section-items { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; }
-.section-items h3 { font-family: var(--display); font-weight: 700; font-size: var(--t-lg); margin-bottom: 0.5rem; }
-.section-items p { color: var(--muted); }
-.contact { display: grid; gap: 0.5rem; margin: 1.5rem 0 0; }
-.contact div { display: flex; gap: 1rem; }
-.contact dt { min-width: 9rem; color: var(--muted); }
-.contact dd { margin: 0; }
+/* ───── typografie ───── */
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
+.h2 { font-size: var(--t-xl); line-height: 1; font-stretch: 88%; }
+.kicker { font-family: var(--text); font-size: var(--t-sm); font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+.lead { max-width: 52ch; margin-top: 1rem; font-size: var(--t-md); color: var(--muted); }
+/* červený tah (motiv loga): rovnoběžník; data-rule ho narýsuje scaleX 0 → 1 */
+.tah { width: min(9rem, 30vw); height: 10px; margin: 1.1rem 0 1.5rem; background: var(--accent); clip-path: polygon(0 0, 88% 0, 100% 100%, 12% 100%); transform-origin: left; }
+
+/* ───── hero + 3D logo (src/site-effects/logo3d) ───── */
+.hero { position: relative; overflow-x: clip; }
+.hero-sticky {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 2rem;
+  padding-block: calc(var(--header-h) + 1rem) 2.5rem;
+}
+.hero h1 { font-size: var(--t-hero); line-height: 0.98; font-weight: 750; font-stretch: 86%; max-width: 13ch; }
+.hero-lead { max-width: 46ch; margin-top: 1.25rem; font-size: var(--t-md); color: var(--muted); }
+.hero .btn { margin-top: 1.75rem; }
+.hero-points { list-style: none; margin: 2.25rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; font-size: var(--t-sm); color: var(--muted); }
+.hero-points b { display: block; margin-bottom: 0.2rem; color: var(--fg); font-size: var(--t-base); }
+
+.logo-stage { position: relative; width: min(100%, 30rem, 58svh); aspect-ratio: 72 / 80; justify-self: center; }
+.logo-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
+.logo-canvas { position: absolute; inset: -20%; width: 140%; height: 140%; pointer-events: none; opacity: 0; transition: opacity 0.4s; }
+.logo3d-live .logo-canvas { opacity: 1; }
+.logo3d-live .logo-layer { opacity: 0 !important; transition: opacity 0.4s; }
+
+/* desktop s pohybem: sticky bez dojezdu, scéna 120svh (rodič 220svh); bez JS / reduced / klidný režim normální tok */
+@media (min-width: 900px) {
+  .motion .hero { height: 220svh; }
+  .motion .hero-sticky { position: sticky; top: 0; height: 100svh; min-height: 0; }
+}
+@media (max-width: 899.98px) {
+  .hero-sticky { grid-template-columns: 1fr; min-height: 0; gap: 1.5rem; padding-top: calc(var(--header-h) + 0.5rem); }
+  .logo-stage { order: -1; width: min(48vw, 15rem); justify-self: start; }
+  .hero-points { grid-template-columns: 1fr; gap: 0.75rem; }
+}
+
+/* ───── manifest ───── */
+.manifest { padding-block: clamp(5rem, 12vw, 10rem); }
+.manifest-text { max-width: 26ch; font-family: var(--display); font-size: var(--t-xl); line-height: 1.08; font-weight: 600; font-stretch: 90%; }
+
+/* ───── služby: stoh karet (data-stack) ───── */
+.services { padding-block: clamp(3rem, 8vw, 6rem); }
+.services .h2 { margin-bottom: 2.5rem; }
+.stack { display: grid; gap: 1.5rem; }
+.card {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.card-n { font-family: var(--display); font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.85; font-weight: 800; color: var(--accent); font-stretch: 80%; }
+.card h3 { font-size: var(--t-lg); line-height: 1.05; }
+.card-body > p { max-width: 56ch; margin-top: 0.9rem; font-size: var(--t-md); color: var(--muted); }
+.card-body > .card-for { font-size: var(--t-base); color: var(--fg); }
+.card ul { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; }
+.card li { display: flex; gap: 0.75rem; align-items: baseline; }
+.card li::before { content: ''; flex: none; width: 0.9rem; height: 0.4rem; background: var(--accent); clip-path: polygon(0 0, 75% 0, 100% 100%, 25% 100%); transform: translateY(-0.15em); }
+@media (max-width: 899.98px) {
+  .card { grid-template-columns: 1fr; gap: 1rem; }
+  .card-body > p { font-size: var(--t-base); }
+  .card ul { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+
+/* ───── ukázka ───── */
+.showcase { padding-block: clamp(5rem, 12vw, 9rem); }
+.showcase-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); margin-top: 2rem; }
+.showcase-text { max-width: 44ch; font-size: var(--t-md); color: var(--muted); }
+.metrics { margin: 1rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+.metrics div { padding-top: 0.75rem; border-top: 1px solid var(--line); display: flex; flex-direction: column-reverse; gap: 0.25rem; }
+.metrics dd { margin: 0; font-family: var(--display); font-size: var(--t-xl); font-weight: 700; line-height: 1; font-stretch: 85%; }
+.metrics dt { font-size: var(--t-sm); color: var(--muted); }
+@media (max-width: 899.98px) { .showcase-grid { grid-template-columns: 1fr; } }
+
+/* ───── projekty ───── */
+.projects { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+.featured { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 3rem; }
+.feat-shot { display: block; aspect-ratio: 16 / 10; background: var(--surface); }
+.feat-frame { width: 100%; height: 100%; overflow: hidden; }
+.feat-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.feat-meta { margin-top: 1.25rem; }
+.feat-meta h3 { font-size: var(--t-lg); }
+.feat-meta h3 a, .row h3 a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; }
+.feat-meta p { margin-top: 0.5rem; max-width: 52ch; color: var(--muted); }
+.tags { font-size: var(--t-sm); color: var(--fg) !important; }
+.by { color: var(--muted); }
+.rows { list-style: none; margin: 3.5rem 0 0; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.9fr); gap: 1.5rem; align-items: baseline; padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row h3 { font-size: var(--t-md); }
+.row p { color: var(--muted); }
+@media (max-width: 899.98px) {
+  .featured { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; gap: 0.35rem; }
+}
+
+/* ───── tým ───── */
+.team { padding-block: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; }
+.person h3 { font-size: var(--t-lg); }
+.person .role { margin-top: 0.25rem; color: var(--accent); font-weight: 600; }
+.person p + p { margin-top: 0.75rem; }
+.person p:not(.role):not(.links) { max-width: 46ch; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (max-width: 899.98px) { .people { grid-template-columns: 1fr; } }
+
+/* ───── postup (data-stages): 4 markery po 70vh → výška 280vh (+ 30vh na držení posledního) ───── */
+.process { border-top: 1px solid var(--line); }
+.process:not(.stages-on) .stages-sticky { padding-block: clamp(4rem, 10vw, 8rem); }
+.process.stages-on { height: 310vh; }
+/* desktop: vlevo seznam všech kroků (aktivní červeně, data-stages-step), vpravo panel aktivního kroku */
+.process-grid { display: grid; grid-template-columns: minmax(12rem, 0.32fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 2.5rem; align-items: start; }
+.process .stages-steps { flex-direction: column; gap: 0; margin: 0; }
+.process .stages-steps li { width: auto; height: auto; padding: 0.9rem 0; border-radius: 0; background: none; border-top: 1px solid var(--line); display: flex; gap: 1rem; align-items: baseline; color: var(--muted); font-size: var(--t-md); transition: color 0.3s; }
+.process .stages-steps li:last-child { border-bottom: 1px solid var(--line); }
+.process .stages-steps li.is-active { background: none; color: var(--fg); }
+.step-i { font-size: var(--t-sm); font-weight: 700; }
+.stages-steps li.is-active .step-i { color: var(--accent); }
+.process .stages-panel { display: grid; grid-template-columns: minmax(6rem, 0.4fr) minmax(0, 1fr); gap: 2rem; align-items: start; padding-block: 0.5rem; }
+.process:not(.stages-on) .stages-panel { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.step-n { font-family: var(--display); font-size: clamp(4rem, 10vw, 9.5rem); line-height: 0.82; font-weight: 800; font-stretch: 78%; color: var(--accent); }
+.process .stages-panel h3 { font-size: var(--t-lg); }
+.process .stages-panel p:not(.step-n):not(.gets-label) { max-width: 44ch; margin-top: 0.75rem; font-size: var(--t-md); color: var(--muted); }
+.gets-label { margin-top: 1.5rem; font-size: var(--t-sm); font-weight: 600; color: var(--muted); }
+.gets { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+.gets li { display: flex; gap: 0.75rem; align-items: baseline; }
+.gets li::before { content: ''; flex: none; width: 0.9rem; height: 0.4rem; background: var(--accent); clip-path: polygon(0 0, 75% 0, 100% 100%, 25% 100%); transform: translateY(-0.15em); }
+@media (max-width: 899.98px) {
+  .process-grid { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  .process .stages-panel { grid-template-columns: 1fr; gap: 0.5rem; }
+  .step-n { font-size: 3.5rem; }
+  /* mobil: kroky jako pruhy (text skrytý vizuálně, seznam je aria-hidden; obsah nesou panely) */
+  .process .stages-steps { flex-direction: row; gap: 0.625rem; }
+  .process .stages-steps li { width: 2.75rem; height: 3px; padding: 0; border: 0; border-radius: 2px; background: var(--line); font-size: 0; }
+  .process .stages-steps li:last-child { border: 0; }
+  .process .stages-steps li.is-active { background: var(--accent); }
+  .process .stages-steps li span { display: none; }
+}
+/* bez JS: seznam kroků je zbytečný (panely jsou pod sebou) */
+.process:not(.stages-on) .stages-steps { display: none; }
+.process:not(.stages-on) .process-grid { grid-template-columns: 1fr; }
+
+/* ───── technologie (data-marquee) ───── */
+.tech { padding-block: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+.marquee-work { margin-top: 1rem; }
+.marquee-work li { font-family: var(--text); font-size: var(--t-lg); font-weight: 500; font-stretch: 100%; color: var(--muted); }
+.tech .kicker { margin-bottom: 1.5rem; }
+.marquee [data-marquee-track] { --marquee-gap: 2.75rem; padding-inline: var(--gutter); }
+.marquee li { display: flex; align-items: center; gap: var(--marquee-gap, 2.75rem); font-family: var(--display); font-size: var(--t-xl); font-weight: 700; font-stretch: 82%; line-height: 1.1; }
+.marquee li::after { content: ''; width: 1.6rem; height: 0.7rem; background: var(--accent); clip-path: polygon(0 0, 72% 0, 100% 100%, 28% 100%); }
+.marquee-on [data-marquee-track] { padding-inline: 0; }
+
+/* ───── kontakt ───── */
+.contact { padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); }
+.contact-dl { margin: 2rem 0 0; display: grid; gap: 0.75rem; }
+.contact-dl dt { font-size: var(--t-sm); color: var(--muted); }
+.contact-dl dd { margin: 0; font-size: var(--t-md); }
+.form { display: grid; gap: 1.1rem; }
+.field { display: grid; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { font-size: var(--t-sm); font-weight: 600; padding: 0; }
+.form input:not([type='checkbox']), .form textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(244, 243, 239, 0.28);
+  border-radius: 0;
+  background: var(--bg-deep);
+  color: var(--fg);
+  font: inherit;
+}
+.form textarea { resize: vertical; }
+.form input:focus, .form textarea:focus { border-color: var(--accent); }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.choice { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid rgba(244, 243, 239, 0.28); border-radius: 999px; font-size: var(--t-sm); cursor: pointer; }
+.choice input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.choice:has(input:checked) { border-color: var(--accent); }
+.form-status:empty { display: none; }
+.form-status { padding: 0.9rem 1rem; border-left: 4px solid var(--accent); background: var(--surface); }
+@media (max-width: 899.98px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ───── patička ───── */
+.footer { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 1.5rem 3rem; padding-block: 4rem 3rem; border-top: 1px solid var(--line); }
+.footer-logo { width: clamp(4rem, 9vw, 7rem); height: auto; }
+.footer-claim { font-family: var(--display); font-size: var(--t-lg); font-weight: 600; line-height: 1.1; max-width: 22ch; }
+.footer-meta { font-size: var(--t-sm); color: var(--muted); }
+@media (max-width: 899.98px) { .footer { grid-template-columns: 1fr; } }

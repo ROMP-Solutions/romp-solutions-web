@@ -4,7 +4,15 @@ Web vzniklý ze `scroll-starter` (`.starter-version`). **Nejdřív čti `BRIEF.m
 
 ## Web (patří webu, starter:update na to nesahá)
 - Tokeny podle BRIEF: `src/styles/tokens.css`; písma: `src/config/fonts.ts`; styly webu: `src/styles/site.css`; obsah: `src/data/*.ts`
-- Efekty, které web používá (doplní agent podle BRIEF): …
+- Efekty, které web používá: `data-scrub-words` (manifest), `data-rule` (červený tah pod nadpisy), `data-stack` (služby),
+  `data-reveal` + `data-speed-inner` (screenshoty projektů), `data-stages` (postup, 4 kroky), `data-marquee` (technologie);
+  **prototyp webu `src/site-effects/logo3d/`** (3D logo v heru, kandidát do starteru, popis ve slovníku v `index.ts`).
+- Stránky: `/` (CZ) a `/en/` (EN), obě z `src/components/Home.astro`, obsah `src/data/site.ts` (`content.cs`, `content.en`).
+  Logo: jediný zdroj geometrie `src/site-effects/logo3d/logo.ts` (originál `src/assets/logo/romp-doplnek.svg`);
+  barvy značky `#16171B` / `#F4F3EF` / `#FF3355` v `tokens.css` – červená musí sedět přesně.
+- Hero 3D logo: desktop sticky 120svh (výška hera z CSS `.motion`, ne z JS), mobil = složení po načtení. Hotové 3D logo
+  musí krýt 2D vrstvy (kamera podle `LOGO.view`, canvas = výřez + 20 %); při změně výřezu upravit obojí.
+- Formulář v Kontaktu zatím neodesílá (`data-form-stub`), napojení později.
 - Brána: `npm run check` + `npm run gate` (stránky a verze v `gate.config.json`); commit až po PROŠLO
 
 ## Aktualizace ze starteru

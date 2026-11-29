@@ -1,0 +1,18 @@
+---
+/**
+ * Jeviště 3D loga v heru (efekt webu src/site-effects/logo3d). Dvě 2D vrstvy (P, tah) přes sebe = hotové logo
+ * bez JS, při reduced motion a v klidném režimu; s pohybem se podle scrollu skládají. Canvas nad nimi kreslí
+ * 3D verzi (po LCP, ve workeru); do té doby opacity 0. Vše dekorativní (aria-hidden), název nese h1.
+ */
+import { LOGO, origin } from '../site-effects/logo3d/logo';
+const vb = LOGO.view.join(' ');
+---
+<div class="logo-stage" data-logo3d-stage aria-hidden="true">
+  <svg class="logo-layer" viewBox={vb} data-logo3d-p style={`transform-origin:${origin(LOGO.pivot.p)}`} focusable="false">
+    <path d={LOGO.p} fill="var(--logo-p)" fill-rule="evenodd" />
+  </svg>
+  <svg class="logo-layer" viewBox={vb} data-logo3d-r style={`transform-origin:${origin(LOGO.pivot.r)}`} focusable="false">
+    <path d={LOGO.r} fill="var(--logo-r)" />
+  </svg>
+  <canvas class="logo-canvas" data-logo3d-canvas></canvas>
+</div>
