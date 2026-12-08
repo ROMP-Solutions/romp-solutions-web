@@ -28,10 +28,35 @@ Web vzniklý ze `scroll-starter` (`.starter-version`). **Nejdřív čti `BRIEF.m
   přes `::before`. 3D scéna jen `MeshStandardMaterial` bez vlastních shaderů a ořezu (překlad shaderů v GPU blokoval TBT).
 - Výkon: sekce `.cv` (ukázka, projekty, kontakt, patička) mají `content-visibility: auto` se zástupnou výškou
   (`contain-intrinsic-size` v `site.css`); při velké změně obsahu přeměřit. Čísla v Ukázce = z poslední brány.
-- Obsah jen doložitelný: integrace ve službě 03 a čísla v Ukázce musí mít zdroj (projekt v portfoliu, CV, měření brány).
-- Priorita obsahu (Tony): 1. weby, 2. doplňky Shoptet / Shopify, 3. integrace a automatizace. Hlavní CTA = bílé tlačítko
-  s červeným tahem (`.btn` / `.site-cta`), nic jiného na webu tak nevypadá. **V první obrazovce (hero) CTA není**
-  (feedback: zákazník chce nejdřív zjistit co a jak), je jen v hlavičce a v kontaktu.
+- Obsah jen doložitelný: automatizace ve službě 03 a čísla v Ukázce musí mít zdroj (projekt v portfoliu, CV, měření brány).
+  Žádná vymyšlená čísla, recenze ani reference; žádné převzaté statistiky typu „+94 % konverzí díky 3D“.
+  Chybějící údaj = `[DOPLNIT: co]` v datech a zmínka v `HANDOFF.md` („Zbývá“).
+- Priorita obsahu (Tony): 1. weby, 2. doplňky Shoptet / Shopify, 3. automatizace a napojení, 4. 3D konfigurátory produktů.
+  Hlavní CTA = bílé tlačítko s červeným tahem (`.btn` / `.site-cta`), nic jiného na webu tak nevypadá.
+  **V první obrazovce (hero) CTA není** (feedback: zákazník chce nejdřív zjistit co a jak), je jen v hlavičce a v kontaktu.
+
+## Kdo jsme a co nabízíme (obsah `src/data/site.ts`)
+- ROMP Solutions = **společná značka dvou OSVČ** (smlouva o společnosti, žádná s.r.o.):
+  Antonín Pecka (animované weby, web aplikace, 3D) a Šimon Hrdý (Shoptet e-shopy a doplňky, mobil a přístupnost).
+  Nikde „s.r.o.“, „agentura“ ani „tým expertů“; nic, co působí jako právnická osoba.
+- Služby a jejich hranice:
+  1. **Weby na míru:** scroll weby s animacemi a 3D, rychlé na mobilu, CZ + EN.
+  2. **Doplňky a úpravy Shoptet / Shopify:** doplňky, úpravy šablon, migrace na Shopify, napojení na sklady a dopravce.
+  3. **Automatizace a napojení** (dřív „Integrace, automatizace a IT“): propojení webu / e-shopu se službami, boti,
+     n8n / Make, aplikace se serverovou částí. **Nikdy napojení na účetní systémy** (POHODA, Money) – to neděláme.
+  4. **3D konfigurátory produktů** (rozměry a materiály → 3D náhled → cena → poptávka; pro výrobce zahradních domků,
+     saun, tiny houses, plotů a vrat, přístřešků, nábytku na míru). Karta je ve vývoji, **na produkci až s živým
+     demem** (pravidlo doložitelnosti): v `HANDOFF.md` trvale v „Zbývá“ jako blokující pro nasazení, dokud demo není.
+- Přidání služby 04 = layout služeb (`data-stack`) pro 4 karty; poslední karta čitelná, `--stack-top` beze změny,
+  text karty ≤ max. výška ze schématu; přeměřit `contain-intrinsic-size`, pokud se mění výška sekcí `.cv`.
+
+## Právní minimum webu
+- **Patička:** „ROMP Solutions je společná značka dvou podnikatelů: Antonín Pecka, IČO …, místo podnikání … ·
+  Šimon Hrdý, IČO …, místo podnikání …“ (CZ i EN, údaje v `site.ts`; dokud je Tony nedá, `[DOPLNIT]` a nenasazovat).
+- **Kontakt:** pod formulářem text o zpracování osobních údajů (účel = odpověď na poptávku, doba uložení, správce);
+  žádné automatické přihlášení k newsletteru. Typy projektu ve formuláři odpovídají službám výše
+  (včetně „3D konfigurátor produktu“).
+- Cookie lišta jen když web používá analytiku nebo marketingové skripty (pravidlo lišty viz Design pravidla).
 - Hlavička: jazyk a přepínač klidného režimu bez rámečků (styl v `site.css` přebíjí knihovnu), přepínač jako vypínač
   s textem „Bez animací“ / „Reduce motion“ (`calmLabel` v datech; „klidný režim“ lidé neznali).
 - Formulář v Kontaktu zatím neodesílá (`data-form-stub`), napojení později.
