@@ -25,7 +25,11 @@ img { max-width: 100%; height: auto; display: block; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* stav před animací (jen když běží motion; třídu .motion přidá inline skript v Base.astro) */
-.motion [data-intro] { visibility: hidden; }
+/* nadpis intra je skrytý, dokud ho neukáže skript (data-intro); POJISTKA 18e: když se skript zdrží (pomalá síť,
+   brána: skripty zdržené o 5 s), ukáže se nadpis po 2,5 s sám, čistě v CSS. visibility je diskrétní vlastnost:
+   animace s fill forwards přebije i inline styl; intro, které začne dřív, nastaví autoAlpha 1 (= stejný výsledek) */
+.motion [data-intro] { visibility: hidden; animation: intro-safety 0s 2.5s forwards; }
+@keyframes intro-safety { to { visibility: visible; } }
 /* --intro-rise: parametr data-intro-rise (px), nastaví ho JS na :root jen když je vyplněný */
 .motion [data-intro-fade] { opacity: 0; transform: translateY(var(--intro-rise, 14px)); }
 .motion [data-intro-rise] { transform: translateY(var(--intro-rise, 14px)); }

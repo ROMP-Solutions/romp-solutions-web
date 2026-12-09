@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4400/",
   "host": "localhost",
-  "date": "2026-11-29T23:44:02.968Z",
+  "date": "2026-12-09T21:52:10.763Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 694,
+      "loadMs": 782,
       "lcp": {
-        "ms": 540,
+        "ms": 844,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -37,18 +37,18 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 413,
-        "afterScroll": 787,
+        "atLoad": 414,
+        "afterScroll": 788,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -62,7 +62,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -126,7 +126,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Font": 183,
           "Script": 71,
@@ -139,7 +139,7 @@
           "JS": 213,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -199,7 +199,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -213,18 +213,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -236,7 +236,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0055,
+        "load": 0,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -247,34 +247,12 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 11953,
-        "screens": 13.28,
+        "scrollHeight": 12896,
+        "screens": 14.33,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 0,
-            "screens": 1.1,
-            "cls": "hero-sticky wrap"
-          },
-          {
-            "startPct": 20.3,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 20.3,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 20.3,
-            "screens": 1.68,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": true,
@@ -297,39 +275,50 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 3.1,
+          "stickyScreens": 3.1,
+          "pinScreens": 0,
+          "naive": 10.68,
+          "sections": [
+            {
+              "section": "(bez section)",
+              "startPct": 0,
+              "screens": 1.1,
+              "sticky": 1,
+              "pins": 0,
+              "naive": 1.1,
+              "items": [
+                "hero-sticky wrap:1.1"
+              ]
+            },
+            {
+              "section": "#sluzby",
+              "startPct": 17.5,
+              "screens": 2,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.58,
+              "items": [
+                "card:2",
+                "card:1.16",
+                "card:0.35",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 11953,
-        "screens": 13.28,
+        "scrollHeight": 12896,
+        "screens": 14.33,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 0,
-            "screens": 1.1,
-            "cls": "hero-sticky wrap"
-          },
-          {
-            "startPct": 20.3,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 20.3,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 20.3,
-            "screens": 1.68,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": true,
@@ -352,7 +341,40 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 3.14,
+          "stickyScreens": 3.14,
+          "pinScreens": 0,
+          "naive": 10.79,
+          "sections": [
+            {
+              "section": "(bez section)",
+              "startPct": 0,
+              "screens": 1.1,
+              "sticky": 1,
+              "pins": 0,
+              "naive": 1.1,
+              "items": [
+                "hero-sticky wrap:1.1"
+              ]
+            },
+            {
+              "section": "#sluzby",
+              "startPct": 17.5,
+              "screens": 2.04,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.69,
+              "items": [
+                "card:2.03",
+                "card:1.2",
+                "card:0.39",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "sigs": {
         "gsap": 1,
@@ -362,7 +384,7 @@
         "cssScrollTimeline": 1,
         "gsapVersionGuess": "3.15.1",
         "threeRevisionGuess": "187",
-        "scriptKB": 760
+        "scriptKB": 761
       },
       "shots": [
         "screens-raw/localhost/desktop/000.jpg",
@@ -387,9 +409,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 730,
+      "loadMs": 726,
       "lcp": {
-        "ms": 144,
+        "ms": 128,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -397,25 +419,25 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 413,
-        "afterScroll": 797,
+        "atLoad": 414,
+        "afterScroll": 798,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -500,7 +522,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Script": 71,
           "Font": 183,
@@ -513,7 +535,7 @@
           "JS": 213,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -573,7 +595,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -587,18 +609,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
           }
         ]
       },
@@ -621,29 +643,12 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12467,
-        "screens": 14.77,
+        "scrollHeight": 13529,
+        "screens": 16.03,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.8,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -666,34 +671,39 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.23,
+          "stickyScreens": 2.23,
+          "pinScreens": 0,
+          "naive": 9.51,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.3,
+              "screens": 2.23,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.51,
+              "items": [
+                "card:2.23",
+                "card:1.39",
+                "card:0.57",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12467,
-        "screens": 14.77,
+        "scrollHeight": 13529,
+        "screens": 16.03,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.8,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -716,7 +726,29 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.29,
+          "stickyScreens": 2.29,
+          "pinScreens": 0,
+          "naive": 9.68,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.3,
+              "screens": 2.29,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.68,
+              "items": [
+                "card:2.29",
+                "card:1.45",
+                "card:0.63",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "sigs": null,
       "shots": [
@@ -742,9 +774,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 616,
+      "loadMs": 660,
       "lcp": {
-        "ms": 72,
+        "ms": 92,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -752,25 +784,25 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 271,
+        "atLoad": 272,
         "afterScroll": 645,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -834,7 +866,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Script": 71,
           "Font": 183,
@@ -846,7 +878,7 @@
           "písma": 183,
           "JS": 71,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -899,7 +931,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -913,18 +945,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -947,13 +979,12 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10255,
-        "screens": 11.39,
+        "scrollHeight": 10968,
+        "screens": 12.19,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -976,18 +1007,24 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10255,
-        "screens": 11.39,
+        "scrollHeight": 10968,
+        "screens": 12.19,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -1010,7 +1047,14 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "sigs": null,
       "shots": [
@@ -1031,9 +1075,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 585,
+      "loadMs": 625,
       "lcp": {
-        "ms": 3631,
+        "ms": 3679,
         "el": "P"
       },
       "consent": null,
@@ -1041,13 +1085,13 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 270,
+        "atLoad": 271,
         "afterScroll": 683,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "document",
             "m": "text/html; charset=utf-8"
           },
@@ -1059,23 +1103,16 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "stylesheet",
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
             "t": "script",
             "m": "text/javascript"
           },
@@ -1099,6 +1136,13 @@
             "kb": 31,
             "t": "font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/sladovna.CGeneeCr_2mV1hi.webp",
@@ -1137,7 +1181,7 @@
           }
         ],
         "byTypeKB": {
-          "document": 8,
+          "document": 9,
           "font": 182,
           "stylesheet": 9,
           "script": 71,
@@ -1148,7 +1192,7 @@
           "písma": 182,
           "JS": 71,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -1215,7 +1259,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "script",
@@ -1229,11 +1273,11 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
-            "c": "CSS",
+            "u": "http://localhost:4400/",
+            "c": "HTML",
             "kb": 9,
-            "t": "stylesheet",
-            "m": "text/css"
+            "t": "document",
+            "m": "text/html; charset=utf-8"
           }
         ]
       },
@@ -1251,29 +1295,12 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12485,
-        "screens": 14.79,
+        "scrollHeight": 13546,
+        "screens": 16.05,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.8,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -1296,34 +1323,39 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.23,
+          "stickyScreens": 2.23,
+          "pinScreens": 0,
+          "naive": 9.51,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.3,
+              "screens": 2.23,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.51,
+              "items": [
+                "card:2.23",
+                "card:1.39",
+                "card:0.57",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12485,
-        "screens": 14.79,
+        "scrollHeight": 13546,
+        "screens": 16.05,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 6.8,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 6.8,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -1344,7 +1376,29 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.29,
+          "stickyScreens": 2.29,
+          "pinScreens": 0,
+          "naive": 9.68,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.3,
+              "screens": 2.29,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.68,
+              "items": [
+                "card:2.29",
+                "card:1.45",
+                "card:0.63",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "sigs": null,
       "shots": [
@@ -1370,25 +1424,25 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 607,
+      "loadMs": 633,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 574,
-        "afterScroll": 574,
+        "atLoad": 575,
+        "afterScroll": 575,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -1445,7 +1499,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Image": 374,
           "Font": 183,
@@ -1455,7 +1509,7 @@
           "obrázky": 374,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -1508,18 +1562,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -1535,7 +1589,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 136,
+        "checked": 143,
         "hidden": [],
         "skipped": [
           {
@@ -1572,6 +1626,11 @@
             "el": "p.card-n",
             "why": "aria-hidden",
             "text": "03"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "04"
           },
           {
             "el": "p.sec-n",
@@ -1709,6 +1768,16 @@
             "text": ""
           },
           {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
             "el": "button.btn.btn-line",
             "why": "hidden",
             "text": "Vypnout animace"
@@ -1718,13 +1787,12 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10395,
-        "screens": 11.55,
+        "scrollHeight": 11131,
+        "screens": 12.37,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -1747,18 +1815,24 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10255,
-        "screens": 11.39,
+        "scrollHeight": 10968,
+        "screens": 12.19,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -1781,7 +1855,14 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "sigs": null,
       "shots": [
@@ -1802,25 +1883,25 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 598,
+      "loadMs": 611,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 584,
-        "afterScroll": 584,
+        "atLoad": 585,
+        "afterScroll": 585,
         "requests": [
           {
             "u": "http://localhost:4400/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -1891,7 +1972,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Image": 384,
           "Font": 183,
@@ -1901,7 +1982,7 @@
           "obrázky": 385,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -1954,7 +2035,14 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -1973,13 +2061,6 @@
             "kb": 9,
             "t": "Image",
             "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -1995,7 +2076,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 136,
+        "checked": 143,
         "hidden": [],
         "skipped": [
           {
@@ -2032,6 +2113,11 @@
             "el": "p.card-n",
             "why": "aria-hidden",
             "text": "03"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "04"
           },
           {
             "el": "p.sec-n",
@@ -2169,6 +2255,16 @@
             "text": ""
           },
           {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
             "el": "button.btn.btn-line",
             "why": "hidden",
             "text": "Vypnout animace"
@@ -2178,13 +2274,12 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12085,
-        "screens": 14.32,
+        "scrollHeight": 13124,
+        "screens": 15.55,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -2207,18 +2302,24 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12329,
-        "screens": 14.61,
+        "scrollHeight": 13306,
+        "screens": 15.77,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -2241,7 +2342,14 @@
         ],
         "lang": "cs",
         "title": "ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "sigs": null,
       "shots": [
@@ -2262,9 +2370,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1130,
+      "loadMs": 974,
       "lcp": {
-        "ms": 544,
+        "ms": 412,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2272,34 +2380,27 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 413,
+        "atLoad": 414,
         "afterScroll": 787,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
             "t": "Script",
             "m": "text/javascript"
           },
@@ -2309,6 +2410,13 @@
             "kb": 76,
             "t": "Font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
@@ -2361,7 +2469,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Script": 71,
           "Font": 183,
@@ -2374,7 +2482,7 @@
           "JS": 213,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -2434,7 +2542,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -2448,18 +2556,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/en/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -2471,7 +2579,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.003,
+        "load": 0.0015,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -2482,34 +2590,12 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 12120,
-        "screens": 13.47,
+        "scrollHeight": 13090,
+        "screens": 14.54,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 0,
-            "screens": 1.1,
-            "cls": "hero-sticky wrap"
-          },
-          {
-            "startPct": 20,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 20,
-            "screens": 1.78,
-            "cls": "card"
-          },
-          {
-            "startPct": 20,
-            "screens": 1.68,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": true,
@@ -2532,39 +2618,50 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 3.16,
+          "stickyScreens": 3.16,
+          "pinScreens": 0,
+          "naive": 10.88,
+          "sections": [
+            {
+              "section": "(bez section)",
+              "startPct": 0,
+              "screens": 1.1,
+              "sticky": 1,
+              "pins": 0,
+              "naive": 1.1,
+              "items": [
+                "hero-sticky wrap:1.1"
+              ]
+            },
+            {
+              "section": "#sluzby",
+              "startPct": 17.3,
+              "screens": 2.06,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.78,
+              "items": [
+                "card:2.06",
+                "card:1.23",
+                "card:0.42",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 12120,
-        "screens": 13.47,
+        "scrollHeight": 13090,
+        "screens": 14.54,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 0,
-            "screens": 1.1,
-            "cls": "hero-sticky wrap"
-          },
-          {
-            "startPct": 20,
-            "screens": 1.74,
-            "cls": "card"
-          },
-          {
-            "startPct": 20,
-            "screens": 1.78,
-            "cls": "card"
-          },
-          {
-            "startPct": 20,
-            "screens": 1.68,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": true,
@@ -2587,7 +2684,40 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 3.2,
+          "stickyScreens": 3.2,
+          "pinScreens": 0,
+          "naive": 10.99,
+          "sections": [
+            {
+              "section": "(bez section)",
+              "startPct": 0,
+              "screens": 1.1,
+              "sticky": 1,
+              "pins": 0,
+              "naive": 1.1,
+              "items": [
+                "hero-sticky wrap:1.1"
+              ]
+            },
+            {
+              "section": "#sluzby",
+              "startPct": 17.3,
+              "screens": 2.1,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.89,
+              "items": [
+                "card:2.1",
+                "card:1.26",
+                "card:0.46",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "sigs": {
         "gsap": 1,
@@ -2597,7 +2727,7 @@
         "cssScrollTimeline": 1,
         "gsapVersionGuess": "3.15.1",
         "threeRevisionGuess": "187",
-        "scriptKB": 760
+        "scriptKB": 761
       },
       "shots": [
         "screens-raw/localhost/desktop-en/000.jpg",
@@ -2622,9 +2752,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 749,
+      "loadMs": 715,
       "lcp": {
-        "ms": 152,
+        "ms": 128,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -2632,25 +2762,25 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 413,
-        "afterScroll": 797,
+        "atLoad": 414,
+        "afterScroll": 798,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -2735,7 +2865,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Script": 71,
           "Font": 183,
@@ -2748,7 +2878,7 @@
           "JS": 213,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -2808,7 +2938,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -2822,18 +2952,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/antonin.v32cw7Au_g4h9r.avif",
-            "c": "obrázky",
-            "kb": 9,
-            "t": "Image",
-            "m": "image/avif"
           }
         ]
       },
@@ -2856,29 +2986,12 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12640,
-        "screens": 14.98,
+        "scrollHeight": 13785,
+        "screens": 16.33,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 7,
-            "screens": 1.71,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -2901,34 +3014,39 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.23,
+          "stickyScreens": 2.23,
+          "pinScreens": 0,
+          "naive": 9.44,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.4,
+              "screens": 2.23,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.44,
+              "items": [
+                "card:2.23",
+                "card:1.39",
+                "card:0.57",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12640,
-        "screens": 14.98,
+        "scrollHeight": 13785,
+        "screens": 16.33,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 7,
-            "screens": 1.71,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -2951,7 +3069,29 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.29,
+          "stickyScreens": 2.29,
+          "pinScreens": 0,
+          "naive": 9.62,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.4,
+              "screens": 2.29,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.62,
+              "items": [
+                "card:2.29",
+                "card:1.45",
+                "card:0.63",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "sigs": null,
       "shots": [
@@ -2977,9 +3117,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 667,
+      "loadMs": 712,
       "lcp": {
-        "ms": 84,
+        "ms": 92,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2988,28 +3128,21 @@
       "errors": [],
       "transferKB": {
         "atLoad": 271,
-        "afterScroll": 644,
+        "afterScroll": 645,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
-            "c": "JS",
-            "kb": 19,
-            "t": "Script",
-            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
@@ -3017,6 +3150,13 @@
             "kb": 76,
             "t": "Font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
+            "c": "JS",
+            "kb": 19,
+            "t": "Script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
@@ -3069,7 +3209,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Script": 71,
           "Font": 183,
@@ -3081,7 +3221,7 @@
           "písma": 183,
           "JS": 71,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -3134,7 +3274,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
@@ -3148,18 +3288,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/en/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -3182,13 +3322,12 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10482,
-        "screens": 11.65,
+        "scrollHeight": 11162,
+        "screens": 12.4,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -3211,18 +3350,24 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10482,
-        "screens": 11.65,
+        "scrollHeight": 11162,
+        "screens": 12.4,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -3245,7 +3390,14 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "sigs": null,
       "shots": [
@@ -3266,9 +3418,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 744,
+      "loadMs": 750,
       "lcp": {
-        "ms": 162,
+        "ms": 168,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3276,13 +3428,13 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 270,
-        "afterScroll": 682,
+        "atLoad": 271,
+        "afterScroll": 683,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "document",
             "m": "text/html; charset=utf-8"
           },
@@ -3294,23 +3446,16 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "stylesheet",
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
-            "t": "script",
-            "m": "text/javascript"
-          },
-          {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
             "t": "script",
             "m": "text/javascript"
           },
@@ -3327,6 +3472,13 @@
             "kb": 19,
             "t": "font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-ext-wdth-normal.DoS1gVTC.woff2",
@@ -3372,7 +3524,7 @@
           }
         ],
         "byTypeKB": {
-          "document": 8,
+          "document": 9,
           "font": 182,
           "stylesheet": 9,
           "script": 71,
@@ -3383,7 +3535,7 @@
           "písma": 182,
           "JS": 71,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -3450,7 +3602,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D5FULifn.js",
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "script",
@@ -3464,11 +3616,11 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
-            "c": "CSS",
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
             "kb": 9,
-            "t": "stylesheet",
-            "m": "text/css"
+            "t": "document",
+            "m": "text/html; charset=utf-8"
           }
         ]
       },
@@ -3486,29 +3638,12 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12658,
-        "screens": 15,
+        "scrollHeight": 13802,
+        "screens": 16.35,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 7,
-            "screens": 1.71,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -3531,34 +3666,39 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.23,
+          "stickyScreens": 2.23,
+          "pinScreens": 0,
+          "naive": 9.44,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.4,
+              "screens": 2.23,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.44,
+              "items": [
+                "card:2.23",
+                "card:1.39",
+                "card:0.57",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12658,
-        "screens": 15,
+        "scrollHeight": 13802,
+        "screens": 16.35,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [
-          {
-            "startPct": 7,
-            "screens": 1.71,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.77,
-            "cls": "card"
-          },
-          {
-            "startPct": 7,
-            "screens": 1.69,
-            "cls": "card"
-          }
-        ],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -3579,7 +3719,29 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 2.29,
+          "stickyScreens": 2.29,
+          "pinScreens": 0,
+          "naive": 9.62,
+          "sections": [
+            {
+              "section": "#sluzby",
+              "startPct": 5.4,
+              "screens": 2.29,
+              "sticky": 4,
+              "pins": 0,
+              "naive": 9.62,
+              "items": [
+                "card:2.29",
+                "card:1.45",
+                "card:0.63",
+                "card:0"
+              ]
+            }
+          ]
+        }
       },
       "sigs": null,
       "shots": [
@@ -3605,7 +3767,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 612,
+      "loadMs": 628,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -3618,12 +3780,12 @@
           {
             "u": "http://localhost:4400/en/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3680,7 +3842,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Image": 374,
           "Font": 183,
@@ -3690,7 +3852,7 @@
           "obrázky": 374,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -3743,18 +3905,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
-          },
-          {
-            "u": "http://localhost:4400/en/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -3770,7 +3932,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 136,
+        "checked": 143,
         "hidden": [],
         "skipped": [
           {
@@ -3807,6 +3969,11 @@
             "el": "p.card-n",
             "why": "aria-hidden",
             "text": "03"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "04"
           },
           {
             "el": "p.sec-n",
@@ -3944,6 +4111,16 @@
             "text": ""
           },
           {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
             "el": "button.btn.btn-line",
             "why": "hidden",
             "text": "Turn animation off"
@@ -3953,13 +4130,12 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10489,
-        "screens": 11.65,
+        "scrollHeight": 11191,
+        "screens": 12.43,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -3982,18 +4158,24 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 10481,
-        "screens": 11.65,
+        "scrollHeight": 11161,
+        "screens": 12.4,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -4016,7 +4198,14 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "sigs": null,
       "shots": [
@@ -4037,25 +4226,25 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 605,
+      "loadMs": 638,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 553,
-        "afterScroll": 584,
+        "atLoad": 554,
+        "afterScroll": 585,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
             "c": "HTML",
-            "kb": 8,
+            "kb": 9,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4126,7 +4315,7 @@
           }
         ],
         "byTypeKB": {
-          "Document": 8,
+          "Document": 9,
           "Stylesheet": 9,
           "Image": 384,
           "Font": 183,
@@ -4136,7 +4325,7 @@
           "obrázky": 385,
           "písma": 183,
           "CSS": 9,
-          "HTML": 8
+          "HTML": 9
         },
         "largest": [
           {
@@ -4189,7 +4378,14 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.CCfPvqwu.css",
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4208,13 +4404,6 @@
             "kb": 9,
             "t": "Image",
             "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/en/",
-            "c": "HTML",
-            "kb": 8,
-            "t": "Document",
-            "m": "text/html"
           }
         ]
       },
@@ -4230,7 +4419,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 136,
+        "checked": 143,
         "hidden": [],
         "skipped": [
           {
@@ -4267,6 +4456,11 @@
             "el": "p.card-n",
             "why": "aria-hidden",
             "text": "03"
+          },
+          {
+            "el": "p.card-n",
+            "why": "aria-hidden",
+            "text": "04"
           },
           {
             "el": "p.sec-n",
@@ -4404,6 +4598,16 @@
             "text": ""
           },
           {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.tile-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
             "el": "button.btn.btn-line",
             "why": "hidden",
             "text": "Turn animation off"
@@ -4413,13 +4617,12 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12149,
-        "screens": 14.39,
+        "scrollHeight": 13213,
+        "screens": 15.66,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -4442,18 +4645,24 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 12528,
-        "screens": 14.84,
+        "scrollHeight": 13614,
+        "screens": 16.13,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
-        "sticky": [],
         "gsapVersion": null,
         "smoothWrapper": false,
         "lenis": false,
@@ -4476,7 +4685,14 @@
         ],
         "lang": "en",
         "title": "ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations",
-        "imgCount": 6
+        "imgCount": 6,
+        "sticky": {
+          "screens": 0,
+          "stickyScreens": 0,
+          "pinScreens": 0,
+          "naive": 0,
+          "sections": []
+        }
       },
       "sigs": null,
       "shots": [
@@ -4499,27 +4715,27 @@
       "flags": "--headless=new --enable-gpu --use-angle=d3d11",
       "median": {
         "runs": 3,
-        "perf": 100,
+        "perf": 99,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 55,
+        "tbtMs": 95,
         "cls": 0,
-        "weightKB": 413
+        "weightKB": 414
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 100,
+          "perf": 99,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 55,
+          "tbtMs": 122,
           "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:48:44.719Z",
+          "weightKB": 414,
+          "fetched": "2026-12-09T21:57:03.324Z",
           "version": "13.6.0"
         },
         {
@@ -4529,23 +4745,23 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 56,
+          "tbtMs": 36,
           "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:48:58.839Z",
+          "weightKB": 414,
+          "fetched": "2026-12-09T21:57:18.495Z",
           "version": "13.6.0"
         },
         {
           "gpu": true,
-          "perf": 100,
+          "perf": 99,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 54,
+          "lcpMs": 754,
+          "tbtMs": 95,
           "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:49:13.173Z",
+          "weightKB": 414,
+          "fetched": "2026-12-09T21:57:33.495Z",
           "version": "13.6.0"
         }
       ]
@@ -4559,9 +4775,9 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 69,
+        "tbtMs": 83,
         "cls": 0,
-        "weightKB": 271
+        "weightKB": 272
       },
       "runs": [
         {
@@ -4571,10 +4787,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 69,
+          "tbtMs": 83,
           "cls": 0,
-          "weightKB": 271,
-          "fetched": "2026-11-29T23:49:27.140Z",
+          "weightKB": 272,
+          "fetched": "2026-12-09T21:57:48.541Z",
           "version": "13.6.0"
         }
       ],
@@ -4595,12 +4811,38 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 755,
+        "lcpMs": 753,
         "tbtMs": 102,
         "cls": 0,
-        "weightKB": 413
+        "weightKB": 414
       },
       "runs": [
+        {
+          "gpu": true,
+          "perf": 98,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 753,
+          "tbtMs": 154,
+          "cls": 0,
+          "weightKB": 414,
+          "fetched": "2026-12-09T21:54:11.655Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 100,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 753,
+          "tbtMs": 78,
+          "cls": 0,
+          "weightKB": 414,
+          "fetched": "2026-12-09T21:54:26.098Z",
+          "version": "13.6.0"
+        },
         {
           "gpu": true,
           "perf": 99,
@@ -4608,36 +4850,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 104,
-          "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:45:57.150Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 1532,
-          "tbtMs": 72,
-          "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:46:11.315Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 755,
           "tbtMs": 102,
           "cls": 0,
-          "weightKB": 413,
-          "fetched": "2026-11-29T23:46:25.411Z",
+          "weightKB": 414,
+          "fetched": "2026-12-09T21:54:40.446Z",
           "version": "13.6.0"
         }
       ]
@@ -4651,9 +4867,9 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 754,
-        "tbtMs": 11,
+        "tbtMs": 1,
         "cls": 0,
-        "weightKB": 271
+        "weightKB": 272
       },
       "runs": [
         {
@@ -4663,10 +4879,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 754,
-          "tbtMs": 11,
+          "tbtMs": 1,
           "cls": 0,
-          "weightKB": 271,
-          "fetched": "2026-11-29T23:46:39.701Z",
+          "weightKB": 272,
+          "fetched": "2026-12-09T21:54:55.092Z",
           "version": "13.6.0"
         }
       ],
@@ -4675,7 +4891,7 @@
   },
   "history": [
     {
-      "date": "2026-11-29T23:44:02.968Z",
+      "date": "2026-12-09T21:52:10.763Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4686,7 +4902,7 @@
       ]
     },
     {
-      "date": "2026-11-29T23:44:02.968Z",
+      "date": "2026-12-09T21:52:10.763Z",
       "modes": [
         "desktop",
         "mobile",

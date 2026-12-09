@@ -7,7 +7,7 @@ import { hasShape } from './shapes';
  * v EFFECTS.md → core. Kotvy definovat v src/data/*.ts a do markupu přes JSON.stringify.
  * Validace: číslo mimo rozsah → ořez + console.warn; neznámý klíč, tvar nebo materiál → console.warn a výchozí;
  * neplatný JSON → AnchorError (index.ts vypíše 1 console.error a nechá jen poster).
- * Pozice, scale, opacity a materiál se mezi sousedními kotvami interpolují smoothstep(0.2, 0.8) (ease "linear" =
+ * Pozice, scale, opacity, spin (podíl otáčení se scrollem) a materiál se mezi sousedními kotvami interpolují smoothstep(0.2, 0.8) (ease "linear" =
  * bez smoothstep); tvar morphuje se scrollem ve svém okně m.
  */
 export type ShapeSpec = { name: string; params: Record<string, number> };
@@ -20,9 +20,11 @@ type Anchor = Pose & {
   mobile: Pose;
   at: number | null;
   linear: boolean;
+  /** podíl otáčení se scrollem (0 = stojí) */
+  spin: number;
 };
 /** Cíl objektu pro aktuální scroll. shapeA → shapeB podle morph, materiál matA → matB podle mt (0..1). */
-export type Target = { x: number; y: number; s: number; o: number; shapeA: number; shapeB: number; morph: number; matA: number; matB: number; mt: number };
+export type Target = { x: number; y: number; s: number; o: number; spin: number; shapeA: number; shapeB: number; morph: number; matA: number; matB: number; mt: number };
 
 export class AnchorError extends Error {}
 
@@ -103,6 +105,7 @@ export function createAnchors(pageMaterial: string) {
         material: materialOf(k.material, where),
         at: k.at === undefined || k.at === null ? null : num(DEF.at, k.at, where),
         linear: k.ease === 'linear',
+        spin: num(DEF.spin, k.spin, where),
       };
     });
   }
@@ -140,7 +143,7 @@ export function createAnchors(pageMaterial: string) {
 
   function target(scroll: number, mobile = false): Target {
     const n = list.length;
-    if (!n) return { x: 0, y: 0, s: 1, o: 1, shapeA: 0, shapeB: 0, morph: 0, matA: 0, matB: 0, mt: 0 };
+    if (!n) return { x: 0, y: 0, s: 1, o: 1, spin: 1, shapeA: 0, shapeB: 0, morph: 0, matA: 0, matB: 0, mt: 0 };
     let i = 0;
     while (i < n - 1 && scroll >= at[i + 1]) i++;
     const A = list[i];
@@ -154,6 +157,7 @@ export function createAnchors(pageMaterial: string) {
       y: lerp(a.y, b.y, t),
       s: lerp(a.s, b.s, t),
       o: lerp(a.o, b.o, t),
+      spin: lerp(A.spin, B.spin, t),
       shapeA: A.shape,
       shapeB: B.shape,
       morph: A.shape === B.shape || last ? 0 : smoothstep(B.m[0], B.m[1], raw),

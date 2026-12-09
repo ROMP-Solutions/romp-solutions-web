@@ -130,9 +130,9 @@ for (const p of CORE.anchor) lines.push(`| ${code(p.name)} | ${pdef(p)} | ${pran
 lines.push('');
 lines.push('**Předvolby materiálu** (barva = `--core-color` webu, `tint` = podíl barvy)');
 lines.push('');
-lines.push('| Předvolba | roughness | metalness | transmission (desktop / mobil) | ior | clearcoat (desktop / mobil) | opacity (desktop / mobil) | tint | env | světla (klíč / doplněk) | Popis |');
-lines.push('|---|---|---|---|---|---|---|---|---|---|---|');
-for (const [k, m] of Object.entries(CORE.materials)) lines.push(`| ${code(k)} | ${m.roughness} | ${m.metalness} | ${m.transmission} / ${m.transmissionMobile} | ${m.ior} | ${m.clearcoat} / ${m.clearcoatMobile} | ${m.opacity} / ${m.opacityMobile} | ${m.tint} | ${m.envMapIntensity} | ${m.keyLight} / ${m.fillLight} | ${esc(coreDesc(CORE_DOCS.materials, k, 'materiál'))} |`);
+lines.push('| Předvolba | roughness | metalness | transmission (desktop / mobil) | ior | clearcoat (desktop / mobil) | opacity (desktop / mobil) | tint | env | světla (klíč / doplněk) | barva světel (klíč / doplněk) | Popis |');
+lines.push('|---|---|---|---|---|---|---|---|---|---|---|---|');
+for (const [k, m] of Object.entries(CORE.materials)) lines.push(`| ${code(k)} | ${m.roughness} | ${m.metalness} | ${m.transmission} / ${m.transmissionMobile} | ${m.ior} | ${m.clearcoat} / ${m.clearcoatMobile} | ${m.opacity} / ${m.opacityMobile} | ${m.tint} | ${m.envMapIntensity} | ${m.keyLight} / ${m.fillLight} | ${m.keyColor} / ${m.fillColor} | ${esc(coreDesc(CORE_DOCS.materials, k, 'materiál'))} |`);
 lines.push('');
 lines.push('**Tvary** (registr `registerShape(name, fn)` v `src/scripts/core/shapes.ts`; všechny ze stejné mřížky vrcholů → morph mezi kotvami)');
 lines.push('');

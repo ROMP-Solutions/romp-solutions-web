@@ -8,6 +8,8 @@
 //     morph mezi 0.05 a 0.95, na kotvě 0; snímek v půli přechodu (screens/localhost/probe-core-*.jpg)
 //   - materiál kotvy: chrome = metalness ~1, matte = roughness ≥ 0.7, glass = transmission > 0 jen na desktopu
 //   - mobil: transmission 0 na všech kotvách a méně textur než desktop (žádný transmission render target)
+//   - typ materiálu: fixture (glass + chrome + matte) = MeshPhysicalMaterial; stejná stránka jen s předvolbou metal
+//     (HTML upravené přes page.route) = MeshStandardMaterial, metalness / roughness / barvy světel podle CORE.materials.metal
 // Načítání a kreslení (b5):
 //   - chunk scény (three.js) se začne stahovat až po LCP; 1. snímek → třída core-live
 //   - kreslí jen při změně: 0 snímků za 2 s bez scrollu; skrytý tab: 0 snímků i při scrollu, po návratu kreslí
@@ -21,6 +23,7 @@
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CORE } from '../src/scripts/motion/schema.ts';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -85,7 +88,10 @@ for (const mode of MODES) {
   const first = await info(page);
   const r = { timing, shapes: first.shapes, vertexCount: first.vertexCount, dpr: first.dpr, anchors: [], transitions: [] };
   console.log(`  LCP ${timing.lcp} ms (${timing.lcpEl}) | worker spuštěn ${timing.worker} ms | chunk scény ${sceneReq(log).join(', ') || '—'} | core-live ${timing.live}`);
-  console.log(`  tvary ${first.shapes.join(', ')} | vrcholů ${first.vertexCount} | DPR ${first.dpr}`);
+  console.log(`  tvary ${first.shapes.join(', ')} | vrcholů ${first.vertexCount} | DPR ${first.dpr} | materiál ${first.material.type}`);
+  r.materialType = first.material.type;
+  // fixture má glass (transmission) a chrome (clearcoat) → jediný materiál MeshPhysicalMaterial
+  if (first.material.type !== 'MeshPhysicalMaterial') fail(`${mode}: typ materiálu ${first.material.type} (fixture s glass čeká MeshPhysicalMaterial)`);
   r.sceneRequests = sceneReq(log);
   if (!r.sceneRequests.length) fail(`${mode}: síťový záznam nezachytil chunk scény (negativní testy „nestažen“ by nic neověřily)`);
   // výchozí LCP = text hera (CLAUDE.md), poster objektu jím být nesmí
@@ -289,6 +295,52 @@ if (!args.includes('--skip-overlap')) {
   if (!noGl) fail('neplatný JSON: chybí třída no-gl (jen poster)');
   if (scene.length) fail(`neplatný JSON: stáhl se chunk scény ${scene.join(', ')}`);
   await ctx.close();
+}
+
+// typ materiálu: stránka jen s předvolbou metal → MeshStandardMaterial (bez transmission a clearcoatu), barevná světla
+{
+  console.log('\njen metal (MeshStandardMaterial)');
+  const toMetal = (html) => html
+    .replace(/(&quot;material&quot;:&quot;)(glass|chrome|matte)(&quot;)/g, '$1metal$3')
+    .replace(/data-core-material="[^"]+"/, 'data-core-material="metal"');
+  result.metal = {};
+  for (const mode of MODES) {
+    const { ctx, page, log } = await open(VIEW[mode], { mutate: toMetal });
+    const ok = await page.waitForFunction(() => window.__core?.state?.live, null, { timeout: 20000 }).then(() => true, () => false);
+    if (!ok) { fail(`metal ${mode}: scéna se nenačetla`); await ctx.close(); continue; }
+    await page.waitForTimeout(800);
+    const i = await info(page);
+    result.metal[mode] = { material: i.material, errors: log.errors };
+    console.log(`  ${mode.padEnd(7)} ${i.material.type} | rough ${i.material.roughness} metal ${i.material.metalness} | světla ${i.material.keyColor} / ${i.material.fillColor}`);
+    if (i.material.type !== 'MeshStandardMaterial') fail(`metal ${mode}: typ materiálu ${i.material.type} (čeká se MeshStandardMaterial)`);
+    const M = CORE.materials.metal; // hodnoty předvolby ze schématu (ladění materiálu nemění probe)
+    if (Math.abs(i.material.metalness - M.metalness) > 0.01 || Math.abs(i.material.roughness - M.roughness) > 0.01) fail(`metal ${mode}: metalness ${i.material.metalness}, roughness ${i.material.roughness} (čeká se ${M.metalness} / ${M.roughness})`);
+    if (i.material.keyColor !== M.keyColor || i.material.fillColor !== M.fillColor) fail(`metal ${mode}: světla ${i.material.keyColor} / ${i.material.fillColor} (čeká se ${M.keyColor} / ${M.fillColor})`);
+    if (log.errors.length) fail(`metal ${mode}: chyby v konzoli: ${log.errors.join(' | ')}`);
+    await ctx.close();
+  }
+}
+
+// spin: kotvy se spin 0 → objekt se scrollem neotáčí (rotY = základní −0.45 rad bez myši); bez spin se otáčí
+{
+  console.log('\nspin 0 (objekt stojí)');
+  const toSpin0 = (html) => html.replaceAll('{&quot;x&quot;:', '{&quot;spin&quot;:0,&quot;x&quot;:');
+  const settle = async (page) => { let i; for (let n = 0; n < 40; n++) { i = await info(page); if (!i.moving) break; await page.waitForTimeout(150); } return i; };
+  const rot = {};
+  for (const [name, o] of [['výchozí', {}], ['spin 0', { mutate: toSpin0 }]]) {
+    const { ctx, page, log } = await open(VIEW.desktop, o);
+    const ok = await page.waitForFunction(() => window.__core?.state?.live, null, { timeout: 20000 }).then(() => true, () => false);
+    if (!ok) { fail(`spin ${name}: scéna se nenačetla`); await ctx.close(); continue; }
+    const homes = await page.evaluate(() => window.__core.homes());
+    await scrollTo(page, homes[2].scroll, 600);
+    rot[name] = (await settle(page)).rotY;
+    if (log.errors.length) fail(`spin ${name}: chyby v konzoli: ${log.errors.join(' | ')}`);
+    await ctx.close();
+  }
+  result.spin = rot;
+  console.log(`  rotY na 3. kotvě: výchozí ${rot['výchozí']} | spin 0 ${rot['spin 0']} (čeká se −0.45)`);
+  if (!(Math.abs(rot['spin 0'] + 0.45) < 0.02)) fail(`spin 0: rotY ${rot['spin 0']} (čeká se −0.45, objekt se nemá otáčet)`);
+  if (!(Math.abs(rot['výchozí'] + 0.45) > 0.3)) fail(`spin výchozí: rotY ${rot['výchozí']} (objekt se má se scrollem otáčet)`);
 }
 
 await browser.close();

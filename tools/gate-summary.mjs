@@ -5,6 +5,7 @@
 // bez vstupu), bez JS: text a obrázky v <main> vidět. Exit 1, když něco neprojde.
 // Rozšíření na celou bránu 18a–f (preloader, rozpočet scrollu) = úkol d2.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { describeBudget } from './scroll-budget.mjs';
 import { join } from 'node:path';
 
 const host = process.argv[2] || 'localhost';
@@ -69,7 +70,7 @@ const out = {
   '18f chyby konzole': errs,
   'CLS při scrollu 0 → 100 % (≤ 0,1)': cls,
   'bez JS: text a obrázky v main vidět': nojs,
-  'délka (obrazovky) / piny / sticky': Object.fromEntries(runs.map(([k, r]) => [k, `${r.afterScroll?.screens} / ${r.afterScroll?.pinCount} / ${JSON.stringify(r.afterScroll?.sticky ?? []).slice(0, 120)}`])),
+  'délka (obrazovky) / piny / sticky': Object.fromEntries(runs.map(([k, r]) => [k, `${r.afterScroll?.screens} / ${r.afterScroll?.pinCount} / ${describeBudget(r.afterScroll?.sticky).slice(0, 160)}`])),
   'brána': fails.length ? fails : 'OK',
 };
 console.log(JSON.stringify(out, null, 1));

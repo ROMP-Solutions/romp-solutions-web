@@ -1,26 +1,26 @@
 {
-  "date": "2026-11-29T10:15:52.251Z",
+  "date": "2026-12-08T21:48:23.741Z",
   "cpu": 4,
   "runs": 3,
   "label": "",
   "desktop": {
     "effects": {
-      "hero-zoom": 14.4,
-      "speed": 3.7,
-      "speed-inner": 2.3,
-      "horizontal": 24.5,
-      "depth-scenes": 8,
-      "frames": 11.7,
-      "reveal": 0.1,
-      "blur-in": 0.4,
-      "marquee": 4.5,
-      "stack": 21.4,
-      "rule": 14.4,
-      "stages": 5.7,
-      "tunnel": 3.7,
-      "assemble": 22.4,
-      "intro": 19.5,
-      "scrub-words": 9.1
+      "hero-zoom": 19.8,
+      "speed": 5.2,
+      "speed-inner": 3.1,
+      "horizontal": 33.2,
+      "depth-scenes": 9.4,
+      "frames": 17.4,
+      "reveal": 0.3,
+      "blur-in": 0.7,
+      "marquee": 5.8,
+      "stack": 29,
+      "rule": 17.5,
+      "stages": 5,
+      "tunnel": 4.4,
+      "assemble": 28.2,
+      "intro": 24.6,
+      "scrub-words": 10.2
     },
     "pages": {
       "playground": {
@@ -36,13 +36,13 @@
           "marquee": 2,
           "stack": 1
         },
-        "sync": 144.1,
-        "refresh": 35.4,
-        "fontsRefresh": 35.4,
-        "lenis": 4.1,
-        "tbtEstimate": 329,
-        "longestTask": 377,
-        "layoutBetween": 1.3,
+        "sync": 199.2,
+        "refresh": 47.5,
+        "fontsRefresh": 69,
+        "lenis": 5.3,
+        "tbtEstimate": 445,
+        "longestTask": 463,
+        "layoutBetween": 2,
         "layoutBetweenMax": 0.6
       },
       "playground-rest": {
@@ -54,25 +54,25 @@
           "intro": 1,
           "scrub-words": 1
         },
-        "sync": 69,
-        "refresh": 22.4,
-        "fontsRefresh": 24.1,
-        "lenis": 4.9,
-        "tbtEstimate": 237,
-        "longestTask": 287,
-        "layoutBetween": 15.7,
-        "layoutBetweenMax": 14.4
+        "sync": 82.9,
+        "refresh": 29.4,
+        "fontsRefresh": 24.5,
+        "lenis": 5.3,
+        "tbtEstimate": 290,
+        "longestTask": 331,
+        "layoutBetween": 2.9,
+        "layoutBetweenMax": 2.2
       },
       "playground-pin": {
         "initsPerEffect": {
           "horizontal": 1
         },
-        "sync": 50.4,
-        "refresh": 15.1,
-        "fontsRefresh": 11.4,
-        "lenis": 7.5,
-        "tbtEstimate": 208,
-        "longestTask": 258,
+        "sync": 71.2,
+        "refresh": 19.9,
+        "fontsRefresh": 16.2,
+        "lenis": 7.2,
+        "tbtEstimate": 279,
+        "longestTask": 315,
         "layoutBetween": 0,
         "layoutBetweenMax": 0
       }
@@ -80,19 +80,19 @@
   },
   "mobil": {
     "effects": {
-      "hero-zoom": 13.6,
-      "depth-scenes": 13.4,
-      "frames": 5.1,
+      "hero-zoom": 8.7,
+      "depth-scenes": 15.4,
+      "frames": 7.4,
       "reveal": 0.2,
-      "blur-in": 0.6,
-      "marquee": 3.5,
-      "stack": 25.5,
-      "rule": 15.5,
-      "stages": 4.6,
-      "tunnel": 4.3,
-      "assemble": 26.3,
-      "intro": 18.3,
-      "scrub-words": 9.4
+      "blur-in": 0.5,
+      "marquee": 4.2,
+      "stack": 29.3,
+      "rule": 17.4,
+      "stages": 5.4,
+      "tunnel": 4.9,
+      "assemble": 18.4,
+      "intro": 20.2,
+      "scrub-words": 9.9
     },
     "pages": {
       "playground": {
@@ -105,14 +105,14 @@
           "marquee": 2,
           "stack": 1
         },
-        "sync": 86.3,
-        "refresh": 20.4,
-        "fontsRefresh": 19.1,
+        "sync": 99.1,
+        "refresh": 19.3,
+        "fontsRefresh": 22.8,
         "lenis": 0,
-        "tbtEstimate": 311,
-        "longestTask": 361,
-        "layoutBetween": 1.6,
-        "layoutBetweenMax": 1
+        "tbtEstimate": 431,
+        "longestTask": 400,
+        "layoutBetween": 117.5,
+        "layoutBetweenMax": 116.6
       },
       "playground-rest": {
         "initsPerEffect": {
@@ -123,23 +123,23 @@
           "intro": 1,
           "scrub-words": 1
         },
-        "sync": 45.3,
-        "refresh": 3,
-        "fontsRefresh": 3,
+        "sync": 51.3,
+        "refresh": 3.5,
+        "fontsRefresh": 2.4,
         "lenis": 0,
-        "tbtEstimate": 294,
-        "longestTask": 303,
-        "layoutBetween": 103.4,
-        "layoutBetweenMax": 89.3
+        "tbtEstimate": 249,
+        "longestTask": 299,
+        "layoutBetween": 13.2,
+        "layoutBetweenMax": 11.4
       },
       "playground-pin": {
         "initsPerEffect": {},
-        "sync": 38.2,
-        "refresh": 38.2,
-        "fontsRefresh": 0.8,
+        "sync": 48.5,
+        "refresh": 48.5,
+        "fontsRefresh": 1.2,
         "lenis": 0,
-        "tbtEstimate": 152,
-        "longestTask": 202,
+        "tbtEstimate": 165,
+        "longestTask": 215,
         "layoutBetween": 0,
         "layoutBetweenMax": 0
       }

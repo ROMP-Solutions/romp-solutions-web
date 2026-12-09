@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T23:53:46.392Z",
+  "date": "2026-12-09T22:02:24.213Z",
   "delayMs": 3000,
   "label": "",
   "runs": {
@@ -9,7 +9,7 @@
       "slowShifts": [
         {
           "v": 0.0017,
-          "t": 3112,
+          "t": 3149,
           "src": [
             "P.hero-lead",
             "NAV.site-header-nav"
@@ -17,7 +17,7 @@
         },
         {
           "v": 0.0011,
-          "t": 3032,
+          "t": 3038,
           "src": [
             "#text",
             "#text"
@@ -25,11 +25,11 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 146,
-        "slow": 3118
+        "reference": 196,
+        "slow": 3159
       },
       "fontRequestsDelayed": 4,
-      "triggers": 2,
+      "triggers": 3,
       "startsBeforeVsAfterFontsMaxPx": 0,
       "afterFontsSlowVsReferenceMaxPx": 0,
       "errors": []
@@ -40,14 +40,14 @@
       "slowShifts": [
         {
           "v": 0.0027,
-          "t": 3038,
+          "t": 3036,
           "src": [
             "#text"
           ]
         },
         {
           "v": 0.0013,
-          "t": 3102,
+          "t": 3134,
           "src": [
             "#text",
             "DIV.site-header-cta"
@@ -55,22 +55,22 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 113,
-        "slow": 3107
+        "reference": 153,
+        "slow": 3144
       },
       "fontRequestsDelayed": 4,
-      "triggers": 2,
+      "triggers": 3,
       "startsBeforeVsAfterFontsMaxPx": 0,
       "afterFontsSlowVsReferenceMaxPx": 0,
       "errors": []
     },
     "en/ desktop": {
-      "clsLoadReference": 0.0054,
+      "clsLoadReference": 0.0015,
       "clsLoadSlowFont": 0.0029,
       "slowShifts": [
         {
           "v": 0.0015,
-          "t": 3106,
+          "t": 3144,
           "src": [
             "P.hero-lead",
             "NAV.site-header-nav"
@@ -78,7 +78,7 @@
         },
         {
           "v": 0.0014,
-          "t": 3042,
+          "t": 3044,
           "src": [
             "#text",
             "#text"
@@ -86,11 +86,11 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 112,
-        "slow": 3128
+        "reference": 164,
+        "slow": 3179
       },
       "fontRequestsDelayed": 4,
-      "triggers": 2,
+      "triggers": 3,
       "startsBeforeVsAfterFontsMaxPx": 0,
       "afterFontsSlowVsReferenceMaxPx": 0,
       "errors": []
@@ -101,7 +101,7 @@
       "slowShifts": [
         {
           "v": 0.0539,
-          "t": 3059,
+          "t": 3044,
           "src": [
             "#text",
             "#text"
@@ -109,11 +109,11 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 124,
-        "slow": 3222
+        "reference": 145,
+        "slow": 3147
       },
       "fontRequestsDelayed": 4,
-      "triggers": 2,
+      "triggers": 3,
       "startsBeforeVsAfterFontsMaxPx": 0,
       "afterFontsSlowVsReferenceMaxPx": 0,
       "errors": []

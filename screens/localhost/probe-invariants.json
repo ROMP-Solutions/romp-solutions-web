@@ -1,18 +1,18 @@
 {
-  "date": "2026-11-29T23:54:11.732Z",
+  "date": "2026-12-09T22:02:50.764Z",
   "base": "http://localhost:4400",
   "pages": {
     "/ desktop": {
       "checks": [
         {
-          "what": "pokrytí okna v 28 krocích",
+          "what": "pokrytí okna v 30 krocích",
           "ok": true,
-          "detail": "min 34.4 % (9.0 obr.), varování 11"
+          "detail": "min 38.3 % (4.0 obr.), varování 10"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
           "ok": true,
-          "detail": "3 karet"
+          "detail": "4 karet"
         }
       ],
       "sections": [
@@ -37,7 +37,7 @@
         {
           "y": 1350,
           "at": "1.5 obr.",
-          "pct": 55.5
+          "pct": 57.4
         },
         {
           "y": 1800,
@@ -52,112 +52,122 @@
         {
           "y": 2700,
           "at": "3.0 obr.",
-          "pct": 40.2
+          "pct": 42.1
         },
         {
           "y": 3150,
           "at": "3.5 obr.",
-          "pct": 48.3
-        },
-        {
-          "y": 3299,
-          "at": "stack-on #stack poslední obrazovka",
-          "pct": 59.3
+          "pct": 52.2
         },
         {
           "y": 3600,
           "at": "4.0 obr.",
-          "pct": 40.2
+          "pct": 38.3
         },
         {
-          "y": 3749,
-          "at": "stack-on #stack ½ obr. po konci",
-          "pct": 48.3
+          "y": 3877,
+          "at": "stack-on #stack poslední obrazovka",
+          "pct": 61.2
         },
         {
           "y": 4050,
           "at": "4.5 obr.",
+          "pct": 61.2
+        },
+        {
+          "y": 4327,
+          "at": "stack-on #stack ½ obr. po konci",
           "pct": 48.3
         },
         {
           "y": 4500,
           "at": "5.0 obr.",
-          "pct": 80.4
+          "pct": 44.5
         },
         {
           "y": 4950,
           "at": "5.5 obr.",
-          "pct": 54.1
+          "pct": 76.6
         },
         {
           "y": 5400,
           "at": "6.0 obr.",
-          "pct": 57.9
+          "pct": 57.4
         },
         {
           "y": 5850,
           "at": "6.5 obr.",
-          "pct": 86.1
+          "pct": 48.3
         },
         {
           "y": 6300,
           "at": "7.0 obr.",
-          "pct": 88
+          "pct": 86.6
         },
         {
           "y": 6750,
           "at": "7.5 obr.",
-          "pct": 78.9
+          "pct": 92.3
         },
         {
           "y": 7200,
           "at": "8.0 obr.",
-          "pct": 56
+          "pct": 72.7
         },
         {
           "y": 7650,
           "at": "8.5 obr.",
-          "pct": 40.2
+          "pct": 55.5
         },
         {
           "y": 8100,
           "at": "9.0 obr.",
-          "pct": 34.4
+          "pct": 55.5
         },
         {
           "y": 8550,
           "at": "9.5 obr.",
-          "pct": 70.8
+          "pct": 50.2
         },
         {
           "y": 9000,
           "at": "10.0 obr.",
-          "pct": 61.2
+          "pct": 54.1
         },
         {
           "y": 9450,
           "at": "10.5 obr.",
-          "pct": 52.2
+          "pct": 70.8
         },
         {
           "y": 9900,
           "at": "11.0 obr.",
-          "pct": 59.8
+          "pct": 56
         },
         {
           "y": 10350,
           "at": "11.5 obr.",
-          "pct": 67.5
+          "pct": 55.5
         },
         {
           "y": 10800,
           "at": "12.0 obr.",
-          "pct": 70.8
+          "pct": 65.6
         },
         {
-          "y": 11053,
-          "at": "12.3 obr.",
-          "pct": 55.5
+          "y": 11250,
+          "at": "12.5 obr.",
+          "pct": 80.4
+        },
+        {
+          "y": 11700,
+          "at": "13.0 obr.",
+          "pct": 61.7
+        },
+        {
+          "y": 11996,
+          "at": "13.3 obr.",
+          "pct": 49.8
         }
       ],
       "warnings": [
@@ -165,27 +175,26 @@
         "1.0 obr. (y 900): 45.9 % (probe-invariants-_-desktop-900.jpg)",
         "2.0 obr. (y 1800): 49.8 % (probe-invariants-_-desktop-1800.jpg)",
         "2.5 obr. (y 2250): 40.7 % (probe-invariants-_-desktop-2250.jpg)",
-        "3.0 obr. (y 2700): 40.2 % (probe-invariants-_-desktop-2700.jpg)",
-        "3.5 obr. (y 3150): 48.3 % (probe-invariants-_-desktop-3150.jpg)",
-        "4.0 obr. (y 3600): 40.2 % (probe-invariants-_-desktop-3600.jpg)",
-        "stack-on #stack ½ obr. po konci (y 3749): 48.3 % (probe-invariants-_-desktop-3749.jpg)",
-        "4.5 obr. (y 4050): 48.3 % (probe-invariants-_-desktop-4050.jpg)",
-        "8.5 obr. (y 7650): 40.2 % (probe-invariants-_-desktop-7650.jpg)",
-        "9.0 obr. (y 8100): 34.4 % (probe-invariants-_-desktop-8100.jpg)"
+        "3.0 obr. (y 2700): 42.1 % (probe-invariants-_-desktop-2700.jpg)",
+        "4.0 obr. (y 3600): 38.3 % (probe-invariants-_-desktop-3600.jpg)",
+        "stack-on #stack ½ obr. po konci (y 4327): 48.3 % (probe-invariants-_-desktop-4327.jpg)",
+        "5.0 obr. (y 4500): 44.5 % (probe-invariants-_-desktop-4500.jpg)",
+        "6.5 obr. (y 5850): 48.3 % (probe-invariants-_-desktop-5850.jpg)",
+        "13.3 obr. (y 11996): 49.8 % (probe-invariants-_-desktop-11996.jpg)"
       ],
       "errors": []
     },
     "/ mobil": {
       "checks": [
         {
-          "what": "pokrytí okna v 31 krocích",
+          "what": "pokrytí okna v 34 krocích",
           "ok": true,
-          "detail": "min 59 % (8.5 obr.), varování 0"
+          "detail": "min 59.5 % (9.0 obr.), varování 0"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
           "ok": true,
-          "detail": "3 karet"
+          "detail": "4 karet"
         }
       ],
       "sections": [
@@ -210,47 +219,47 @@
         {
           "y": 1266,
           "at": "1.5 obr.",
-          "pct": 86.2
+          "pct": 77.9
         },
         {
           "y": 1688,
           "at": "2.0 obr.",
-          "pct": 83.6
-        },
-        {
-          "y": 2049,
-          "at": "stack-on #stack poslední obrazovka",
-          "pct": 82.1
+          "pct": 85.6
         },
         {
           "y": 2110,
           "at": "2.5 obr.",
-          "pct": 80
+          "pct": 77.4
         },
         {
-          "y": 2471,
-          "at": "stack-on #stack ½ obr. po konci",
-          "pct": 69.7
+          "y": 2526,
+          "at": "stack-on #stack poslední obrazovka",
+          "pct": 86.2
         },
         {
           "y": 2532,
           "at": "3.0 obr.",
-          "pct": 69.2
+          "pct": 86.2
+        },
+        {
+          "y": 2948,
+          "at": "stack-on #stack ½ obr. po konci",
+          "pct": 69.7
         },
         {
           "y": 2954,
           "at": "3.5 obr.",
-          "pct": 77.4
+          "pct": 73.3
         },
         {
           "y": 3376,
           "at": "4.0 obr.",
-          "pct": 86.2
+          "pct": 75.4
         },
         {
           "y": 3798,
           "at": "4.5 obr.",
-          "pct": 69.2
+          "pct": 77.4
         },
         {
           "y": 4220,
@@ -260,92 +269,107 @@
         {
           "y": 4642,
           "at": "5.5 obr.",
-          "pct": 95.9
+          "pct": 71.8
         },
         {
           "y": 5064,
           "at": "6.0 obr.",
-          "pct": 93.8
+          "pct": 87.7
         },
         {
           "y": 5486,
           "at": "6.5 obr.",
-          "pct": 93.8
+          "pct": 91.8
         },
         {
           "y": 5908,
           "at": "7.0 obr.",
-          "pct": 79.5
+          "pct": 94.4
         },
         {
           "y": 6330,
           "at": "7.5 obr.",
-          "pct": 87.7
+          "pct": 81.5
         },
         {
           "y": 6752,
           "at": "8.0 obr.",
-          "pct": 71.8
+          "pct": 75.4
         },
         {
           "y": 7174,
           "at": "8.5 obr.",
-          "pct": 59
+          "pct": 73.3
         },
         {
           "y": 7596,
           "at": "9.0 obr.",
-          "pct": 75.9
+          "pct": 59.5
         },
         {
           "y": 8018,
           "at": "9.5 obr.",
-          "pct": 73.8
+          "pct": 71.3
         },
         {
           "y": 8440,
           "at": "10.0 obr.",
-          "pct": 75.4
+          "pct": 77.4
         },
         {
           "y": 8862,
           "at": "10.5 obr.",
-          "pct": 93.8
+          "pct": 73.3
         },
         {
           "y": 9284,
           "at": "11.0 obr.",
-          "pct": 100
+          "pct": 83.6
         },
         {
           "y": 9706,
           "at": "11.5 obr.",
-          "pct": 85.6
+          "pct": 100
         },
         {
           "y": 10128,
           "at": "12.0 obr.",
-          "pct": 77.9
+          "pct": 88.2
         },
         {
           "y": 10550,
           "at": "12.5 obr.",
-          "pct": 73.3
+          "pct": 85.6
         },
         {
           "y": 10972,
           "at": "13.0 obr.",
-          "pct": 81.5
+          "pct": 71.3
         },
         {
           "y": 11394,
           "at": "13.5 obr.",
-          "pct": 81.5
+          "pct": 77.4
         },
         {
-          "y": 11623,
-          "at": "13.8 obr.",
+          "y": 11816,
+          "at": "14.0 obr.",
+          "pct": 95.9
+        },
+        {
+          "y": 12238,
+          "at": "14.5 obr.",
+          "pct": 84.1
+        },
+        {
+          "y": 12660,
+          "at": "15.0 obr.",
           "pct": 73.8
+        },
+        {
+          "y": 12685,
+          "at": "15.0 obr.",
+          "pct": 67.7
         }
       ],
       "warnings": [],
@@ -354,14 +378,14 @@
     "/en/ desktop": {
       "checks": [
         {
-          "what": "pokrytí okna v 28 krocích",
+          "what": "pokrytí okna v 31 krocích",
           "ok": true,
-          "detail": "min 38.8 % (6.0 obr.), varování 9"
+          "detail": "min 38.3 % (4.0 obr.), varování 9"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
           "ok": true,
-          "detail": "3 karet"
+          "detail": "4 karet"
         }
       ],
       "sections": [
@@ -391,12 +415,12 @@
         {
           "y": 1800,
           "at": "2.0 obr.",
-          "pct": 51.7
+          "pct": 47.8
         },
         {
           "y": 2250,
           "at": "2.5 obr.",
-          "pct": 42.6
+          "pct": 40.7
         },
         {
           "y": 2700,
@@ -406,133 +430,148 @@
         {
           "y": 3150,
           "at": "3.5 obr.",
-          "pct": 50.2
-        },
-        {
-          "y": 3333,
-          "at": "stack-on #stack poslední obrazovka",
-          "pct": 57.4
+          "pct": 52.2
         },
         {
           "y": 3600,
           "at": "4.0 obr.",
-          "pct": 48.3
+          "pct": 38.3
         },
         {
-          "y": 3783,
-          "at": "stack-on #stack ½ obr. po konci",
-          "pct": 49.8
+          "y": 3937,
+          "at": "stack-on #stack poslední obrazovka",
+          "pct": 63.2
         },
         {
           "y": 4050,
           "at": "4.5 obr.",
-          "pct": 44.5
+          "pct": 61.2
+        },
+        {
+          "y": 4387,
+          "at": "stack-on #stack ½ obr. po konci",
+          "pct": 51.7
         },
         {
           "y": 4500,
           "at": "5.0 obr.",
-          "pct": 82.8
+          "pct": 52.2
         },
         {
           "y": 4950,
           "at": "5.5 obr.",
-          "pct": 56
+          "pct": 70.8
         },
         {
           "y": 5400,
           "at": "6.0 obr.",
-          "pct": 38.8
+          "pct": 61.2
         },
         {
           "y": 5850,
           "at": "6.5 obr.",
-          "pct": 88.5
+          "pct": 42.1
         },
         {
           "y": 6300,
           "at": "7.0 obr.",
-          "pct": 92.3
+          "pct": 77
         },
         {
           "y": 6750,
           "at": "7.5 obr.",
-          "pct": 74.6
+          "pct": 92.3
         },
         {
           "y": 7200,
           "at": "8.0 obr.",
-          "pct": 55.5
+          "pct": 88.5
         },
         {
           "y": 7650,
           "at": "8.5 obr.",
-          "pct": 51.7
+          "pct": 65.1
         },
         {
           "y": 8100,
           "at": "9.0 obr.",
-          "pct": 48.3
+          "pct": 50.2
         },
         {
           "y": 8550,
           "at": "9.5 obr.",
-          "pct": 54.1
+          "pct": 40.7
         },
         {
           "y": 9000,
           "at": "10.0 obr.",
-          "pct": 68.9
+          "pct": 40.7
         },
         {
           "y": 9450,
           "at": "10.5 obr.",
-          "pct": 54.1
+          "pct": 76.6
         },
         {
           "y": 9900,
           "at": "11.0 obr.",
-          "pct": 55.5
+          "pct": 57.9
         },
         {
           "y": 10350,
           "at": "11.5 obr.",
-          "pct": 61.7
+          "pct": 51.7
         },
         {
           "y": 10800,
           "at": "12.0 obr.",
-          "pct": 75.1
+          "pct": 63.2
         },
         {
-          "y": 11220,
+          "y": 11250,
           "at": "12.5 obr.",
-          "pct": 55.5
+          "pct": 67.5
+        },
+        {
+          "y": 11700,
+          "at": "13.0 obr.",
+          "pct": 76.6
+        },
+        {
+          "y": 12150,
+          "at": "13.5 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 12190,
+          "at": "13.5 obr.",
+          "pct": 51.7
         }
       ],
       "warnings": [
         "0.0 obr. (y 0): 47.8 % (probe-invariants-_en_-desktop-0.jpg)",
         "1.0 obr. (y 900): 49.8 % (probe-invariants-_en_-desktop-900.jpg)",
-        "2.5 obr. (y 2250): 42.6 % (probe-invariants-_en_-desktop-2250.jpg)",
+        "2.0 obr. (y 1800): 47.8 % (probe-invariants-_en_-desktop-1800.jpg)",
+        "2.5 obr. (y 2250): 40.7 % (probe-invariants-_en_-desktop-2250.jpg)",
         "3.0 obr. (y 2700): 42.1 % (probe-invariants-_en_-desktop-2700.jpg)",
-        "4.0 obr. (y 3600): 48.3 % (probe-invariants-_en_-desktop-3600.jpg)",
-        "stack-on #stack ½ obr. po konci (y 3783): 49.8 % (probe-invariants-_en_-desktop-3783.jpg)",
-        "4.5 obr. (y 4050): 44.5 % (probe-invariants-_en_-desktop-4050.jpg)",
-        "6.0 obr. (y 5400): 38.8 % (probe-invariants-_en_-desktop-5400.jpg)",
-        "9.0 obr. (y 8100): 48.3 % (probe-invariants-_en_-desktop-8100.jpg)"
+        "4.0 obr. (y 3600): 38.3 % (probe-invariants-_en_-desktop-3600.jpg)",
+        "6.5 obr. (y 5850): 42.1 % (probe-invariants-_en_-desktop-5850.jpg)",
+        "9.5 obr. (y 8550): 40.7 % (probe-invariants-_en_-desktop-8550.jpg)",
+        "10.0 obr. (y 9000): 40.7 % (probe-invariants-_en_-desktop-9000.jpg)"
       ],
       "errors": []
     },
     "/en/ mobil": {
       "checks": [
         {
-          "what": "pokrytí okna v 31 krocích",
+          "what": "pokrytí okna v 34 krocích",
           "ok": true,
-          "detail": "min 61.5 % (8.5 obr.), varování 0"
+          "detail": "min 65.1 % (5.0 obr.), varování 0"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
           "ok": true,
-          "detail": "3 karet"
+          "detail": "4 karet"
         }
       ],
       "sections": [
@@ -565,54 +604,54 @@
           "pct": 87.7
         },
         {
-          "y": 2087,
-          "at": "stack-on #stack poslední obrazovka",
-          "pct": 82.1
-        },
-        {
           "y": 2110,
           "at": "2.5 obr.",
-          "pct": 80
-        },
-        {
-          "y": 2509,
-          "at": "stack-on #stack ½ obr. po konci",
-          "pct": 69.2
+          "pct": 73.8
         },
         {
           "y": 2532,
           "at": "3.0 obr.",
-          "pct": 65.1
+          "pct": 87.7
+        },
+        {
+          "y": 2563,
+          "at": "stack-on #stack poslední obrazovka",
+          "pct": 86.2
         },
         {
           "y": 2954,
           "at": "3.5 obr.",
-          "pct": 75.9
+          "pct": 73.8
+        },
+        {
+          "y": 2985,
+          "at": "stack-on #stack ½ obr. po konci",
+          "pct": 69.2
         },
         {
           "y": 3376,
           "at": "4.0 obr.",
-          "pct": 77.4
+          "pct": 71.3
         },
         {
           "y": 3798,
           "at": "4.5 obr.",
-          "pct": 69.2
+          "pct": 85.6
         },
         {
           "y": 4220,
           "at": "5.0 obr.",
-          "pct": 73.3
+          "pct": 65.1
         },
         {
           "y": 4642,
           "at": "5.5 obr.",
-          "pct": 89.7
+          "pct": 71.3
         },
         {
           "y": 5064,
           "at": "6.0 obr.",
-          "pct": 91.8
+          "pct": 87.7
         },
         {
           "y": 5486,
@@ -622,76 +661,91 @@
         {
           "y": 5908,
           "at": "7.0 obr.",
-          "pct": 80
+          "pct": 91.8
         },
         {
           "y": 6330,
           "at": "7.5 obr.",
-          "pct": 81.5
+          "pct": 87.7
         },
         {
           "y": 6752,
           "at": "8.0 obr.",
-          "pct": 73.3
+          "pct": 81.5
         },
         {
           "y": 7174,
           "at": "8.5 obr.",
-          "pct": 61.5
+          "pct": 73.3
         },
         {
           "y": 7596,
           "at": "9.0 obr.",
-          "pct": 71.3
+          "pct": 67.2
         },
         {
           "y": 8018,
           "at": "9.5 obr.",
-          "pct": 77.4
+          "pct": 75.4
         },
         {
           "y": 8440,
           "at": "10.0 obr.",
-          "pct": 67.2
+          "pct": 77.4
         },
         {
           "y": 8862,
           "at": "10.5 obr.",
-          "pct": 81.5
+          "pct": 69.7
         },
         {
           "y": 9284,
           "at": "11.0 obr.",
-          "pct": 100
+          "pct": 75.4
         },
         {
           "y": 9706,
           "at": "11.5 obr.",
-          "pct": 96.4
+          "pct": 100
         },
         {
           "y": 10128,
           "at": "12.0 obr.",
-          "pct": 85.6
+          "pct": 100
         },
         {
           "y": 10550,
           "at": "12.5 obr.",
-          "pct": 71.3
+          "pct": 85.6
         },
         {
           "y": 10972,
           "at": "13.0 obr.",
-          "pct": 69.2
+          "pct": 67.7
         },
         {
           "y": 11394,
           "at": "13.5 obr.",
+          "pct": 73.3
+        },
+        {
+          "y": 11816,
+          "at": "14.0 obr.",
+          "pct": 89.7
+        },
+        {
+          "y": 12238,
+          "at": "14.5 obr.",
           "pct": 93.8
         },
         {
-          "y": 11796,
-          "at": "14.0 obr.",
+          "y": 12660,
+          "at": "15.0 obr.",
+          "pct": 75.4
+        },
+        {
+          "y": 12941,
+          "at": "15.3 obr.",
           "pct": 73.8
         }
       ],

@@ -7,13 +7,15 @@
 //   Lighthouse mobil s GPU (medián gpuRuns): Perf ≥ 90, A11y / BP ≥ 95, SEO ≥ 95 (jen seo: true); TBT ≤ rozpočet
 //   (tbtBudget, výchozí 150 ms); Perf bez GPU ≥ nogpuPerfMin (je-li zadané); LCP prvek (výpis)
 //   chyby konzole 0 ve všech režimech; CLS při scrollu ≤ 0,1 v každém změřeném režimu; bez JS nic skrytého
-// Navíc typ web: rozpočet scrollu (GSAP piny ≤ 2, piny + sticky scény ≤ 10 obrazovek na desktopu, délka stránky),
+// Navíc typ web: rozpočet scrollu (GSAP piny ≤ 2, řízený scroll = sjednocení intervalů držení pinů a sticky prvků
+//   ≤ 10 obrazovek na desktopu, tools/scroll-budget.mjs; délka stránky),
 //   váha po celém scrollu na mobilu podle version (efektivni ≤ 2 MB, plna ≤ 6 MB), preloader 18e (probe-preloader).
 // Fixture tyto rozpočty nemají. Probe: exit 0 = OK. Výsledek: screens/<host>/gate.md a gate.json.
 // Sitemap a robots.txt (po buildu, všechny stránky): stránka s meta robots noindex v dist/ není v sitemap-*.xml,
 //   ostatní stránky z configu v ní jsou; dist/robots.txt má řádek Sitemap: … sitemap-index.xml.
 import { spawn, spawnSync } from 'node:child_process';
 import { serveDist } from './static-server.mjs';
+import { controlledScreens } from './scroll-budget.mjs';
 import { readFileSync, writeFileSync, existsSync, rmSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -152,12 +154,12 @@ for (const p of config.pages) {
   const d = m.runs[dk]?.afterScroll, mobKB = m.runs[mk]?.transferKB?.afterScroll;
   let budgetCell = '–', weightCell = mobKB != null ? `${mobKB} KB` : '–', preCell = '–';
   if (p.type === 'web') {
-    const ctrl = d ? +(d.pinScreens + (d.sticky ?? []).reduce((a, s) => a + s.screens, 0)).toFixed(1) : null;
+    const ctrl = d ? +controlledScreens(d).toFixed(1) : null; // sjednocení: stoh karet se sdíleným rodičem = 1 interval
     budgetCell = d ? `piny ${d.pinCount}/2, řízený ${ctrl}/10 obr., délka ${d.screens} obr.` : 'neměřeno';
     if (!d) fails.push('rozpočet scrollu neměřen (chybí desktop)');
     else {
       if (d.pinCount > 2) fails.push(`rozpočet scrollu: ${d.pinCount} GSAP piny > 2`);
-      if (ctrl > 10) fails.push(`rozpočet scrollu: řízený scroll ${ctrl} obrazovek > 10 (piny ${d.pinScreens} + sticky scény)`);
+      if (ctrl > 10) fails.push(`rozpočet scrollu: řízený scroll ${ctrl} obrazovek > 10 (sjednoceně piny + sticky; po sekcích: ${(d.sticky?.sections ?? []).map((s) => `${s.section} ${s.screens}`).join(', ')})`);
     }
     const lim = LIMIT_KB[p.version ?? 'efektivni'];
     weightCell = `${mobKB ?? '?'} / ${lim} KB (${p.version ?? 'efektivni'})`;

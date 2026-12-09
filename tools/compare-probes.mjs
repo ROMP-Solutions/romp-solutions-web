@@ -5,6 +5,7 @@
 // Lighthouse a časová osa načítání se vypíšou, ale do shody se nepočítají (kolísají mezi běhy).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { describeBudget } from './scroll-budget.mjs';
 
 const [cmd, a, b, hostArg] = process.argv.slice(2);
 const host = (cmd === 'snapshot' ? b : hostArg) || 'localhost';
@@ -59,7 +60,7 @@ function collect() {
   if (m) {
     for (const [k, r] of Object.entries(m.runs)) {
       E(`analyze ${k}: obrazovky / piny / chyby`, `${r.afterScroll?.screens} / ${r.afterScroll?.pinCount} / ${r.errors?.length}`);
-      E(`analyze ${k}: sticky`, (r.afterScroll?.sticky ?? []).map((x) => `${x.cls}@${x.startPct}:${x.screens}`).join(', '));
+      E(`analyze ${k}: řízený scroll / sticky`, describeBudget(r.afterScroll?.sticky));
       I(`analyze ${k}: přenos KB`, r.transferKB?.afterScroll);
       I(`analyze ${k}: CLS při scrollu`, r.cls?.scroll?.sum ?? null);
       if (r.visibility) E(`analyze ${k}: bez JS kontrolováno / skryto`, `${r.visibility.checked} / ${r.visibility.hidden.length}`);

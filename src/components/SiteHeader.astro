@@ -3,14 +3,17 @@
  * Hlavička webu (ŠABLONA: patří webu, npm run starter:update na ni nesahá). Starter: fixed vpravo nahoře, bez vlivu
  * na layout; výška + 8 px = token --header-h (tokens.css), podle něj sticky efekty a hero drží horní bezpečnou zónu
  * a Lenis posouvá kotvy. Sloty: logo, nav (navigace), cta (jedno CTA webu, trvale i na mobilu; tam patří
- * i LangSwitch). Přepínač klidného režimu = komponenta knihovny CalmToggle. Styly v site.css.
+ * i LangSwitch). Přepínač „Bez animací“ (klidný režim, komponenta knihovny CalmToggle) jen s <Base calm>; výchozí
+ * bez něj. Styly v site.css.
  */
 import CalmToggle from './CalmToggle.astro';
 interface Props {
-  /** text tlačítka klidného režimu */
+  /** přepínač „Bez animací“ (Base předá prop calm) */
+  calm?: boolean;
+  /** text tlačítka */
   calmLabel?: string;
 }
-const { calmLabel } = Astro.props;
+const { calm = false, calmLabel } = Astro.props;
 // Base.astro sloty přeposílá vždy → obal (a landmark nav) jen když slot něco vyrenderuje
 const logo = Astro.slots.has('logo') ? (await Astro.slots.render('logo')).trim() : '';
 const nav = Astro.slots.has('nav') ? (await Astro.slots.render('nav')).trim() : '';
@@ -19,5 +22,5 @@ const nav = Astro.slots.has('nav') ? (await Astro.slots.render('nav')).trim() : 
   {logo && <div class="site-header-logo" set:html={logo} />}
   {nav && <nav class="site-header-nav" aria-label="Hlavní navigace" set:html={nav} />}
   <div class="site-header-cta"><slot name="cta" /></div>
-  <CalmToggle label={calmLabel} />
+  {calm && <CalmToggle label={calmLabel} />}
 </header>

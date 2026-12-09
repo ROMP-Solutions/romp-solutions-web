@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { STICKY_INTERVALS, summarizeBudget } from './scroll-budget.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -179,6 +180,13 @@ const CLS_READ = () => {
   return { sum: +st.sum.toFixed(4), maxWindow: +max.toFixed(4), shifts: st.n, top: [...st.entries].sort((a, b) => b.v - a.v).slice(0, 5).map((e) => ({ v: +e.v.toFixed(4), t: Math.round(e.t), src: e.src })) };
 };
 
+// MEASURE + rozpočet scrollu (sticky = sjednocené intervaly držení sticky prvků a pinů, tools/scroll-budget.mjs)
+const measure = async (page) => {
+  const m = await page.evaluate(MEASURE).catch((e) => ({ error: String(e).slice(0, 200) }));
+  if (!m.error) m.sticky = summarizeBudget(await page.evaluate(STICKY_INTERVALS).catch((e) => ({ error: String(e).slice(0, 200) })));
+  return m;
+};
+
 const MEASURE = () => {
   const vh = innerHeight, vw = innerWidth;
   const inner = document.querySelector('[data-analyze-scroller]');
@@ -192,16 +200,6 @@ const MEASURE = () => {
     const len = (s.offsetHeight - (child ? child.offsetHeight : 0)) / vh;
     return { startPct: +(100 * top / max).toFixed(1), screens: +len.toFixed(2), id: child?.id || child?.className?.toString().slice(0, 40) || '' };
   });
-  const sticky = [];
-  let n = 0;
-  for (const el of document.querySelectorAll('body *')) {
-    if (++n > 8000) break;
-    const cs = getComputedStyle(el);
-    if (cs.position === 'sticky' && el.parentElement) {
-      const ph = el.parentElement.offsetHeight;
-      if (ph > vh * 1.5) sticky.push({ startPct: +(100 * (el.parentElement.getBoundingClientRect().top + sy) / max).toFixed(1), screens: +((ph - el.offsetHeight) / vh).toFixed(2), cls: el.className?.toString().slice(0, 40) });
-    }
-  }
   const gen = document.querySelector('meta[name="generator"]')?.content || '';
   const attrScan = [...document.querySelectorAll('*')].slice(0, 400);
   const framework = [
@@ -221,7 +219,6 @@ const MEASURE = () => {
   return {
     vw, vh, scrollHeight: H, screens: +(H / vh).toFixed(2), innerScroller: !!inner,
     pins, pinCount: pins.length, pinScreens: +pins.reduce((a, p) => a + p.screens, 0).toFixed(2),
-    sticky: sticky.slice(0, 12),
     gsapVersion: window.gsap?.version || null,
     smoothWrapper: !!document.querySelector('#smooth-wrapper,#smooth-content'),
     lenis: html.classList.contains('lenis') || !!window.lenis,
@@ -479,7 +476,7 @@ async function run(browser, mode) {
   const visibility = NOJS ? await page.evaluate(VISIBILITY).catch((e) => ({ error: String(e).slice(0, 200) })) : undefined;
   if (!NOJS) await page.evaluate(CLS_START).catch(() => false);
 
-  const m0 = await page.evaluate(MEASURE).catch((e) => ({ error: String(e).slice(0, 200) }));
+  const m0 = await measure(page);
   const sub = join(RAW, host, key);
   rmSync(sub, { recursive: true, force: true }); // starý snímek nesmí zastoupit nepovedený nový
   mkdirSync(sub, { recursive: true });
@@ -515,7 +512,7 @@ async function run(browser, mode) {
       }
     }
   }
-  const m1 = await page.evaluate(MEASURE).catch((e) => ({ error: String(e).slice(0, 200) }));
+  const m1 = await measure(page);
   const clsScroll = NOJS ? null : await page.evaluate(CLS_READ).catch(() => null);
   await context.close();
 

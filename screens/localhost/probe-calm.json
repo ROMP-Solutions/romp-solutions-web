@@ -1,20 +1,20 @@
 {
-  "date": "2026-11-29T23:52:38.223Z",
+  "date": "2026-12-09T22:01:13.367Z",
   "pages": {
     "/ desktop": {
       "start": {
-        "triggers": 2,
+        "triggers": 3,
         "pinSpacers": 0,
-        "height": 11953,
-        "screens": 13.28
+        "height": 12896,
+        "screens": 14.33
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10255,
-            "screens": 11.39,
+            "height": 10968,
+            "screens": 12.19,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -22,10 +22,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 11953,
-            "screens": 13.28,
+            "height": 12896,
+            "screens": 14.33,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -38,8 +38,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10255,
-            "screens": 11.39,
+            "height": 10968,
+            "screens": 12.19,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -47,10 +47,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 11953,
-            "screens": 13.28,
+            "height": 12896,
+            "screens": 14.33,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -63,8 +63,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10255,
-            "screens": 11.39,
+            "height": 10968,
+            "screens": 12.19,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -72,10 +72,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 11953,
-            "screens": 13.28,
+            "height": 12896,
+            "screens": 14.33,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -94,18 +94,18 @@
     },
     "/ mobile": {
       "start": {
-        "triggers": 2,
+        "triggers": 3,
         "pinSpacers": 0,
-        "height": 12467,
-        "screens": 14.77
+        "height": 13529,
+        "screens": 16.03
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12329,
-            "screens": 14.61,
+            "height": 13307,
+            "screens": 15.77,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -113,10 +113,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12467,
-            "screens": 14.77,
+            "height": 13529,
+            "screens": 16.03,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -129,8 +129,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12329,
-            "screens": 14.61,
+            "height": 13307,
+            "screens": 15.77,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -138,10 +138,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12467,
-            "screens": 14.77,
+            "height": 13529,
+            "screens": 16.03,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -154,8 +154,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12329,
-            "screens": 14.61,
+            "height": 13307,
+            "screens": 15.77,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -163,10 +163,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12467,
-            "screens": 14.77,
+            "height": 13529,
+            "screens": 16.03,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -185,18 +185,18 @@
     },
     "/en/ desktop": {
       "start": {
-        "triggers": 2,
+        "triggers": 3,
         "pinSpacers": 0,
-        "height": 12120,
-        "screens": 13.47
+        "height": 13090,
+        "screens": 14.54
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10482,
-            "screens": 11.65,
+            "height": 11162,
+            "screens": 12.4,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -204,10 +204,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12120,
-            "screens": 13.47,
+            "height": 13090,
+            "screens": 14.54,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -220,8 +220,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10482,
-            "screens": 11.65,
+            "height": 11162,
+            "screens": 12.4,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -229,10 +229,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12120,
-            "screens": 13.47,
+            "height": 13090,
+            "screens": 14.54,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -245,8 +245,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 10482,
-            "screens": 11.65,
+            "height": 11162,
+            "screens": 12.4,
             "section": "ukazka",
             "drift": 0,
             "calm": true,
@@ -254,10 +254,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12120,
-            "screens": 13.47,
+            "height": 13090,
+            "screens": 14.54,
             "section": "ukazka",
             "drift": 0,
             "calm": false,
@@ -276,18 +276,18 @@
     },
     "/en/ mobile": {
       "start": {
-        "triggers": 2,
+        "triggers": 3,
         "pinSpacers": 0,
-        "height": 12640,
-        "screens": 14.98
+        "height": 13785,
+        "screens": 16.33
       },
       "cycles": [
         {
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12528,
-            "screens": 14.84,
+            "height": 13615,
+            "screens": 16.13,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -295,10 +295,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12640,
-            "screens": 14.98,
+            "height": 13785,
+            "screens": 16.33,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -311,8 +311,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12528,
-            "screens": 14.84,
+            "height": 13615,
+            "screens": 16.13,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -320,10 +320,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12640,
-            "screens": 14.98,
+            "height": 13785,
+            "screens": 16.33,
             "section": "projekty",
             "drift": 0,
             "calm": false,
@@ -336,8 +336,8 @@
           "on": {
             "triggers": 0,
             "pinSpacers": 0,
-            "height": 12528,
-            "screens": 14.84,
+            "height": 13615,
+            "screens": 16.13,
             "section": "projekty",
             "drift": 0,
             "calm": true,
@@ -345,10 +345,10 @@
             "motionClass": false
           },
           "off": {
-            "triggers": 2,
+            "triggers": 3,
             "pinSpacers": 0,
-            "height": 12640,
-            "screens": 14.98,
+            "height": 13785,
+            "screens": 16.33,
             "section": "projekty",
             "drift": 0,
             "calm": false,

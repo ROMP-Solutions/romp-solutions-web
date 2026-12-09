@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Fixture pro tools/test-scroll-budget.mjs (okno 1280×800). Pevné px, žádné JS:
+     #stack3  ol 3 × 500 px, karty sticky top 100 + 20i  → sjednoceně 1500 − 500 = 1000 px (1,25 obr.), dřív 3 × 1,25
+     #stack4  ol 4 × 500 px                              → 2000 − 500 = 1500 px (1,875 obr.), dřív 4 × 1,875
+     #scene-a 2400 px, sticky 800 px top 0                → 1600 px (2 obr.)
+     #scene-b hned za ní, 2000 px, sticky 800 px          → 1200 px (1,5 obr.), bez překryvu s A
+     #pin     .pin-spacer 1600 px s prvkem 800 px          → 800 px (1 obr.)
+     Konec stránky 1600 px, aby žádný interval neořízl konec scrollu. -->
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>scroll-budget fixture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.4 sans-serif; }
+  .flow { height: 800px; }
+  .end { height: 1600px; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  .card { position: sticky; height: 500px; margin: 0; background: #ddd; border: 1px solid #999; }
+  .card:nth-child(1) { top: 100px; } .card:nth-child(2) { top: 120px; } .card:nth-child(3) { top: 140px; } .card:nth-child(4) { top: 160px; }
+  .scene { margin: 0; padding: 0; }
+  #scene-a { height: 2400px; } #scene-b { height: 2000px; }
+  .scene-sticky { position: sticky; top: 0; height: 800px; background: #eee; }
+  .pin-spacer { height: 1600px; }
+  .pin-spacer > div { height: 800px; background: #ccc; }
+</style>
+</head>
+<body>
+  <div class="flow">úvod</div>
+  <section id="stack3"><ol>
+    <li class="card" style="position: sticky">1</li><li class="card">2</li><li class="card">3</li>
+  </ol></section>
+  <div class="flow">obsah</div>
+  <section id="stack4"><ol>
+    <li class="card">1</li><li class="card">2</li><li class="card">3</li><li class="card">4</li>
+  </ol></section>
+  <div class="flow">obsah</div>
+  <section id="scene-a" class="scene"><div class="scene-sticky">scéna A</div></section>
+  <section id="scene-b" class="scene"><div class="scene-sticky">scéna B</div></section>
+  <div class="flow">obsah</div>
+  <section id="pin"><div class="pin-spacer"><div id="pinned">pin</div></div></section>
+  <div class="end">konec</div>
+</body>
+</html>
