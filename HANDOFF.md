@@ -13,9 +13,49 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 5. texty pro zákazníky, ne pro vývojáře (štítky přínosu místo technologií, tým bez GitHubu, bez MCDM) | 42dbe63 | 21:55 | 22:30 | ~35 min (agent; 1× plná brána) | __ h |
 | 6. „had“ v pozadí (oblá trasa až přes patičku, tlumený), plynulý přechod pozadí Ukázky, přepnutí „Bez animací“ bez skoku, karta Blendscan s telefonem, bez linek mezi sekcemi a bez odkazů v Týmu | 6ba59da | 22:35 | 23:45 | ~2 h (agent; 2× plná brána – 1. NEPROŠLA na TBT hada, 6× zastavená kvůli dalším úpravám) | __ h |
 | 7. projekty v opačném pořadí (Blendscan, MADMONQ, weby od Sladovny po apecka.com) | 9f09035 | 23:05 | 23:40 | ~35 min (agent; 2× plná brána – 1. NEPROŠLA na pokrytí okna /en/ desktop 28,7 %) | __ h |
-| 8. weby (Sladovna, Pan Kravata, Kellman), pak MADMONQ a Blendscan na konci; apecka.com vyřazena | (tento) | 23:42 | 00:15 | ~35 min (agent; 1× plná brána, 1× zastavená kvůli další úpravě) | __ h |
+| 8. weby (Sladovna, Pan Kravata, Kellman), pak MADMONQ a Blendscan na konci; apecka.com vyřazena | 7d5dabb | 23:42 | 00:15 | ~35 min (agent; 1× plná brána, 1× zastavená kvůli další úpravě) | __ h |
+| 9. obsah podle nových pravidel: služba 04 „3D konfigurátory produktů“, služby 02 a 03 přejmenované, tým, typy projektu, text o osobních údajích, patička se společnou značkou, meta description (pravidla zvlášť: 312a3d1; mezi tím starter:update 6b18020) | (tento) | 2026-12-08 21:35 | 2026-12-09 23:40 | ~1 h 15 min (agent; 2× plná brána à 14 min – 1. NEPROŠLA na rozpočet scrollu = chyba měření stohu, opraveno ve starteru F6; čekání na starter mimo čas agenta) | Tonyho čas: __ h |
 
 ## Hotovo
+### 9. kolo: obsah podle pravidel „Kdo jsme“ a „Právní minimum“ (2026-12-08/09, Tony)
+Jen obsah, žádné nové efekty; layout jen tam, kde to obsah vyžadoval. Pravidla v CLAUDE.md commitnutá zvlášť (312a3d1).
+- **Soubory:** `src/data/site.ts` (CZ i EN), `src/components/Home.astro` (seznam karty jen když není prázdný, text
+  o osobních údajích pod formulářem, právní řádek v patičce), `src/styles/site.css` (`.footer-legal`, zástupné výšky `.cv`).
+- **Služby (`data-stack`, 4 karty):** nadpis „Čtyři věci…“; 01 Weby na míru + věta o interaktivním 3D (doklad: 3D logo
+  v heru; začátek zkrácen na „Web, který…“, aby karta na mobilu nepřibyla o řádek); 02 „Doplňky a úpravy Shoptet /
+  Shopify“ (doplňky, šablony, převod na Shopify, sklady a dopravci; „přes dva roky“ = simonhrdy.com, ověřeno
+  2026-12-08); 03 „Automatizace a napojení“ (jen doklady: bot MADMONQ, Blendscan; nic o účetních systémech; 3 položky);
+  **04 „3D konfigurátory produktů“** (znění od Tonyho, bez seznamu, `demo: '[DOPLNIT: odkaz na demo]'` – nezobrazuje se).
+  `--stack-top` 15vh a offsety beze změny. Max. výška karty pro 4 karty: desktop 1440×900 699 px (nejvyšší karta 479),
+  mobil 412×823 653 px (nejvyšší 603 ≤ cíl 630); 0 varování `stack … se nevejde`; karta 04 na konci stohu celá čitelná.
+- **Délka sekce služeb (před → po):** desktop `/` 2405 → 2983 px (2,67 → 3,31 obr.), `/en/` 2439 → 3043 px
+  (2,71 → 3,38 obr.); mobil 412×823 `/` 2298 → 2725 px (2,79 → 3,31 obr.), `/en/` 2327 → 2778 px (2,83 → 3,38 obr.).
+  Řízený scroll (nové měření F6, desktop): `/` 2,49 → 3,14 obr., `/en/` 2,53 → 3,20 obr. (+0,65 = čtvrtá karta);
+  stav „před“ změřen na buildu 6b18020 bez změn obsahu.
+- **Tým:** Antonín = animované weby, webové aplikace, 3D konfigurátory; Šimon = Shoptet e-shopy a doplňky, mobil
+  a přístupnost. Úvod týmu bez slova „agentura“. U projektů dál bez „kdo co dělal“.
+- **Kontakt:** typy projektu = služby + „Jiné“ (5 dlaždic, mřížka 3 sloupce beze změny); pod formulářem text o zpracování
+  osobních údajů (účel, právní základ, doba uložení `[DOPLNIT]`, správci, práva, ÚOOÚ), bez checkboxu.
+  „Odpovíme do dvou pracovních dnů“ = slib Tonyho, 12/2026 (komentář v datech).
+- **Patička:** „ROMP Solutions je společná značka dvou podnikatelů: … IČO …, místo podnikání …“ (CZ i EN, `owners`
+  v datech), claim podle nových služeb, „© 2026 ROMP Solutions“ beze změny.
+- **Meta description** CZ 143 / EN 150 znaků (weby, Shoptet / Shopify, automatizace, 3D konfigurátory).
+- **Kontrola textů:** jediný nález „agentura“ (úvod týmu) opraven; čísla mají zdroj (komentáře v `site.ts`).
+- **Zástupné výšky `.cv`** přeměřené (mobil 390–412 / desktop 1280–1440 px, výška obsahu): kontakt 1600 → 2040 /
+  840 → 1160 px, patička 194 → 330 / 124 → 192 px, tým mobil 1390 → 1460 px. U projektů zůstalo 2630 (mobil) /
+  2850 (desktop), i když měření vyšlo opačně (mobil 2826–2893, desktop 2569–2684) – Tony: neměnit v tomto úkolu.
+- **Ukázka:** čísla z brány 2026-12-09 beze změny (99/100, 0,8 MB, 0), jen datum a zdroj.
+
+#### Všechny [DOPLNIT] (web s nimi nenasazovat)
+| Kde (`src/data/site.ts`) | Co | Na stránce |
+|---|---|---|
+| `owners[0].ico` | IČO Antonína Pecky | patička |
+| `owners[0].place` | místo podnikání Antonína Pecky | patička |
+| `owners[1].ico` | IČO Šimona Hrdého | patička |
+| `owners[1].place` | místo podnikání Šimona Hrdého | patička |
+| `contact.form.privacy` (CZ i EN) | doba uložení osobních údajů | pod formulářem |
+| `configuratorDemo` → `services.items[3].demo` | odkaz na demo 3D konfigurátoru | nezobrazuje se |
+
 ### 8. kolo: pořadí projektů a bez apecka.com (2026-11-30, Tony)
 Weby v obráceném pořadí (U Sladovny, Pan Kravata, Kellman), za nimi karta bota MADMONQ a poslední karta aplikace
 Blendscan (rozložení karet zase pod mřížkou webů jako v 6. kole, text karty aplikace zase na střed).
@@ -169,7 +209,14 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 7. `/en/` | 99 · 100 · 100 · 100 | 101 / 150 ms | 753 ms `h1 span.ht` | 829 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,6 obr. | PROŠLO |
 | 8. `/` | 99 · 100 · 100 · 100 | 102 / 150 ms | 755 ms `h1 span.ht` | 797 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,3 obr. | PROŠLO |
 | 8. `/en/` | 100 · 100 · 100 · 100 | 55 / 150 ms | 753 ms `h1 span.ht` | 797 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,5 obr. | PROŠLO |
+| 9. `/` | 99 · 100 · 100 · 100 | 111 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr. (nové měření), délka 14,33 obr. | PROŠLO |
+| 9. `/en/` | 99 · 100 · 100 · 100 | 92 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr. (nové měření), délka 14,54 obr. | PROŠLO |
 
+Úkol 9: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 19 varování pokrytí (min / desktop 38,3 %
+(8. kolo 34,4 %), /en/ desktop 38,3 % (8. kolo 38,8 %, −0,5 p. b., pořád pásmo varování), mobil bez varování), stoh
+„4 karet“ OK, brána 14 min 1 s (2026-12-09 22:28), GPU ano. **Řízený scroll od starteru aa5c6b9 = sjednocení intervalů
+držení** (dřív se stoh karet počítal N×: 1. brána tohoto kola NEPROŠLA s 10,7 / 10,9 obr. – chyba měření, ne webu;
+čísla 1.–8. kola v tabulce jsou starým měřením, 8. kolo novým měřením 2,49 / 2,53 obr.).
 Úkol 8: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 20 varování pokrytí (min / desktop 34,4 %,
 /en/ desktop 38,8 %), brána 13 min 15 s, GPU ano. Ukázka beze změny (99 = horší z obou stránek).
 Úkol 7: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 22 varování pokrytí (min / desktop 40,2 %,
@@ -187,6 +234,17 @@ invariants OK, **20 varování** pokrytí (30–50 %). Doba `npm run gate` 14 mi
 prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat rezervu.
 
 ## Zbývá
+- **BLOKUJÍCÍ pro produkci:** Demo 3D konfigurátoru + odkaz v kartě 04 (`configuratorDemo` v `src/data/site.ts`,
+  teď `[DOPLNIT: odkaz na demo]`, na stránce se nezobrazuje). Bez živého dema web nenasazovat (CLAUDE.md).
+- **BLOKUJÍCÍ pro produkci:** `[DOPLNIT]` v patičce (IČO a místo podnikání obou podnikatelů) a doba uložení osobních
+  údajů v textu pod formulářem (CZ i EN); úplný seznam v 9. kole.
+- **Samostatný úkol (mimo tento repozitář):** CV weby uvádějí „ROMP Solutions s.r.o.“ a „Zakládání firmy“, což odporuje
+  pravidlu „společná značka dvou OSVČ“: `apecka-cv/src/data/cv.ts` ř. 66 (EN) a 126 (CZ), `Rountman_CV/src/data/cv.ts`
+  ř. 66 (EN) a 126 (CZ).
+- **Vysoká priorita (neblokující):** Stack služeb na 375×667 ořezává karty o 28–125 px (CZ i EN, už od 3 karet) –
+  text není čitelný. Navrhnout řešení (mobilní varianta bez stohu pod výšku okna ~700 px, nebo kratší texty).
+  Snímky `screens/se-375x667/pred/` (3 karty) a `screens/se-375x667/po/` (4 karty). Max. výška karty 534 → 524 px;
+  ořez karet 01–03 před: CZ 98 / 44 / 123, EN 98 / 71 / 123; po: CZ 108 / 28 / 74, EN 108 / 54 / 125; karta 04 se vejde.
 - **Texty** od Tonyho (všechny `TODO text` v `src/data/site.ts`), **kontakty** (e-mail, telefon).
   Při psaní finálních textů držet cílovku: přínos pro zákazníka, ne technologie (5. kolo).
 - **Formulář:** napojení (Web3Forms / Formspree / vlastní backend), pak změnit zprávu `notConnected`.

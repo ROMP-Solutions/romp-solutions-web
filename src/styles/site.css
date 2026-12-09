@@ -234,24 +234,25 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 
 /* ───── výkon: sekce bez JS měření (ukázka, projekty, tým, postup, kontakt, patička) se mimo okno nevykreslují (content-visibility). První vykreslení dlouhé
    stránky a první layout vynucený ScrollTriggerem byly dlouhé úlohy (TBT). Zástupná výška ≈ skutečná výška
-   (výška obsahu bez paddingu, změřeno 2026-11-29 po kartě Blendscan, projekty 2026-11-30 bez apecka.com: mobil 390–412 px / desktop 1280–1440 px); po prvním vykreslení si ji prohlížeč pamatuje
+   (výška obsahu bez paddingu, změřeno 2026-11-29 po kartě Blendscan, projekty 2026-11-30 bez apecka.com, tým / kontakt / patička
+   2026-12-08 po službě 04 a právním minimu: mobil 390–412 px / desktop 1280–1440 px); po prvním vykreslení si ji prohlížeč pamatuje
    (auto). Třídu .cv odebírá Home.astro po načtení po jedné sekci při nečinnosti (při první interakci hned) → celá
    stránka vykreslená, délka stálá. Pod .cv sekcemi nesmí být efekt se ScrollTriggerem (pozice ze zástupné výšky); tým a osa postupu proto
    používají CSS scroll-driven animace. Při velké změně obsahu sekce výšky přeměřit. */
 .cv { content-visibility: auto; }
 .showcase.cv { contain-intrinsic-size: auto 1240px; }
 .projects.cv { contain-intrinsic-size: auto 2630px; }
-.contact.cv { contain-intrinsic-size: auto 1600px; }
-.team.cv { contain-intrinsic-size: auto 1390px; }
+.contact.cv { contain-intrinsic-size: auto 2040px; }
+.team.cv { contain-intrinsic-size: auto 1460px; }
 .process.cv { contain-intrinsic-size: auto 1420px; }
-.footer.cv { contain-intrinsic-size: auto 194px; }
+.footer.cv { contain-intrinsic-size: auto 330px; }
 @media (min-width: 900px) {
   .showcase.cv { contain-intrinsic-size: auto 900px; }
   .projects.cv { contain-intrinsic-size: auto 2850px; }
-  .contact.cv { contain-intrinsic-size: auto 840px; }
+  .contact.cv { contain-intrinsic-size: auto 1160px; }
   .team.cv { contain-intrinsic-size: auto 1020px; }
   .process.cv { contain-intrinsic-size: auto 600px; }
-  .footer.cv { contain-intrinsic-size: auto 124px; }
+  .footer.cv { contain-intrinsic-size: auto 192px; }
 }
 
 /* ───── hero + 3D logo uprostřed (src/site-effects/logo3d) ─────
@@ -644,4 +645,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .footer-logo { width: clamp(4rem, 9vw, 7rem); height: auto; }
 .footer-claim { font-family: var(--display); font-size: var(--t-lg); font-weight: 600; line-height: 1.1; max-width: 22ch; }
 .footer-meta { font-size: var(--t-sm); color: var(--muted); }
+/* právní minimum (CLAUDE.md): společná značka dvou podnikatelů, přes celou šířku pod logem a claimem */
+.footer-legal { grid-column: 1 / -1; max-width: 90ch; font-size: var(--t-sm); color: var(--muted); }
 @media (max-width: 899.98px) { .footer { grid-template-columns: 1fr; } }

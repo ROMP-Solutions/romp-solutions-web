@@ -5,6 +5,9 @@
  * Finální texty dodá Tony. U projektů se neuvádí, kdo co dělal (přání Tonyho 2026-11-29).
  * Kontakty (e-mail, telefon) zatím chybí → na stránce se nezobrazí (žádné zástupné kontakty).
  *
+ * ROMP Solutions = společná značka dvou podnikatelů (OSVČ, smlouva o společnosti), ne s.r.o. ani agentura
+ * (CLAUDE.md „Kdo jsme a co nabízíme“, „Právní minimum webu“). Chybějící údaj = [DOPLNIT: co] → nenasazovat.
+ *
  * Cílovka = lidé, kteří chtějí web / e-shop, ne vývojáři (feedback 2026-11-29): žádné názvy technologií, frameworků
  * ani GitHub; místo toho co zákazník dostane. Technické názvy jen ty, které zákazník zná (Shoptet, Shopify, Discord).
  *
@@ -17,6 +20,15 @@ const contact = {
   email: '', // TODO: e-mail firmy
   phone: '', // TODO: telefon
 };
+
+/** podnikatelé za značkou (patička, správci osobních údajů); IČO a místo podnikání dodá Tony */
+const owners = [
+  { name: 'Antonín Pecka', ico: '[DOPLNIT: IČO]', place: '[DOPLNIT: místo podnikání]' },
+  { name: 'Šimon Hrdý', ico: '[DOPLNIT: IČO]', place: '[DOPLNIT: místo podnikání]' },
+];
+
+/** služba 04 je na produkci až s živým demem (CLAUDE.md); odkaz se zatím na stránce nezobrazuje */
+const configuratorDemo = '[DOPLNIT: odkaz na demo]';
 
 /**
  * Projekty z CV webů obou majitelů.
@@ -40,7 +52,7 @@ const cs = {
   path: '/',
   name: 'ROMP Solutions',
   title: 'ROMP Solutions – weby na míru, doplňky pro Shoptet a Shopify, integrace',
-  description: 'Prezentační weby s animacemi na míru, doplňky pro Shoptet a Shopify, integrace a automatizace. Rychlé, změřené, v češtině i angličtině.',
+  description: 'Weby na míru s animacemi, doplňky a úpravy pro Shoptet a Shopify, automatizace a napojení služeb a 3D konfigurátory produktů. Česky i anglicky.',
   langSwitch: { href: '/en/', label: 'EN', description: 'přepnout do angličtiny', lang: 'en' },
   // feedback 2026-11-29: „klidný režim“ nikdo nemusí znát → co tlačítko dělá (aria-pressed = zapnuto)
   calmLabel: 'Bez animací',
@@ -60,29 +72,42 @@ const cs = {
   services: {
     n: '01',
     kicker: 'Služby',
-    title: 'Tři věci, které *děláme dobře.*',
+    title: 'Čtyři věci, které *děláme dobře.*',
     items: [
       {
         n: '01',
         title: 'Weby na míru',
-        text: 'Prezentační web, který vypráví příběh firmy, služby nebo produktu a ožívá, jak návštěvník posouvá stránku. Návrh, texty s vámi, animace i spuštění.',
+        // doklad 3D: logo v heru tohoto webu (src/site-effects/logo3d)
+        text: 'Web, který vypráví příběh firmy nebo produktu a ožívá, jak návštěvník posouvá stránku. Stavíme i interaktivní 3D, jako logo v úvodu tohoto webu.',
         forWho: 'Pro firmy a živnostníky, kteří chtějí web, který si lidé zapamatují a který vede k poptávce.',
         list: ['Animace při posouvání stránky a 3D prvky', 'Struktura a texty webu připravené s vámi', 'Rychlé načtení i na mobilu, ověřené před spuštěním', 'Čeština a angličtina, hosting i doména'],
       },
       {
         n: '02',
-        title: 'Doplňky pro Shoptet a Shopify',
-        text: 'Přes dva roky vyvíjíme doplňky pro Shoptet a stavíme celé e-shopy. Na Shopify upravujeme témata a napojujeme externí služby.',
+        title: 'Doplňky a úpravy Shoptet / Shopify',
+        // „přes 2 roky“: simonhrdy.com („Přes 2 roky zkušeností s vývojem doplňků na Shoptet“, ověřeno 2026-12-08);
+        // Shopify: Tonyho CV (úpravy Shopify šablony pro MADMONQ od 2022)
+        text: 'Přes dva roky vyvíjíme doplňky pro Shoptet. Upravujeme šablony na Shoptetu i Shopify, převedeme e-shop na Shopify a napojíme ho na sklad a dopravce.',
         forWho: 'Pro e-shopy, kterým v šabloně chybí funkce, vzhled nebo napojení na další systém.',
-        list: ['Doplňky a úpravy šablon na míru', 'Shopify témata a jejich úpravy', 'Napojení na sklad, dopravce a další systémy', 'Celý e-shop od založení po spuštění'],
+        list: ['Doplňky na míru', 'Úpravy šablon Shoptet i Shopify', 'Převod e-shopu na Shopify', 'Napojení na sklady a dopravce'],
       },
       {
         n: '03',
-        title: 'Integrace, automatizace a IT',
-        text: 'Propojíme, co vaše firma používá: web, e-shop, Discord nebo vlastní aplikaci. Když se něco dělá ručně a pořád dokola, hledáme, jak to zautomatizovat.',
-        forWho: 'Pro firmy, které potřebují propojit systémy, aplikaci na míru nebo zbavit lidi opakované práce.',
-        // doklady z portfolia: MADMONQ (Discord bot), Blendscan (Android + Azure), CV obou majitelů (API, React)
-        list: ['Discord boti (pro MADMONQ ho udržujeme dodnes)', 'Napojení webu nebo e-shopu na další služby, které používáte', 'Mobilní aplikace včetně serverové části (pro Blendlens)', 'Webové aplikace na míru a konzultace před začátkem'],
+        title: 'Automatizace a napojení',
+        text: 'Propojíme web nebo e-shop se službami, které používáte, postavíme bota nebo aplikaci se serverovou částí. Když se něco dělá ručně a pořád dokola, hledáme, jak to zautomatizovat.',
+        forWho: 'Pro firmy, které chtějí propojit web a e-shop s dalšími službami nebo se zbavit opakované práce.',
+        // jen doklady z portfolia: MADMONQ (Discord bot, Tonyho CV „udržuji dodnes“), Blendscan (Android + serverová část);
+        // nikdy napojení na účetní systémy (CLAUDE.md)
+        list: ['Discord bot pro MADMONQ (udržujeme ho dodnes)', 'Napojení webu nebo e-shopu na další služby', 'Mobilní aplikace včetně serverové části (pro Blendlens)'],
+      },
+      {
+        n: '04',
+        title: '3D konfigurátory produktů',
+        // bez čísel, referencí a slibů konverzí; karta bez seznamu (max. výška karty ve stohu); na produkci až s demem
+        text: 'Zákazník si na webu nastaví rozměry, materiály a doplňky, vidí produkt ve 3D a hned zná cenu. Vám přijde poptávka s hotovou specifikací místo pěti e-mailů tam a zpátky. Funguje na Shoptetu, Shopify, WordPressu i vlastním webu.',
+        forWho: 'Pro: zahradní domky, sauny, tiny houses, ploty a vrata, přístřešky, nábytek na míru.',
+        list: [],
+        demo: configuratorDemo,
       },
     ],
   },
@@ -100,8 +125,8 @@ const cs = {
     toggle: { off: 'Vypnout animace', on: 'Zapnout animace', system: 'Animace máte vypnuté v systému' },
     // čísla z brány tohoto webu (npm run gate, screens/localhost/gate.md); aktualizovat po každém měření, jen ověřená
     metricsTitle: 'Naměřeno na tomto webu',
-    // zdroj: screens/localhost/gate.md 2026-11-29 22:43 (CZ 99 · 100 · 100 · 100, EN 100 · …; 829 KB po scrollu; CLS 0) – horší z obou stránek
-    metricsSource: 'Měřeno 29. 11. 2026 na mobilu nástrojem Google Lighthouse (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
+    // zdroj: screens/localhost/gate.md 2026-12-09 22:28 (CZ i EN 99 · 100 · 100 · 100; 798 KB po scrollu; CLS 0) – horší z obou stránek
+    metricsSource: 'Měřeno 9. 12. 2026 na mobilu nástrojem Google Lighthouse (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
     metrics: [
       { value: '99', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače 100/100.' },
       { value: '0,8', unit: 'MB', label: 'stáhne mobil za celý web až po patičku. Méně než jedna fotka z telefonu.' },
@@ -130,10 +155,10 @@ const cs = {
     n: '04',
     kicker: 'Tým',
     title: 'Dva lidé, *žádný prostředník.*',
-    lead: 'Nejste číslo v agentuře. Píšete přímo těm, kdo váš web navrhují a staví.',
+    lead: 'Žádný obchodník ani projektový manažer mezi námi. Píšete přímo těm, kdo váš web navrhují a staví.',
     people: [
-      { name: 'Antonín Pecka', photo: 'antonin' as const, role: 'Weby s animacemi a webové aplikace', text: 'Navrhuje a staví weby, které ožívají při posouvání, i webové aplikace na míru. Postará se o celou cestu od prvního návrhu po spuštění.', skills: ['Prezentační weby s animacemi', '3D na webu', 'Webové aplikace na míru', 'Napojení na další služby'] },
-      { name: 'Šimon Hrdý', photo: 'simon' as const, role: 'E-shopy a doplňky pro Shoptet', text: 'Staví e-shopy a doplňky pro Shoptet, weby i webové aplikace. Hlídá, aby vše fungovalo a dobře vypadalo na počítači i v mobilu, do posledního pixelu.', skills: ['E-shopy na Shoptetu', 'Doplňky pro Shoptet', 'Weby a webové aplikace', 'Mobilní verze a přístupnost'] },
+      { name: 'Antonín Pecka', photo: 'antonin' as const, role: 'Animované weby, webové aplikace a 3D konfigurátory', text: 'Navrhuje a staví weby, které ožívají při posouvání, webové aplikace a 3D konfigurátory produktů. Postará se o celou cestu od prvního návrhu po spuštění.', skills: ['Weby s animacemi', 'Webové aplikace na míru', '3D na webu', '3D konfigurátory produktů'] },
+      { name: 'Šimon Hrdý', photo: 'simon' as const, role: 'E-shopy a doplňky pro Shoptet, mobil a přístupnost', text: 'Staví e-shopy a doplňky pro Shoptet. Hlídá, aby vše fungovalo a dobře vypadalo na počítači i v mobilu a aby web zvládl používat každý.', skills: ['E-shopy na Shoptetu', 'Doplňky pro Shoptet', 'Mobilní verze', 'Přístupnost'] },
     ],
   },
   process: {
@@ -152,6 +177,7 @@ const cs = {
     n: '06',
     kicker: 'Kontakt',
     title: 'Máte projekt? *Napište nám.*',
+    // „do dvou pracovních dnů“: slib Tonyho, 12/2026
     lead: 'Popište, co potřebujete. Odpovíme do dvou pracovních dnů.',
     points: ['Odhad ceny a termínu zdarma', 'Píšete přímo těm, kdo web staví', 'Česky i anglicky'],
     form: {
@@ -159,25 +185,35 @@ const cs = {
       email: 'E-mail',
       phone: 'Telefon (nepovinné)',
       service: 'O co máte zájem',
+      // typy projektu = služby (CLAUDE.md „Právní minimum“) + jiné
       services: [
-        { title: 'Web na míru', text: 'Prezentace firmy nebo služby' },
-        { title: 'Shoptet / Shopify', text: 'Doplněk nebo úprava' },
-        { title: 'IT / jiné', text: 'Aplikace, bot, automatizace' },
+        { title: 'Web na míru', text: 'Prezentace firmy, služby nebo produktu' },
+        { title: 'Shoptet a Shopify', text: 'Doplněk, úprava šablony, převod' },
+        { title: 'Automatizace a napojení', text: 'Propojení služeb, bot, aplikace' },
+        { title: '3D konfigurátor produktu', text: 'Produkt na míru ve 3D s cenou' },
+        { title: 'Jiné', text: 'Popište to ve zprávě' },
       ],
       when: 'Kdy chcete začít',
       whens: ['Co nejdřív', 'Do měsíce', 'Zatím zjišťuji'],
       message: 'Zpráva',
-      messageHint: 'Pár vět o firmě a o tom, co má web nebo doplněk umět.',
+      messageHint: 'Pár vět o firmě a o tom, co má web, e-shop nebo konfigurátor umět.',
       submit: 'Odeslat poptávku',
       // formulář zatím není napojený (BRIEF §6); po napojení zprávu změnit
       notConnected: 'Formulář zatím neodesílá, napojíme ho brzy. Děkujeme za trpělivost.',
+      // zpracování osobních údajů (CLAUDE.md „Právní minimum“, znění Tony 2026-12-08); bez checkboxu newsletteru
+      privacy: 'Údaje z formuláře zpracujeme jen proto, abychom mohli odpovědět na vaši poptávku (jednání o smlouvě), a uchováme je [DOPLNIT: doba uložení]. Správci jsou Antonín Pecka a Šimon Hrdý (údaje v patičce). Kdykoli můžete požádat o přístup k údajům, jejich opravu nebo výmaz, případně podat stížnost u ÚOOÚ.',
     },
     emailLabel: 'E-mail',
     phoneLabel: 'Telefon',
     ...contact,
   },
   footer: {
-    claim: 'Weby, doplňky pro e-shopy a integrace.',
+    claim: 'Weby, e-shopy, automatizace a 3D konfigurátory.',
+    // znění podle CLAUDE.md „Právní minimum webu“
+    legalIntro: 'ROMP Solutions je společná značka dvou podnikatelů:',
+    icoLabel: 'IČO',
+    placeLabel: 'místo podnikání',
+    owners,
     rights: 'ROMP Solutions',
   },
 };
@@ -189,7 +225,7 @@ const en: Content = {
   path: '/en/',
   name: 'ROMP Solutions',
   title: 'ROMP Solutions – custom websites, Shoptet & Shopify add-ons, integrations',
-  description: 'Custom animated presentation websites, Shoptet and Shopify add-ons, integrations and automation. Fast, measured, in Czech and English.',
+  description: 'Custom animated websites, Shoptet and Shopify add-ons and theme work, automation and integrations, and 3D product configurators. In Czech and English.',
   langSwitch: { href: '/', label: 'CZ', description: 'switch to Czech', lang: 'cs' },
   calmLabel: 'Reduce motion',
   nav: [
@@ -207,28 +243,36 @@ const en: Content = {
   services: {
     n: '01',
     kicker: 'Services',
-    title: 'Three things *we do well.*',
+    title: 'Four things *we do well.*',
     items: [
       {
         n: '01',
         title: 'Custom websites',
-        text: 'A presentation website that tells the story of your company, service or product and comes alive as visitors scroll. Design, copy together with you, animation and launch.',
+        text: 'A website that tells the story of your company or product and comes alive as visitors scroll. We also build interactive 3D, like the logo at the top of this page.',
         forWho: 'For companies and freelancers who want a website people remember and that leads to an enquiry.',
         list: ['Animation as you scroll and 3D elements', 'Structure and copy prepared with you', 'Fast loading on mobile too, checked before launch', 'Czech and English, hosting and domain'],
       },
       {
         n: '02',
-        title: 'Shoptet & Shopify add-ons',
-        text: 'For over two years we have built Shoptet add-ons and complete stores. On Shopify we adapt themes and connect external services.',
+        title: 'Shoptet & Shopify add-ons and changes',
+        text: 'For over two years we have built Shoptet add-ons. We adapt Shoptet and Shopify themes, move stores to Shopify and connect them to stock and carriers.',
         forWho: 'For online stores whose theme is missing a feature, a look or a connection to another system.',
-        list: ['Custom add-ons and theme edits', 'Shopify themes and changes', 'Integrations with stock, carriers and other systems', 'A complete store from setup to launch'],
+        list: ['Custom add-ons', 'Shoptet and Shopify theme changes', 'Moving your store to Shopify', 'Connections to stock and carriers'],
       },
       {
         n: '03',
-        title: 'Integrations, automation and IT',
-        text: 'We connect what your company uses: website, online store, Discord or your own app. When something is done by hand over and over, we look for a way to automate it.',
-        forWho: 'For companies that need connected systems, a custom app or less repetitive work.',
-        list: ['Discord bots (we still maintain the one for MADMONQ)', 'Connecting your website or store to the other services you use', 'Mobile apps including the server side (for Blendlens)', 'Custom web apps and consultation before we start'],
+        title: 'Automation and integrations',
+        text: 'We connect your website or store to the services you use and build bots or apps with a server side. When something is done by hand over and over, we look for a way to automate it.',
+        forWho: 'For companies that want their website and store connected to other services, or less repetitive work.',
+        list: ['Discord bot for MADMONQ (still maintained by us)', 'Connecting your website or store to other services', 'Mobile apps including the server side (for Blendlens)'],
+      },
+      {
+        n: '04',
+        title: '3D product configurators',
+        text: 'Customers set the size, materials and extras on your website, see the product in 3D and know the price straight away. You get an enquiry with a finished specification instead of five emails back and forth. Works on Shoptet, Shopify, WordPress or your own website.',
+        forWho: 'For: garden sheds, saunas, tiny houses, fences and gates, carports, made-to-order furniture on Shopify.',
+        list: [],
+        demo: configuratorDemo,
       },
     ],
   },
@@ -245,7 +289,7 @@ const en: Content = {
     ],
     toggle: { off: 'Turn animation off', on: 'Turn animation on', system: 'Animation is off in your system settings' },
     metricsTitle: 'Measured on this website',
-    metricsSource: 'Measured on mobile on 29 Nov 2026 with Google Lighthouse (median of 3 runs), downloaded data and layout shift over a full scroll.',
+    metricsSource: 'Measured on mobile on 9 Dec 2026 with Google Lighthouse (median of 3 runs), downloaded data and layout shift over a full scroll.',
     metrics: [
       { value: '99', unit: '/100', label: 'points for speed on mobile as measured by Google. People don’t leave a fast website before it loads. Accessibility and search engine score are 100/100 too.' },
       { value: '0.8', unit: 'MB', label: 'downloaded on mobile for the whole website, down to the footer. Less than one phone photo.' },
@@ -273,10 +317,10 @@ const en: Content = {
     n: '04',
     kicker: 'Team',
     title: 'Two people, *no middleman.*',
-    lead: 'You are not a ticket number at an agency. You talk directly to the people who design and build your website.',
+    lead: 'No salesperson or account manager in between. You talk directly to the people who design and build your website.',
     people: [
-      { name: 'Antonín Pecka', photo: 'antonin', role: 'Animated websites and web apps', text: 'Designs and builds websites that come alive as you scroll, and custom web apps. Takes care of the whole journey from the first draft to launch.', skills: ['Animated presentation websites', '3D on the web', 'Custom web apps', 'Connecting other services'] },
-      { name: 'Šimon Hrdý', photo: 'simon', role: 'Online stores and Shoptet add-ons', text: 'Builds online stores and add-ons for Shoptet, websites and web apps. Makes sure everything works and looks right on desktop and mobile, down to the last pixel.', skills: ['Stores on Shoptet', 'Shoptet add-ons', 'Websites and web apps', 'Mobile and accessibility'] },
+      { name: 'Antonín Pecka', photo: 'antonin', role: 'Animated websites, web apps and 3D configurators', text: 'Designs and builds websites that come alive as you scroll, web apps and 3D product configurators. Takes care of the whole journey from the first draft to launch.', skills: ['Animated websites', 'Custom web apps', '3D on the web', '3D product configurators'] },
+      { name: 'Šimon Hrdý', photo: 'simon', role: 'Shoptet stores and add-ons, mobile and accessibility', text: 'Builds online stores and add-ons for Shoptet. Makes sure everything works and looks right on desktop and mobile, and that anyone can use the website.', skills: ['Stores on Shoptet', 'Shoptet add-ons', 'Mobile versions', 'Accessibility'] },
     ],
   },
   process: {
@@ -303,23 +347,30 @@ const en: Content = {
       phone: 'Phone (optional)',
       service: 'What are you interested in',
       services: [
-        { title: 'Custom website', text: 'Company or service presentation' },
-        { title: 'Shoptet / Shopify', text: 'An add-on or a change' },
-        { title: 'IT / other', text: 'App, bot, automation' },
+        { title: 'Custom website', text: 'Company, service or product presentation' },
+        { title: 'Shoptet and Shopify', text: 'Add-on, theme change, migration' },
+        { title: 'Automation and integrations', text: 'Connected services, bot, app' },
+        { title: '3D product configurator', text: 'Made-to-order product in 3D with a price' },
+        { title: 'Other', text: 'Describe it in your message' },
       ],
       when: 'When do you want to start',
       whens: ['As soon as possible', 'Within a month', 'Just exploring'],
       message: 'Message',
-      messageHint: 'A few sentences about your company and what the website or add-on should do.',
+      messageHint: 'A few sentences about your company and what the website, store or configurator should do.',
       submit: 'Send enquiry',
       notConnected: 'The form is not sending yet, we will connect it soon. Thank you for your patience.',
+      privacy: 'We process the details from this form only to reply to your enquiry (steps prior to a contract) and keep them for [DOPLNIT: retention period]. The controllers are Antonín Pecka and Šimon Hrdý (details in the footer). You can ask for access to your data, its correction or erasure at any time, or lodge a complaint with the Czech data protection authority (ÚOOÚ).',
     },
     emailLabel: 'Email',
     phoneLabel: 'Phone',
     ...contact,
   },
   footer: {
-    claim: 'Websites, e-shop add-ons and integrations.',
+    claim: 'Websites, online stores, automation and 3D configurators.',
+    legalIntro: 'ROMP Solutions is a joint brand of two sole traders:',
+    icoLabel: 'Company ID (IČO)',
+    placeLabel: 'place of business',
+    owners,
     rights: 'ROMP Solutions',
   },
 };

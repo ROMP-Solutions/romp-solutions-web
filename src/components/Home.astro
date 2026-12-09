@@ -88,7 +88,7 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               <p class="card-for">{s.forWho}</p>
-              <ul role="list">{s.list.map((x) => <li>{x}</li>)}</ul>
+              {s.list.length > 0 && <ul role="list">{s.list.map((x) => <li>{x}</li>)}</ul>}
             </div>
           </article>
         ))}
@@ -289,6 +289,7 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
             <p class="field-hint" id="f-msg-hint">{t.contact.form.messageHint}</p>
           </div>
           <p><button class="btn btn-lg" type="submit">{t.contact.form.submit}</button></p>
+          <p class="field-hint">{t.contact.form.privacy}</p>
           <p class="form-status" role="status" data-form-status data-msg={t.contact.form.notConnected}></p>
         </form>
       </div>
@@ -299,6 +300,7 @@ const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)
     <Logo class="footer-logo" />
     <p class="footer-claim">{t.footer.claim}</p>
     <p class="footer-meta">© {new Date().getFullYear()} {t.footer.rights}</p>
+    <p class="footer-legal">{t.footer.legalIntro} {t.footer.owners.map((o) => `${o.name}, ${t.footer.icoLabel} ${o.ico}, ${t.footer.placeLabel} ${o.place}`).join(' · ')}</p>
   </footer>
 </Base>
 

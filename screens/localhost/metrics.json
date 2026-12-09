@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4400/",
   "host": "localhost",
-  "date": "2026-12-09T21:52:10.763Z",
+  "date": "2026-12-09T22:14:26.480Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 782,
+      "loadMs": 946,
       "lcp": {
-        "ms": 844,
+        "ms": 696,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -55,18 +55,18 @@
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
             "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
           },
           {
             "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
@@ -128,8 +128,8 @@
         "byTypeKB": {
           "Document": 9,
           "Stylesheet": 9,
-          "Font": 183,
           "Script": 71,
+          "Font": 183,
           "Other": 0,
           "script": 142,
           "Image": 374
@@ -236,7 +236,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0,
+        "load": 0.0015,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -409,9 +409,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 726,
+      "loadMs": 774,
       "lcp": {
-        "ms": 128,
+        "ms": 148,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -774,9 +774,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 660,
+      "loadMs": 644,
       "lcp": {
-        "ms": 92,
+        "ms": 88,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -1075,9 +1075,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 625,
+      "loadMs": 591,
       "lcp": {
-        "ms": 3679,
+        "ms": 3637,
         "el": "P"
       },
       "consent": null,
@@ -1424,7 +1424,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 633,
+      "loadMs": 645,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1883,7 +1883,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 611,
+      "loadMs": 614,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -2370,9 +2370,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 974,
+      "loadMs": 1237,
       "lcp": {
-        "ms": 412,
+        "ms": 664,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2752,9 +2752,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 715,
+      "loadMs": 729,
       "lcp": {
-        "ms": 128,
+        "ms": 132,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -3117,9 +3117,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 712,
+      "loadMs": 730,
       "lcp": {
-        "ms": 92,
+        "ms": 104,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -3145,18 +3145,18 @@
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
             "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
           },
           {
             "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
@@ -3418,9 +3418,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 750,
+      "loadMs": 780,
       "lcp": {
-        "ms": 168,
+        "ms": 204,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3767,7 +3767,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 628,
+      "loadMs": 623,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4226,7 +4226,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 638,
+      "loadMs": 613,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4720,7 +4720,7 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 95,
+        "tbtMs": 92,
         "cls": 0,
         "weightKB": 414
       },
@@ -4732,10 +4732,23 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 122,
+          "tbtMs": 112,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T21:57:03.324Z",
+          "fetched": "2026-12-09T22:19:13.820Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 753,
+          "tbtMs": 92,
+          "cls": 0,
+          "weightKB": 414,
+          "fetched": "2026-12-09T22:19:28.543Z",
           "version": "13.6.0"
         },
         {
@@ -4745,23 +4758,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 36,
+          "tbtMs": 5,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T21:57:18.495Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 95,
-          "cls": 0,
-          "weightKB": 414,
-          "fetched": "2026-12-09T21:57:33.495Z",
+          "fetched": "2026-12-09T22:19:43.421Z",
           "version": "13.6.0"
         }
       ]
@@ -4775,7 +4775,7 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 83,
+        "tbtMs": 66,
         "cls": 0,
         "weightKB": 272
       },
@@ -4787,10 +4787,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 83,
+          "tbtMs": 66,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-09T21:57:48.541Z",
+          "fetched": "2026-12-09T22:19:57.893Z",
           "version": "13.6.0"
         }
       ],
@@ -4812,24 +4812,11 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 102,
+        "tbtMs": 111,
         "cls": 0,
         "weightKB": 414
       },
       "runs": [
-        {
-          "gpu": true,
-          "perf": 98,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 154,
-          "cls": 0,
-          "weightKB": 414,
-          "fetched": "2026-12-09T21:54:11.655Z",
-          "version": "13.6.0"
-        },
         {
           "gpu": true,
           "perf": 100,
@@ -4837,10 +4824,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 78,
+          "tbtMs": 71,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T21:54:26.098Z",
+          "fetched": "2026-12-09T22:16:21.493Z",
           "version": "13.6.0"
         },
         {
@@ -4850,10 +4837,23 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 102,
+          "tbtMs": 111,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T21:54:40.446Z",
+          "fetched": "2026-12-09T22:16:36.195Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 96,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 753,
+          "tbtMs": 243,
+          "cls": 0,
+          "weightKB": 414,
+          "fetched": "2026-12-09T22:16:50.802Z",
           "version": "13.6.0"
         }
       ]
@@ -4862,27 +4862,27 @@
       "flags": "--headless=new --disable-gpu",
       "median": {
         "runs": 1,
-        "perf": 100,
+        "perf": 97,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 754,
-        "tbtMs": 1,
+        "lcpMs": 2554,
+        "tbtMs": 47,
         "cls": 0,
         "weightKB": 272
       },
       "runs": [
         {
           "gpu": false,
-          "perf": 100,
+          "perf": 97,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 1,
+          "lcpMs": 2554,
+          "tbtMs": 47,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-09T21:54:55.092Z",
+          "fetched": "2026-12-09T22:17:06.172Z",
           "version": "13.6.0"
         }
       ],
@@ -4891,7 +4891,7 @@
   },
   "history": [
     {
-      "date": "2026-12-09T21:52:10.763Z",
+      "date": "2026-12-09T22:14:26.480Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4902,7 +4902,7 @@
       ]
     },
     {
-      "date": "2026-12-09T21:52:10.763Z",
+      "date": "2026-12-09T22:14:26.480Z",
       "modes": [
         "desktop",
         "mobile",

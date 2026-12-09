@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-09T22:06:12.539Z",
-  "totalMs": 860891,
+  "date": "2026-12-09T22:28:21.192Z",
+  "totalMs": 840550,
   "times": {
-    "build": 18197,
-    "analyze /": 175949,
-    "analyze /en/": 173309,
-    "preloader /": 3891,
-    "preloader /en/": 3763,
-    "probe registry": 15097,
-    "probe cls": 49610,
-    "probe header": 121487,
-    "probe calm": 70753,
-    "probe fonts": 25748,
-    "probe invariants": 203056
+    "build": 5438,
+    "analyze /": 170683,
+    "analyze /en/": 171535,
+    "preloader /": 3780,
+    "preloader /en/": 3681,
+    "probe registry": 14767,
+    "probe cls": 49325,
+    "probe header": 121742,
+    "probe calm": 71057,
+    "probe fonts": 26185,
+    "probe invariants": 202330
   },
   "rows": [
     {
       "page": "/",
       "type": "web",
       "lh": "99 · 100 · 100 · 100",
-      "tbt": "102 / 150 ms",
+      "tbt": "111 / 150 ms",
       "lcp": "753 ms h1.hero-title > span.ht",
       "errs": 0,
       "cls": 0,
@@ -34,7 +34,7 @@
       "page": "/en/",
       "type": "web",
       "lh": "99 · 100 · 100 · 100",
-      "tbt": "95 / 150 ms",
+      "tbt": "92 / 150 ms",
       "lcp": "753 ms h1.hero-title > span.ht",
       "errs": 0,
       "cls": 0,
@@ -50,37 +50,37 @@
     {
       "name": "registry",
       "ok": true,
-      "ms": 15097,
+      "ms": 14767,
       "detail": ""
     },
     {
       "name": "cls",
       "ok": true,
-      "ms": 49610,
+      "ms": 49325,
       "detail": ""
     },
     {
       "name": "header",
       "ok": true,
-      "ms": 121487,
+      "ms": 121742,
       "detail": ""
     },
     {
       "name": "calm",
       "ok": true,
-      "ms": 70753,
+      "ms": 71057,
       "detail": ""
     },
     {
       "name": "fonts",
       "ok": true,
-      "ms": 25748,
+      "ms": 26185,
       "detail": ""
     },
     {
       "name": "invariants",
       "ok": true,
-      "ms": 203056,
+      "ms": 202330,
       "detail": "(varování pokrytí 19)"
     }
   ],
