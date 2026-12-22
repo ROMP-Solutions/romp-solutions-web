@@ -19,6 +19,9 @@
 > **Úpravy 2026-11-29 (4. kolo, Tony + feedback zvenku):** červená ve 3D přesně jako v logu; červená z loga létá
 > v pozadí jako souvislá rozmazaná čára – „had“ zleva doprava a zpět u každé sekce až dolů (ne tekoucí vlna); vzdušnější hlavička bez
 > rámečků; „Klidný režim“ → „Bez animací“; v heru bez tlačítka „Poptat web“ (nejdřív informace, CTA je v hlavičce).
+> **Úpravy 2026-12-22 (10. kolo, Tony + feedback zvenku):** logo se četlo jako „Pomp“, díra v P vypadala namalovaná,
+> kapka byla moc lesklá → logo v2: horní hrana nohy R kopíruje bříško P (mezera 3,24), díra v P se stěnami, matná
+> kapka; v hlavičce celé jméno „ROMP Solutions“; pod 900 px v hlavičce logo + „ROMP“ a vypínač animací bez textu.
 
 ## 0. Zařazení
 - **Byznys model:** 2 – studio / B2B
@@ -72,7 +75,8 @@ finální obsah. Jazyky: CZ (výchozí, `/`) a EN (`/en/`), přepínač `LangSwi
 Hlavní moment: složení 3D loga v heru · Součet pinů: 0 (max. 2) · Řízený scroll celkem: ~5,5 obrazovky (max. 10).
 
 ## 5. Assety
-Logo `src/assets/logo/romp-doplnek.svg` (bílé P + červený tah naznačující R). Z něj: 3D díly (vytažení cest),
+Logo `src/assets/logo/romp-doplnek.svg` (bílé P + červená noha R; od 10. kola horní hrana nohy kopíruje bříško P,
+dřív rovnoběžník). Z něj: 3D díly (vytažení cest),
 favicon, 2D logo v hlavičce a patičce, 2D vrstvy hera. Celostránkové screenshoty apecka.com, vaskouzelnik.cz
 a pankravata.cz (pořídil agent 2026-11-29, oříznuté na 3600 px), náhled Sladovny ze simonhrdy.com (web usladovny.cz
 už neběží), avatar bota MADMONQ ze screenshotu od Tonyho, portréty z apecka.com a simonhrdy.com (`src/assets/team/`).

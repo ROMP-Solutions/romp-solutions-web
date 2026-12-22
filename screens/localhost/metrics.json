@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4400/",
   "host": "localhost",
-  "date": "2026-12-22T17:21:07.086Z",
+  "date": "2026-12-22T17:36:24.093Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1195,
+      "loadMs": 723,
       "lcp": {
-        "ms": 380,
+        "ms": 652,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -55,18 +55,18 @@
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
             "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
           },
           {
             "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
@@ -128,8 +128,8 @@
         "byTypeKB": {
           "Document": 9,
           "Stylesheet": 9,
-          "Font": 183,
           "Script": 71,
+          "Font": 183,
           "Other": 0,
           "script": 142,
           "Image": 374
@@ -236,7 +236,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0055,
+        "load": 0,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -409,9 +409,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 694,
+      "loadMs": 799,
       "lcp": {
-        "ms": 72,
+        "ms": 124,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -774,9 +774,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 616,
+      "loadMs": 631,
       "lcp": {
-        "ms": 72,
+        "ms": 80,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -1075,9 +1075,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 591,
+      "loadMs": 596,
       "lcp": {
-        "ms": 3640,
+        "ms": 3643,
         "el": "P"
       },
       "consent": null,
@@ -1424,7 +1424,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 626,
+      "loadMs": 623,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1435,18 +1435,18 @@
         "afterScroll": 575,
         "requests": [
           {
-            "u": "http://localhost:4400/assets/site.Cll13vB3.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
             "u": "http://localhost:4400/",
             "c": "HTML",
             "kb": 9,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.Cll13vB3.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
           },
           {
             "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
@@ -1499,8 +1499,8 @@
           }
         ],
         "byTypeKB": {
-          "Stylesheet": 9,
           "Document": 9,
+          "Stylesheet": 9,
           "Image": 374,
           "Font": 183,
           "Other": 0
@@ -1562,18 +1562,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.Cll13vB3.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
-          },
-          {
             "u": "http://localhost:4400/",
             "c": "HTML",
             "kb": 9,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/site.Cll13vB3.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -1883,7 +1883,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 641,
+      "loadMs": 603,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -2370,9 +2370,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1079,
+      "loadMs": 1109,
       "lcp": {
-        "ms": 520,
+        "ms": 552,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2752,9 +2752,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 712,
+      "loadMs": 688,
       "lcp": {
-        "ms": 128,
+        "ms": 64,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -3117,9 +3117,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 654,
+      "loadMs": 668,
       "lcp": {
-        "ms": 120,
+        "ms": 124,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -3418,9 +3418,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 742,
+      "loadMs": 745,
       "lcp": {
-        "ms": 162,
+        "ms": 165,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3767,7 +3767,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 598,
+      "loadMs": 609,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4226,7 +4226,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 593,
+      "loadMs": 602,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4719,23 +4719,23 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 752,
-        "tbtMs": 54,
+        "lcpMs": 753,
+        "tbtMs": 53,
         "cls": 0,
         "weightKB": 414
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 100,
+          "perf": 99,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 1525,
-          "tbtMs": 56,
+          "lcpMs": 753,
+          "tbtMs": 100,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T17:25:45.937Z",
+          "fetched": "2026-12-22T17:41:04.916Z",
           "version": "13.6.0"
         },
         {
@@ -4745,10 +4745,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 752,
-          "tbtMs": 54,
+          "tbtMs": 1,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T17:25:59.657Z",
+          "fetched": "2026-12-22T17:41:18.484Z",
           "version": "13.6.0"
         },
         {
@@ -4757,11 +4757,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 752,
-          "tbtMs": 2,
+          "lcpMs": 1524,
+          "tbtMs": 53,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T17:26:13.118Z",
+          "fetched": "2026-12-22T17:41:31.860Z",
           "version": "13.6.0"
         }
       ]
@@ -4775,7 +4775,7 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 1,
+        "tbtMs": 5,
         "cls": 0,
         "weightKB": 272
       },
@@ -4787,10 +4787,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 1,
+          "tbtMs": 5,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-22T17:26:26.467Z",
+          "fetched": "2026-12-22T17:41:45.141Z",
           "version": "13.6.0"
         }
       ],
@@ -4811,23 +4811,23 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 753,
-        "tbtMs": 86,
+        "lcpMs": 1531,
+        "tbtMs": 63,
         "cls": 0,
         "weightKB": 414
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 94,
+          "tbtMs": 87,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T17:23:00.508Z",
+          "fetched": "2026-12-22T17:38:19.364Z",
           "version": "13.6.0"
         },
         {
@@ -4836,11 +4836,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 86,
+          "lcpMs": 1532,
+          "tbtMs": 63,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T17:23:14.169Z",
+          "fetched": "2026-12-22T17:38:32.866Z",
           "version": "13.6.0"
         },
         {
@@ -4849,11 +4849,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 61,
+          "lcpMs": 1531,
+          "tbtMs": 60,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T17:23:27.797Z",
+          "fetched": "2026-12-22T17:38:46.609Z",
           "version": "13.6.0"
         }
       ]
@@ -4866,8 +4866,8 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 1532,
-        "tbtMs": 56,
+        "lcpMs": 753,
+        "tbtMs": 60,
         "cls": 0,
         "weightKB": 272
       },
@@ -4878,11 +4878,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 1532,
-          "tbtMs": 56,
+          "lcpMs": 753,
+          "tbtMs": 60,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-22T17:23:41.158Z",
+          "fetched": "2026-12-22T17:38:59.952Z",
           "version": "13.6.0"
         }
       ],
@@ -4891,7 +4891,7 @@
   },
   "history": [
     {
-      "date": "2026-12-22T17:21:07.086Z",
+      "date": "2026-12-22T17:36:24.093Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4902,7 +4902,7 @@
       ]
     },
     {
-      "date": "2026-12-22T17:21:07.086Z",
+      "date": "2026-12-22T17:36:24.093Z",
       "modes": [
         "desktop",
         "mobile",

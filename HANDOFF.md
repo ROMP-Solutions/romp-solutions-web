@@ -14,10 +14,11 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 6. „had“ v pozadí (oblá trasa až přes patičku, tlumený), plynulý přechod pozadí Ukázky, přepnutí „Bez animací“ bez skoku, karta Blendscan s telefonem, bez linek mezi sekcemi a bez odkazů v Týmu | 6ba59da | 22:35 | 23:45 | ~2 h (agent; 2× plná brána – 1. NEPROŠLA na TBT hada, 6× zastavená kvůli dalším úpravám) | __ h |
 | 7. projekty v opačném pořadí (Blendscan, MADMONQ, weby od Sladovny po apecka.com) | 9f09035 | 23:05 | 23:40 | ~35 min (agent; 2× plná brána – 1. NEPROŠLA na pokrytí okna /en/ desktop 28,7 %) | __ h |
 | 8. weby (Sladovna, Pan Kravata, Kellman), pak MADMONQ a Blendscan na konci; apecka.com vyřazena | 7d5dabb | 23:42 | 00:15 | ~35 min (agent; 1× plná brána, 1× zastavená kvůli další úpravě) | __ h |
-| 9. obsah podle nových pravidel: služba 04 „3D konfigurátory produktů“, služby 02 a 03 přejmenované, tým, typy projektu, text o osobních údajích, patička se společnou značkou, meta description (pravidla zvlášť: 312a3d1; mezi tím starter:update 6b18020) | (tento) | 2026-12-08 21:35 | 2026-12-09 23:40 | ~1 h 15 min (agent; 2× plná brána à 14 min – 1. NEPROŠLA na rozpočet scrollu = chyba měření stohu, opraveno ve starteru F6; čekání na starter mimo čas agenta) | Tonyho čas: __ h |
+| 9. obsah podle nových pravidel: služba 04 „3D konfigurátory produktů“, služby 02 a 03 přejmenované, tým, typy projektu, text o osobních údajích, patička se společnou značkou, meta description (pravidla zvlášť: 312a3d1; mezi tím starter:update 6b18020) | d7df949 | 2026-12-08 21:35 | 2026-12-09 23:40 | ~1 h 15 min (agent; 2× plná brána à 14 min – 1. NEPROŠLA na rozpočet scrollu = chyba měření stohu, opraveno ve starteru F6; čekání na starter mimo čas agenta) | Tonyho čas: __ h |
 | 10.0 rozdělané změny v repu před logem: nic k commitu (jen netrackované `src-originals/`, zůstává mimo git – Tony) | – | 2026-12-22 16:55 | 17:05 | ~10 min (agent; kontrola stavu repa, plán) | Tonyho čas: __ h |
 | 10.1 logo v2 (patch od Tonyho): noha kopíruje bříško P, díra v P se stěnami, matná kapka, tmavší boky P, „ROMP Solutions“ v hlavičce | 79085eb | 17:05 | 18:18 | ~1 h 15 min (agent; 3× plná brána – 1. a 2. NEPROŠLA na TBT = výkyv stroje, viz Měření; A/B před / po patchem) | Tonyho čas: __ h |
-| 10.2 značka v mobilní hlavičce: logo + „ROMP“ vlevo, vypínač animací bez viditelného textu | (tento) | 18:18 | 18:36 | ~20 min (agent; 1× plná brána) | Tonyho čas: __ h |
+| 10.2 značka v mobilní hlavičce: logo + „ROMP“ vlevo, vypínač animací bez viditelného textu | 64e6a35 | 18:18 | 18:36 | ~20 min (agent; 1× plná brána) | Tonyho čas: __ h |
+| 10.3 úklid: BRIEF (10. kolo), HANDOFF (hashe, popis hlavičky a nohy, nález pro starter, Zbývá) | (tento) | 18:36 | 18:52 | ~15 min (agent; 1× plná brána) | Tonyho čas: __ h |
 
 ## Hotovo
 ### 10. kolo: logo v2 podle feedbacku zvenku (2026-12-22, Tony)
@@ -43,9 +44,16 @@ Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je 
   i na 360 px. Ověřeno `/` a `/en/` na 360 / 390 / 412 / 899 px (+ reduced a bez JS na 360 px): vodorovné přetečení
   0 px, hlavička 64 px, prvky se nepřekrývají a nejsou mimo hlavičku, všechny cíle ≥ 44 × 44 px, vypínač dohledatelný
   podle názvu (role button), bez JS skrytý; snímky `screens/header-mobile/`. Probe `header` OK (1440, 390, 360 px).
+- **3. Úklid:** BRIEF (úpravy 10. kola, logo v §5), HANDOFF (hashe commitů, popis hlavičky a dobarvení nohy, Zbývá).
 - **Nálezy (neměněno, čeká na Tonyho):** ve 3D je mezera pod bříškem poloviční proti 2D – zkosení (`bevelSize` 0,022 =
   ~4 px) rozšíří obrys P i nohy (tak i před patchem). Horní zkosená hrana nohy má tenký růžový odlesk (p 1: 196 px,
   s ukazatelem až 345 px; před patchem 203 px) – boky nohy (`RED.side`) by šly zmatnit jako kapka.
+
+### Kandidát do nálezů starteru: díra v ExtrudeGeometry
+ExtrudeGeometry: díra musí mít opačný směr než obrys, jinak u obrysu po směru hodin chybí její stěny (three.js směr
+děr u takového obrysu neopraví → stěny otvoru mají normály dovnitř a backface culling je skryje, díra vypadá
+namalovaná). Týká se `registerShape()` / plochých tvarů jádra s otvorem; pro starter: test, že díra má stěny
+(počet trojúhelníků boků otvoru > 0, nebo snímek zboku).
 
 ### 9. kolo: obsah podle pravidel „Kdo jsme“ a „Právní minimum“ (2026-12-08/09, Tony)
 Jen obsah, žádné nové efekty; layout jen tam, kde to obsah vyžadoval. Pravidla v CLAUDE.md commitnutá zvlášť (312a3d1).
@@ -105,7 +113,7 @@ vidět jen plná plocha karty → pokrytí okna 28,7 % (chyba); teď 34,9 %.
   Kontakty firmy chybí (pole prázdná → na stránce se nezobrazí). U projektů se neuvádí, kdo co dělal, ani PekneWeby.
   Jen doložitelná tvrzení: Integrace = projekty z portfolia a CV, čísla v Ukázce = poslední brána (zdroj v komentáři).
   Bez výčtu technologií (nástroj se volí podle projektu) a bez LinkedIn odkazů.
-- **Stránky** `/` a `/en/` z `src/components/Home.astro`; hlavička: logo vlevo (desktop), navigace, EN/CZ, CTA, klidný režim.
+- **Stránky** `/` a `/en/` z `src/components/Home.astro`; hlavička: logo vlevo (desktop i mobil), navigace (desktop), EN/CZ, CTA, klidný režim.
 - **Sekce (pořadí):** hero (3D logo uprostřed, nadpis po stranách, bílé CTA) → 01 Služby (`data-stack`: weby,
   Shoptet / Shopify, integrace a automatizace s doklady z projektů) → 02 Ukázka (co se stalo, přepínač animací =
   klidný režim, ověřená čísla) → 03 Reference „Na čem jsme pracovali“ (4 okna prohlížeče s celostránkovým screenshotem:
@@ -113,8 +121,9 @@ vidět jen plná plocha karty → pokrytí okna 28,7 % (chyba); teď 34,9 %.
   (PNG portréty, `data-reveal="circle"`, paralaxa sloupců v CSS) → 05 Postup (časová osa 4 kroků, osa se kreslí CSS
   scroll-driven) → 06 Kontakt (červený šikmý panel + formulář s dlaždicemi a čipy, neodesílá) → patička.
   Priorita obsahu (Tony): weby → doplňky → integrace. Hlavní CTA = bílé zkosené tlačítko s červeným tahem.
-  Hero: „Weby, e-shopy a integrace na míru.“ (ne jen scroll weby, bez „malých firem“). Hlavička desktop: logo R +
-  nápis „omp Solutions“ (Bricolage, „omp“ 800 ve výšce písmene loga, „Solutions“ 300; `.site-wordmark`, aria-hidden).
+  Hero: „Weby, e-shopy a integrace na míru.“ (ne jen scroll weby, bez „malých firem“). Hlavička: logo + nápis
+  „ROMP Solutions“ (Bricolage, „ROMP“ 800 zúžené, „Solutions“ 300; `.site-wordmark`, aria-hidden; 10. kolo: dřív R z loga
+  + „omp“, četlo se jako „Pomp“); pod 900 px jen „ROMP“ a vypínač animací bez viditelného textu (přístupný název zůstává).
   Hlavička = pás přes celou šířku, obsah zarovnaný na šířku `.wrap` (i na širokých monitorech), pozadí s rozmazáním až po
   odscrollování (`html.scrolled`). Nadpis hera po řádcích (`|` v datech = konec řádku na desktopu, max. 4,75rem).
   Nápověda ke scrollu (`[data-hint]` v heru, vpravo dole): po 2,5 s bez scrollu na začátku / v heru, při scrollu zmizí.
@@ -123,7 +132,8 @@ vidět jen plná plocha karty → pokrytí okna 28,7 % (chyba); teď 34,9 %.
 - **3D logo** `src/site-effects/logo3d/` (index.ts = hlavní vlákno a 2D vrstvy, worker.ts, scene.ts = three.js, logo.ts =
   geometrie + dráha `motionAt()`): na začátku červená kapka, z ní při scrollu vytečou proudy (trubičky, jedna geometrie),
   krouží proti otáčení P (P se otočí o 360°) širším vírem bez průniku písmenem, oběhnou před P a stáhnou se do středu
-  nohy R; z jejího středu se kruhově rozlije červená do tvaru nohy (plocha kruh ∩ rovnoběžník počítaná ve workeru,
+  nohy R; z jejího středu se kruhově rozlije červená do tvaru nohy (tvar nohy ořezaný kruhem, počítaný ve workeru;
+  horní hrana nohy kopíruje bříško P, 10. kolo;
   stejný materiál jako hotové čelo), před tím z nohy není vidět nic; po dobarvení ji nahradí plná 3D noha. Desktop sticky 110svh, mobil složení 2,1 s po načtení. Jen
   `MeshStandardMaterial` bez vlastních shaderů a ořezu (překlad shaderů v GPU blokoval hlavní vlákno → TBT až 390 ms).
   Rozměr plátna z `ResizeObserver` (ne `getBoundingClientRect` v každém snímku), 2D vrstvy se během 3D nepřepočítávají.
@@ -245,6 +255,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 10.1 `/en/` | 100 · 100 · 100 · 100 | 56 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
 | 10.2 `/` | 100 · 100 · 100 · 100 | 86 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | PROŠLO |
 | 10.2 `/en/` | 100 · 100 · 100 · 100 | 54 / 150 ms | 752 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
+| 10.3 `/` | 100 · 100 · 100 · 100 | 63 / 150 ms | 1531 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | PROŠLO |
+| 10.3 `/en/` | 100 · 100 · 100 · 100 | 53 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
+
+Úkol 10.3 (jen dokumentace): CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí (min
+/ a /en/ desktop 38,3 %, mobil 59,5 / 65,1 %), brána 13 min 46 s (2026-12-22 18:50), GPU ano.
 
 Úkol 10.2: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK (header bez nálezu na 1440 / 390 / 360 px), invariants
 18 varování pokrytí (min / a /en/ desktop 38,3 %, mobil 59,5 / 65,1 % bez varování), brána 13 min 45 s (2026-12-22 18:34), GPU ano.
@@ -276,7 +291,8 @@ invariants OK (23 varování pokrytí), doba brány 13 min 8 s, GPU ano.
 Úkol 2: CLS při scrollu 0 všude, 0 chyb konzole, bez JS 0 skrytých. Probe registry, cls, header, calm, fonts OK;
 invariants OK, **20 varování** pokrytí (30–50 %). Doba `npm run gate` 14 min. GPU: ano.
 **TBT na tomto stroji hodně kolísá** (stejný build 20–330 ms mezi běhy Lighthouse; dlouhé úlohy bez skriptu kolem
-prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat rezervu.
+prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat rezervu. 10. kolo: příčinou byly aplikace na GPU
+(Wallpaper Engine, hra) – **před bránou je zavřít** (pak TBT 1–100 ms ve všech 18 bězích tří bran).
 
 ## Zbývá
 - **BLOKUJÍCÍ pro produkci:** Demo 3D konfigurátoru + odkaz v kartě 04 (`configuratorDemo` v `src/data/site.ts`,
@@ -297,7 +313,11 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
   Projektová stránka → web na `https://romp-solutions.github.io/romp-solutions-web/`. Nastavit v repu (Tony):
   Pages → Source: GitHub Actions; proměnné `SITE_URL=https://romp-solutions.github.io`, `BASE_PATH=/romp-solutions-web/`;
   pak Actions → Run workflow. S vlastní doménou později `SITE_URL=https://domena.cz`, `BASE_PATH=/`.
+- **Logo 3D (neblokující, rozhodne Tony):** (a) mezera pod bříškem je ve 3D poloviční proti 2D (9–11 vs 20–22 px na
+  1440×900) – zkosení hran (`BEVEL.s` 0,022) rozšíří obrys P i nohy o ~4 px; (b) horní zkosená hrana nohy má tenký
+  růžový odlesk (boky nohy `RED.side`, i před 10. kolem) – šlo by zmatnit jako kapku (`RED.drop`). Snímky `screens/logo-v2/`.
 - Čísla v Ukázce aktualizovat po každém měření (ručně z brány, horší z obou stránek; zvážit generování z `gate.json`).
 - Zástupné výšky `.cv` sekcí v `site.css` přeměřit při velké změně obsahu.
 - 3D logo na skutečném iPhonu / Safari neověřené (Playwright WebKit nemá OffscreenCanvas → 2D skládání).
-- `src-originals/` (originály portrétů, skripty, modely) není v gitu – rozhodnout, kam patří.
+- `src-originals/` (originály portrétů a skripty úprav, 77 KB; modely v ní nejsou) není v gitu – 2026-12-22 Tony: zatím
+  necommitovat; rozhodnout, kam patří.

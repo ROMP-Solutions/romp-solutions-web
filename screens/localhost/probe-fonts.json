@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T17:30:59.874Z",
+  "date": "2026-12-22T17:46:18.095Z",
   "delayMs": 3000,
   "label": "",
   "runs": {
@@ -9,7 +9,7 @@
       "slowShifts": [
         {
           "v": 0.0017,
-          "t": 3116,
+          "t": 3118,
           "src": [
             "P.hero-lead",
             "NAV.site-header-nav"
@@ -17,7 +17,7 @@
         },
         {
           "v": 0.0011,
-          "t": 3041,
+          "t": 3048,
           "src": [
             "#text",
             "#text"
@@ -26,7 +26,7 @@
       ],
       "fontsReadyMs": {
         "reference": 144,
-        "slow": 3124
+        "slow": 3126
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,
@@ -40,14 +40,14 @@
       "slowShifts": [
         {
           "v": 0.0027,
-          "t": 3039,
+          "t": 3046,
           "src": [
             "#text"
           ]
         },
         {
           "v": 0.0013,
-          "t": 3103,
+          "t": 3107,
           "src": [
             "#text",
             "DIV.site-header-cta"
@@ -55,8 +55,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 135,
-        "slow": 3111
+        "reference": 120,
+        "slow": 3109
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,
@@ -65,12 +65,12 @@
       "errors": []
     },
     "en/ desktop": {
-      "clsLoadReference": 0.0054,
+      "clsLoadReference": 0,
       "clsLoadSlowFont": 0.0029,
       "slowShifts": [
         {
           "v": 0.0015,
-          "t": 3105,
+          "t": 3107,
           "src": [
             "P.hero-lead",
             "NAV.site-header-nav"
@@ -78,7 +78,7 @@
         },
         {
           "v": 0.0014,
-          "t": 3054,
+          "t": 3043,
           "src": [
             "#text",
             "#text"
@@ -86,8 +86,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 122,
-        "slow": 3135
+        "reference": 121,
+        "slow": 3130
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,
@@ -101,7 +101,7 @@
       "slowShifts": [
         {
           "v": 0.0539,
-          "t": 3047,
+          "t": 3039,
           "src": [
             "#text",
             "#text"
@@ -109,8 +109,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 132,
-        "slow": 3115
+        "reference": 119,
+        "slow": 3118
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,
