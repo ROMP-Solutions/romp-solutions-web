@@ -25,7 +25,8 @@ export type SceneApi = { state: (s: State) => void };
 const [CX, CY] = LOGO.center;
 const v = (pt: readonly [number, number]): [number, number] => [(pt[0] - CX) / K, (CY - pt[1]) / K];
 const DEPTH = 0.32;
-const BEVEL = { t: 0.03, s: 0.022 };
+/** s = o kolik zkosení rozšíří obrys do stran: 0,022 (~4 px) zúžilo mezeru pod bříškem P na polovinu 2D (10. kolo) */
+const BEVEL = { t: 0.03, s: 0.008 };
 /** canvas přesahuje výřez loga o 20 % na každou stranu (LogoStage.astro: inset -20 %) */
 const BLEED = 1.4;
 const FOV = 28;
@@ -74,8 +75,10 @@ function shapeR() {
  * kov nemá difuzní složku a odlesk má barvu `color` → odstín zůstane červený. Čelo: color černá + metalness 1 =
  * žádný odlesk, jen emisivní #FF3355 (přesně). Boky a proudy: color = násobek červené (odlesky v jejím odstínu)
  * + emisivita tak, aby součet nepřetekl 1. Stejný MeshStandardMaterial = žádný nový program shaderu.
+ * Boky matné (rough 0,85, slabý envMap): lesklé boky dávaly světlou růžovou linku na horní hraně nohy; k a emisivita
+ * nižší než u kapky, aby bok zůstal tmavší než čelo (hloubka).
  */
-const RED = { side: { k: 0.75, emissive: 0.3, env: 0.6, rough: 0.45 }, stream: { k: 0.9, emissive: 0.6, env: 0.35, rough: 0.32 }, drop: { k: 0.55, emissive: 0.45, env: 0.2, rough: 0.85 } };
+const RED = { side: { k: 0.45, emissive: 0.3, env: 0.2, rough: 0.85 }, stream: { k: 0.9, emissive: 0.6, env: 0.35, rough: 0.32 }, drop: { k: 0.55, emissive: 0.45, env: 0.2, rough: 0.85 } };
 
 /** vytažený díl s pivotem v těžišti; přední stěna v z = 0; red = červený díl (barva hlídaná proti přetečení) */
 function part(shape: Shape, pivot: readonly [number, number], color: string, mobile: boolean, red = false) {

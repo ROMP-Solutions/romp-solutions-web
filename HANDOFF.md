@@ -18,9 +18,26 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 10.0 rozdělané změny v repu před logem: nic k commitu (jen netrackované `src-originals/`, zůstává mimo git – Tony) | – | 2026-12-22 16:55 | 17:05 | ~10 min (agent; kontrola stavu repa, plán) | Tonyho čas: __ h |
 | 10.1 logo v2 (patch od Tonyho): noha kopíruje bříško P, díra v P se stěnami, matná kapka, tmavší boky P, „ROMP Solutions“ v hlavičce | 79085eb | 17:05 | 18:18 | ~1 h 15 min (agent; 3× plná brána – 1. a 2. NEPROŠLA na TBT = výkyv stroje, viz Měření; A/B před / po patchem) | Tonyho čas: __ h |
 | 10.2 značka v mobilní hlavičce: logo + „ROMP“ vlevo, vypínač animací bez viditelného textu | 64e6a35 | 18:18 | 18:36 | ~20 min (agent; 1× plná brána) | Tonyho čas: __ h |
-| 10.3 úklid: BRIEF (10. kolo), HANDOFF (hashe, popis hlavičky a nohy, nález pro starter, Zbývá) | (tento) | 18:36 | 18:52 | ~15 min (agent; 1× plná brána) | Tonyho čas: __ h |
+| 10.3 úklid: BRIEF (10. kolo), HANDOFF (hashe, popis hlavičky a nohy, nález pro starter, Zbývá) | cc86bd7 | 18:36 | 18:52 | ~15 min (agent; 1× plná brána) | Tonyho čas: __ h |
+| 11.1 logo 3D: mezera pod bříškem (`BEVEL.s` 0,022 → 0,008) a matné boky nohy (`RED.side`) – **commit s výjimkou bez prošlé brány (Tony)** | (tento) | 21:42 | 23:00 | ~1 h 20 min (agent; 2× plná brána NEPROŠLA na TBT = stroj, A/B 5× před / po) | Tonyho čas: __ h |
 
 ## Hotovo
+### 11. kolo: rozhodnutí k nálezům loga 3D (2026-12-22, Tony)
+- **1. Mezera pod bříškem:** `scene.ts` `BEVEL.s` 0,022 → 0,008 (`BEVEL.t` 0,03 beze změny; `logo.ts`, `legFill`
+  a kamera beze změny). Desktop 1440×900, GPU, p = 1, stejné měření jako v 10. kole: mezera ve 3D **9–11 px → 15–16 px**
+  (2D 20–22 px, tj. ~73 %; zbytek = perspektiva, nedorovnáno). Ukazatel vlevo 15–18 px (dřív 9–12), vpravo 8–15 px
+  (dřív 3–10). Přechod výplně na 3D nohu (p 0,86 → 0,87, plochá výplň bez zkosení → noha se zkosením): obrys nohy
+  poskočí o 2–3 px nahoru / doleva (redBox 289/423/542/610 → 287/420/543/610; se starým zkosením 5–6 px:
+  → 284/417/546/611).
+- **2. Odlesk na horní hraně nohy:** `RED.side` = { k 0,45, emissive 0,3, env 0,2, rough 0,85 } (`RED.stream`, `RED.drop`
+  beze změny). p = 1, ukazatel uprostřed: horní hrana dřív #ED6B77 (relativní jas 0,30, o 23 % světlejší než čelo =
+  světlá linka), teď #EE4E62 (0,245 ≈ čelo 0,243, méně sytá) → žádná světlá linka. Boky s ukazatelem u okraje: pravý bok
+  (ukazatel vlevo) #F26271 → #EE495D (jas 0,237, od čela ho odliší hlavně menší sytost), levý bok (vpravo) #D35462 →
+  #C63549 (0,151, zřetelně tmavší). Čelo nohy ve všech polohách přesně #FF3355; 0 chyb konzole.
+- Snímky a čísla `screens/logo-11/` (`3d-p1-ukazatel-stred / vlevo / vpravo`, `3d-p086` / `3d-p087` přechod, `zoom-*`
+  = výřez nohy 3×; `pred-zoom-*` = staré `RED.side`, `pred-bevel-*` = staré zkosení; `report*.json`).
+- **Brána NEPROŠLA 2× na TBT** (viz Měření), commit s výjimkou na pokyn Tonyho.
+
 ### 10. kolo: logo v2 podle feedbacku zvenku (2026-12-22, Tony)
 Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je moc lesklá.
 - **0. Rozdělané změny:** v repu žádné sledované změny, stash prázdný; jediné netrackované `src-originals/`
@@ -47,7 +64,8 @@ Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je 
 - **3. Úklid:** BRIEF (úpravy 10. kola, logo v §5), HANDOFF (hashe commitů, popis hlavičky a dobarvení nohy, Zbývá).
 - **Nálezy (neměněno, čeká na Tonyho):** ve 3D je mezera pod bříškem poloviční proti 2D – zkosení (`bevelSize` 0,022 =
   ~4 px) rozšíří obrys P i nohy (tak i před patchem). Horní zkosená hrana nohy má tenký růžový odlesk (p 1: 196 px,
-  s ukazatelem až 345 px; před patchem 203 px) – boky nohy (`RED.side`) by šly zmatnit jako kapka.
+  s ukazatelem až 345 px; před patchem 203 px) – boky nohy (`RED.side`) by šly zmatnit jako kapka. → Obojí opraveno
+  v 11. kole.
 
 ### Kandidát do nálezů starteru: díra v ExtrudeGeometry
 ExtrudeGeometry: díra musí mít opačný směr než obrys, jinak u obrysu po směru hodin chybí její stěny (three.js směr
@@ -257,6 +275,17 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 10.2 `/en/` | 100 · 100 · 100 · 100 | 54 / 150 ms | 752 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
 | 10.3 `/` | 100 · 100 · 100 · 100 | 63 / 150 ms | 1531 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | PROŠLO |
 | 10.3 `/en/` | 100 · 100 · 100 · 100 | 53 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
+| 11.1 `/` | 81 · 100 · 100 · 100 | 764 / 150 ms | 754 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | NEPROŠLO (výjimka Tony) |
+| 11.1 `/en/` | 97 · 100 · 100 · 100 | 191 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | NEPROŠLO (výjimka Tony) |
+
+Úkol 11.1: tabulka = 2. brána (2026-12-22 22:53, 14 min 18 s). 1. brána (22:02, 14 min 10 s): `/` 88 · 100 · 100 · 100,
+TBT 465 ms; `/en/` 99 · 100 · 100 · 100, TBT 117 ms. Obě: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK,
+invariants 19 varování pokrytí, GPU ano. TBT jednotlivých běhů s GPU 74–843 ms, bez GPU `/` 114–134 ms, `/en/` 19–24 ms;
+TBT dělá dlouhá úloha bez skriptu kolem 600–760 ms (3D logo startuje až po LCP + nečinnosti ~2,3 s ve workeru).
+Na stroji běžela hra (FishaoGame), WebView `sidekick.exe` (15 % GPU), Wallpaper Engine, Steam, Discord – Tony je
+nezavřel. **A/B Lighthouse 5× na stránku, střídavě:** A = `cc86bd7` (před) `/` medián 274 ms (47–555), `/en/` 133 ms
+(31–189); B = se změnou `/` 353 ms (89–604), `/en/` 155 ms (115–461) → rozsahy se překrývají, rozpočet nesplní ani A,
+který v 10.3 prošel s 63 ms. **Commit s výjimkou (Tony 2026-12-22): bránu zopakovat na stroji bez aplikací na GPU.**
 
 Úkol 10.3 (jen dokumentace): CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí (min
 / a /en/ desktop 38,3 %, mobil 59,5 / 65,1 %), brána 13 min 46 s (2026-12-22 18:50), GPU ano.
@@ -313,9 +342,8 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
   Projektová stránka → web na `https://romp-solutions.github.io/romp-solutions-web/`. Nastavit v repu (Tony):
   Pages → Source: GitHub Actions; proměnné `SITE_URL=https://romp-solutions.github.io`, `BASE_PATH=/romp-solutions-web/`;
   pak Actions → Run workflow. S vlastní doménou později `SITE_URL=https://domena.cz`, `BASE_PATH=/`.
-- **Logo 3D (neblokující, rozhodne Tony):** (a) mezera pod bříškem je ve 3D poloviční proti 2D (9–11 vs 20–22 px na
-  1440×900) – zkosení hran (`BEVEL.s` 0,022) rozšíří obrys P i nohy o ~4 px; (b) horní zkosená hrana nohy má tenký
-  růžový odlesk (boky nohy `RED.side`, i před 10. kolem) – šlo by zmatnit jako kapku (`RED.drop`). Snímky `screens/logo-v2/`.
+- **Brána bez výjimky:** commit 11.1 prošel bez PROŠLO (TBT = stroj s hrou a aplikacemi na GPU). Před nasazením
+  `npm run gate` znovu na stroji bez aplikací na GPU (nebo na jiném stroji).
 - Čísla v Ukázce aktualizovat po každém měření (ručně z brány, horší z obou stránek; zvážit generování z `gate.json`).
 - Zástupné výšky `.cv` sekcí v `site.css` přeměřit při velké změně obsahu.
 - 3D logo na skutečném iPhonu / Safari neověřené (Playwright WebKit nemá OffscreenCanvas → 2D skládání).
