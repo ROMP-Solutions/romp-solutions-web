@@ -5,8 +5,8 @@ import { LOGO, K, motionAt } from './logo';
 
 /**
  * PROTOTYP EFEKTU WEBU (kandidát do starteru: logo3d, viz HANDOFF.md). Hlavní moment hera: bílé P se otočí o 360°
- * a červené proudy (jako voda) krouží proti jeho otáčení kolem dolní části P, srovnají se do šikmých pruhů a noha R
- * se z nich naplní zdola nahoru; nakonec zacvakne (dráha motionAt v logo.ts).
+ * a červené proudy (jako voda) krouží proti jeho otáčení kolem dolní části P, stáhnou se do středu nohy R a noha
+ * (horní hrana kopíruje bříško P) se z něj vyplní ke krajům; nakonec zacvakne (dráha motionAt v logo.ts).
  *
  * Slovník: trigger hero [data-logo3d] → rozsah desktop sticky 110svh (rodič 210svh, CSS .motion, top top →
  * bottom bottom = sticky bez dojezdu), mobil bez sticky: 2,1 s po načtení (zpoždění 0,3 s, power1.inOut; scroll

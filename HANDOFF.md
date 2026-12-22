@@ -15,8 +15,30 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 7. projekty v opačném pořadí (Blendscan, MADMONQ, weby od Sladovny po apecka.com) | 9f09035 | 23:05 | 23:40 | ~35 min (agent; 2× plná brána – 1. NEPROŠLA na pokrytí okna /en/ desktop 28,7 %) | __ h |
 | 8. weby (Sladovna, Pan Kravata, Kellman), pak MADMONQ a Blendscan na konci; apecka.com vyřazena | 7d5dabb | 23:42 | 00:15 | ~35 min (agent; 1× plná brána, 1× zastavená kvůli další úpravě) | __ h |
 | 9. obsah podle nových pravidel: služba 04 „3D konfigurátory produktů“, služby 02 a 03 přejmenované, tým, typy projektu, text o osobních údajích, patička se společnou značkou, meta description (pravidla zvlášť: 312a3d1; mezi tím starter:update 6b18020) | (tento) | 2026-12-08 21:35 | 2026-12-09 23:40 | ~1 h 15 min (agent; 2× plná brána à 14 min – 1. NEPROŠLA na rozpočet scrollu = chyba měření stohu, opraveno ve starteru F6; čekání na starter mimo čas agenta) | Tonyho čas: __ h |
+| 10.0 rozdělané změny v repu před logem: nic k commitu (jen netrackované `src-originals/`, zůstává mimo git – Tony) | – | 2026-12-22 16:55 | 17:05 | ~10 min (agent; kontrola stavu repa, plán) | Tonyho čas: __ h |
+| 10.1 logo v2 (patch od Tonyho): noha kopíruje bříško P, díra v P se stěnami, matná kapka, tmavší boky P, „ROMP Solutions“ v hlavičce | (tento) | 17:05 | 18:20 | ~1 h 15 min (agent; 3× plná brána – 1. a 2. NEPROŠLA na TBT = výkyv stroje, viz Měření; A/B před / po patchem) | Tonyho čas: __ h |
 
 ## Hotovo
+### 10. kolo: logo v2 podle feedbacku zvenku (2026-12-22, Tony)
+Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je moc lesklá.
+- **0. Rozdělané změny:** v repu žádné sledované změny, stash prázdný; jediné netrackované `src-originals/`
+  (originály portrétů + skripty) zůstává mimo git (Tony). Nic necommitnuto.
+- **1. Logo v2** (patch `romp-logo-v2.patch` od Tonyho, aplikovaný beze změny): noha R = horní hrana kopíruje bříško P
+  s mezerou 3,24 (oblouk r 23,76 kolem středu bříška), `LOGO.r` / `pivot.r` / `LOGO.shape.r` (start / flat / arc / foot)
+  v `logo.ts`; z něj 2D vrstvy hera, logo v hlavičce, `favicon.svg` a `romp-doplnek.svg`. `scene.ts`: otvor P opačným
+  směrem než obrys (jinak bez stěn), dobarvení nohy = noha ořezaná kruhem (noha je nahoře konkávní), kapka vlastní
+  `MeshStandardMaterial` (matná, stejný typ = žádný nový program), boky P tmavší (× 0,5, roughness 0,6, env 0,7).
+  Nápis v hlavičce „ROMP Solutions“ místo „omp Solutions“. Dráha `motionAt`, délka hera, `--tah` a barvy beze změny.
+  Dorovnané komentáře (`scene.ts`, `index.ts`), které nohu popisovaly jako rovnoběžník / šikmé pruhy.
+- **Ověření** (desktop 1440×900, GPU AMD RX 6600, snímky `screens/logo-v2/`, čísla `report.json`; „před“ = build d7df949):
+  p 0 kapka bez lesklých bodů (0 px, před 1261 px), v otvoru P levá vnitřní stěna (před bez stěn); p 0,72 výplň = kruh
+  uvnitř nohy, p 0,8 výplň v tvaru nohy, v mezeře pod P 0 červených px; p 1 čelo nohy #FF3355, mezera pod bříškem
+  2D 20–22 px / 3D 9–11 px, čelo nohy 3D × 2D 0–2 px (289/423/544/610 vs 289/423/542/610), čelo P 1–2 px;
+  ukazatel vlevo / vpravo: noha P neprotíná (min. mezera 9 / 3 px). `?nogl`, reduced, klidný režim, bez JS = nové 2D logo, 0 chyb.
+- **Nálezy (neměněno, čeká na Tonyho):** ve 3D je mezera pod bříškem poloviční proti 2D – zkosení (`bevelSize` 0,022 =
+  ~4 px) rozšíří obrys P i nohy (tak i před patchem). Horní zkosená hrana nohy má tenký růžový odlesk (p 1: 196 px,
+  s ukazatelem až 345 px; před patchem 203 px) – boky nohy (`RED.side`) by šly zmatnit jako kapka.
+
 ### 9. kolo: obsah podle pravidel „Kdo jsme“ a „Právní minimum“ (2026-12-08/09, Tony)
 Jen obsah, žádné nové efekty; layout jen tam, kde to obsah vyžadoval. Pravidla v CLAUDE.md commitnutá zvlášť (312a3d1).
 - **Soubory:** `src/data/site.ts` (CZ i EN), `src/components/Home.astro` (seznam karty jen když není prázdný, text
@@ -211,6 +233,16 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 8. `/en/` | 100 · 100 · 100 · 100 | 55 / 150 ms | 753 ms `h1 span.ht` | 797 KB / 6 MB | piny 0/2, řízený 6,3/10 obr., délka 13,5 obr. | PROŠLO |
 | 9. `/` | 99 · 100 · 100 · 100 | 111 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr. (nové měření), délka 14,33 obr. | PROŠLO |
 | 9. `/en/` | 99 · 100 · 100 · 100 | 92 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr. (nové měření), délka 14,54 obr. | PROŠLO |
+| 10.1 `/` | 100 · 100 · 100 · 100 | 61 / 150 ms | 1530 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | PROŠLO |
+| 10.1 `/en/` | 100 · 100 · 100 · 100 | 56 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
+
+Úkol 10.1: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí (min / desktop 38,3 %,
+/en/ desktop 38,3 %, mobil 59,5 / 65,1 % bez varování), brána 13 min 46 s (2026-12-22 18:17), GPU ano. **1. a 2. brána
+NEPROŠLY na TBT** (`/en/` 415 ms, pak `/` 582 ms; Perf 85): jedna dlouhá úloha bez skriptu kolem prvního vykreslení
+(60–918 ms). A/B Lighthouse 5× na stránku, střídavě: build před patchem `/` medián 411 ms, `/en/` 118 ms; s patchem 112 /
+115 ms → patch TBT nezhoršuje. Příčina: na stroji běžely aplikace na GPU (Wallpaper Engine, hra); po zavření hry TBT
+51–63 ms ve všech 6 bězích. **Pravidlo pro měření: před bránou zavřít aplikace, které používají GPU.**
+LCP `/` 1530 ms = simulace Lighthouse (stejný prvek, jako v 6. kole), Perf 100.
 
 Úkol 9: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 19 varování pokrytí (min / desktop 38,3 %
 (8. kolo 34,4 %), /en/ desktop 38,3 % (8. kolo 38,8 %, −0,5 p. b., pořád pásmo varování), mobil bez varování), stoh

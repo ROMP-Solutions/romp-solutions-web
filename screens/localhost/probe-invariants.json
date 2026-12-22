@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09T22:24:59.458Z",
+  "date": "2026-12-22T17:13:44.319Z",
   "base": "http://localhost:4400",
   "pages": {
     "/ desktop": {
@@ -22,17 +22,17 @@
         {
           "y": 0,
           "at": "0.0 obr.",
-          "pct": 44
+          "pct": 47.8
         },
         {
           "y": 450,
           "at": "0.5 obr.",
-          "pct": 51.7
+          "pct": 49.8
         },
         {
           "y": 900,
           "at": "1.0 obr.",
-          "pct": 45.9
+          "pct": 53.6
         },
         {
           "y": 1350,
@@ -171,8 +171,8 @@
         }
       ],
       "warnings": [
-        "0.0 obr. (y 0): 44 % (probe-invariants-_-desktop-0.jpg)",
-        "1.0 obr. (y 900): 45.9 % (probe-invariants-_-desktop-900.jpg)",
+        "0.0 obr. (y 0): 47.8 % (probe-invariants-_-desktop-0.jpg)",
+        "0.5 obr. (y 450): 49.8 % (probe-invariants-_-desktop-450.jpg)",
         "2.0 obr. (y 1800): 49.8 % (probe-invariants-_-desktop-1800.jpg)",
         "2.5 obr. (y 2250): 40.7 % (probe-invariants-_-desktop-2250.jpg)",
         "3.0 obr. (y 2700): 42.1 % (probe-invariants-_-desktop-2700.jpg)",
@@ -380,7 +380,7 @@
         {
           "what": "pokrytí okna v 31 krocích",
           "ok": true,
-          "detail": "min 38.3 % (4.0 obr.), varování 9"
+          "detail": "min 38.3 % (4.0 obr.), varování 8"
         },
         {
           "what": "stack-on #stack: každá karta po dosednutí celá, opacity 1, bez filtru",
@@ -395,17 +395,17 @@
         {
           "y": 0,
           "at": "0.0 obr.",
-          "pct": 47.8
+          "pct": 45.9
         },
         {
           "y": 450,
           "at": "0.5 obr.",
-          "pct": 51.7
+          "pct": 53.6
         },
         {
           "y": 900,
           "at": "1.0 obr.",
-          "pct": 49.8
+          "pct": 53.6
         },
         {
           "y": 1350,
@@ -549,8 +549,7 @@
         }
       ],
       "warnings": [
-        "0.0 obr. (y 0): 47.8 % (probe-invariants-_en_-desktop-0.jpg)",
-        "1.0 obr. (y 900): 49.8 % (probe-invariants-_en_-desktop-900.jpg)",
+        "0.0 obr. (y 0): 45.9 % (probe-invariants-_en_-desktop-0.jpg)",
         "2.0 obr. (y 1800): 47.8 % (probe-invariants-_en_-desktop-1800.jpg)",
         "2.5 obr. (y 2250): 40.7 % (probe-invariants-_en_-desktop-2250.jpg)",
         "3.0 obr. (y 2700): 42.1 % (probe-invariants-_en_-desktop-2700.jpg)",

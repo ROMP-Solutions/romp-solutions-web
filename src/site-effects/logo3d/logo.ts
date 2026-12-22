@@ -3,18 +3,18 @@
  * LogoStage.astro, favicon) i 3D (scene.ts vytáhne stejné tvary). Bez importů: čte ho i worker.
  *
  *  P  bílé  #F4F3EF  dřík 30.84–48.12 × 25.44–94.56, oblouk r 20.52 kolem (58.92, 45.96), otvor r 6.48 kolem (55.68, 45.96)
- *  R  červený tah #FF3355 (noha R pod obloukem P): rovnoběžník (54.6, 72.96) (75.12, 72.96) (90.24, 94.56) (69.72, 94.56)
+ *  R  červená noha #FF3355: horní hrana kopíruje bříško P s mezerou 3.24 (oblouk r 23.76 kolem (58.92, 45.96))
  */
 export const LOGO = {
   /** výřez kolem loga (x, y, w, h) – stejný pro obě vrstvy 2D, aby seděly přes sebe */
   view: [24, 20, 72, 80] as const,
   p: 'M30.84 25.44H58.92A20.52 20.52 0 0 1 58.92 66.48H48.12V94.56H30.84ZM48.12 39.48V52.44H55.68A6.48 6.48 0 0 0 55.68 39.48Z',
-  r: 'M54.6 72.96H75.12L90.24 94.56H69.72Z',
+  r: 'M52.33 69.72H58.92A23.76 23.76 0 0 0 70.67 66.61L90.24 94.56H69.72Z',
   colors: { p: '#F4F3EF', r: '#FF3355', bg: '#16171B' },
   /** střed loga (bbox 30.84–90.24 × 25.44–94.56) */
   center: [60.54, 60] as const,
   /** těžiště dílů pro otáčení (transform-origin 2D, pivot 3D) */
-  pivot: { p: [55.14, 60] as const, r: [72.42, 83.76] as const },
+  pivot: { p: [55.14, 60] as const, r: [71.21, 81.75] as const },
   /** body pro 3D (souřadnice SVG, y dolů) */
   shape: {
     p: {
@@ -23,7 +23,12 @@ export const LOGO = {
       foot: [[48.12, 66.48], [48.12, 94.56], [30.84, 94.56]] as const,
       hole: { from: [48.12, 39.48] as const, to: [55.68, 39.48] as const, c: [55.68, 45.96] as const, r: 6.48, end: [48.12, 52.44] as const },
     },
-    r: [[54.6, 72.96], [75.12, 72.96], [90.24, 94.56], [69.72, 94.56]] as const,
+    // noha: horní hrana kopíruje bříško P (stejný střed, r + mezera 3,24), sklon 0,7 beze změny
+    r: {
+      start: [52.33, 69.72] as const, flat: [58.92, 69.72] as const,
+      arc: { c: [58.92, 45.96] as const, r: 23.76, end: [70.67, 66.61] as const },
+      foot: [[90.24, 94.56], [69.72, 94.56]] as const,
+    },
   },
 };
 

@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4400/",
   "host": "localhost",
-  "date": "2026-12-09T22:14:26.480Z",
+  "date": "2026-12-22T17:03:26.333Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 946,
+      "loadMs": 1328,
       "lcp": {
-        "ms": 696,
+        "ms": 608,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -48,7 +48,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -97,7 +97,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -150,7 +150,7 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -220,7 +220,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -236,7 +236,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0015,
+        "load": 0.0055,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -384,7 +384,7 @@
         "cssScrollTimeline": 1,
         "gsapVersionGuess": "3.15.1",
         "threeRevisionGuess": "187",
-        "scriptKB": 761
+        "scriptKB": 762
       },
       "shots": [
         "screens-raw/localhost/desktop/000.jpg",
@@ -409,9 +409,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 774,
+      "loadMs": 706,
       "lcp": {
-        "ms": 148,
+        "ms": 124,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -430,7 +430,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -479,7 +479,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -546,7 +546,7 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -616,7 +616,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -774,9 +774,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 644,
+      "loadMs": 645,
       "lcp": {
-        "ms": 88,
+        "ms": 140,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -795,7 +795,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -952,7 +952,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -968,7 +968,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0055,
+        "load": 0,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -1075,9 +1075,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 591,
+      "loadMs": 592,
       "lcp": {
-        "ms": 3637,
+        "ms": 3640,
         "el": "P"
       },
       "consent": null,
@@ -1103,7 +1103,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "stylesheet",
@@ -1424,7 +1424,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 645,
+      "loadMs": 626,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1435,18 +1435,18 @@
         "afterScroll": 575,
         "requests": [
           {
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
             "u": "http://localhost:4400/",
             "c": "HTML",
             "kb": 9,
             "t": "Document",
             "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
           },
           {
             "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
@@ -1499,8 +1499,8 @@
           }
         ],
         "byTypeKB": {
-          "Document": 9,
           "Stylesheet": 9,
+          "Document": 9,
           "Image": 374,
           "Font": 183,
           "Other": 0
@@ -1562,18 +1562,18 @@
             "m": "font/woff2"
           },
           {
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
+            "c": "CSS",
+            "kb": 9,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
             "u": "http://localhost:4400/",
             "c": "HTML",
             "kb": 9,
             "t": "Document",
             "m": "text/html"
-          },
-          {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
-            "c": "CSS",
-            "kb": 9,
-            "t": "Stylesheet",
-            "m": "text/css"
           }
         ]
       },
@@ -1883,7 +1883,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 614,
+      "loadMs": 628,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1901,7 +1901,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2042,7 +2042,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2370,9 +2370,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1237,
+      "loadMs": 1077,
       "lcp": {
-        "ms": 664,
+        "ms": 516,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2381,7 +2381,7 @@
       "errors": [],
       "transferKB": {
         "atLoad": 414,
-        "afterScroll": 787,
+        "afterScroll": 788,
         "requests": [
           {
             "u": "http://localhost:4400/en/",
@@ -2391,7 +2391,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2440,7 +2440,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -2493,7 +2493,7 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -2563,7 +2563,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2579,7 +2579,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0015,
+        "load": 0,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -2727,7 +2727,7 @@
         "cssScrollTimeline": 1,
         "gsapVersionGuess": "3.15.1",
         "threeRevisionGuess": "187",
-        "scriptKB": 761
+        "scriptKB": 762
       },
       "shots": [
         "screens-raw/localhost/desktop-en/000.jpg",
@@ -2752,9 +2752,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 729,
+      "loadMs": 695,
       "lcp": {
-        "ms": 132,
+        "ms": 128,
         "el": "SPAN.ht ht-b"
       },
       "consent": null,
@@ -2773,7 +2773,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -2822,7 +2822,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -2889,7 +2889,7 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/scene-DKdZO6Fz.js",
+            "u": "http://localhost:4400/assets/scene-BWzFr5GU.js",
             "c": "JS",
             "kb": 142,
             "t": "script",
@@ -2959,7 +2959,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3117,9 +3117,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 730,
+      "loadMs": 649,
       "lcp": {
-        "ms": 104,
+        "ms": 68,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -3127,7 +3127,7 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 271,
+        "atLoad": 272,
         "afterScroll": 645,
         "requests": [
           {
@@ -3138,7 +3138,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3295,7 +3295,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3418,9 +3418,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 780,
+      "loadMs": 745,
       "lcp": {
-        "ms": 204,
+        "ms": 165,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3446,7 +3446,7 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "stylesheet",
@@ -3767,7 +3767,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 623,
+      "loadMs": 611,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -3785,7 +3785,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -3912,7 +3912,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4226,7 +4226,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 613,
+      "loadMs": 598,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4244,7 +4244,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4385,7 +4385,7 @@
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/site.B0T3bAP5.css",
+            "u": "http://localhost:4400/assets/site.68RsW__P.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
@@ -4715,40 +4715,40 @@
       "flags": "--headless=new --enable-gpu --use-angle=d3d11",
       "median": {
         "runs": 3,
-        "perf": 99,
+        "perf": 100,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 92,
+        "tbtMs": 56,
         "cls": 0,
         "weightKB": 414
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 112,
+          "lcpMs": 752,
+          "tbtMs": 56,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T22:19:13.820Z",
+          "fetched": "2026-12-22T17:08:05.579Z",
           "version": "13.6.0"
         },
         {
           "gpu": true,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 92,
+          "lcpMs": 1524,
+          "tbtMs": 51,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T22:19:28.543Z",
+          "fetched": "2026-12-22T17:08:19.049Z",
           "version": "13.6.0"
         },
         {
@@ -4758,10 +4758,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 5,
+          "tbtMs": 63,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T22:19:43.421Z",
+          "fetched": "2026-12-22T17:08:32.501Z",
           "version": "13.6.0"
         }
       ]
@@ -4775,7 +4775,7 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 66,
+        "tbtMs": 9,
         "cls": 0,
         "weightKB": 272
       },
@@ -4787,10 +4787,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 66,
+          "tbtMs": 9,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-09T22:19:57.893Z",
+          "fetched": "2026-12-22T17:08:45.958Z",
           "version": "13.6.0"
         }
       ],
@@ -4807,12 +4807,12 @@
       "flags": "--headless=new --enable-gpu --use-angle=d3d11",
       "median": {
         "runs": 3,
-        "perf": 99,
+        "perf": 100,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 753,
-        "tbtMs": 111,
+        "lcpMs": 1530,
+        "tbtMs": 61,
         "cls": 0,
         "weightKB": 414
       },
@@ -4823,37 +4823,37 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 71,
+          "lcpMs": 1374,
+          "tbtMs": 61,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T22:16:21.493Z",
+          "fetched": "2026-12-22T17:05:19.947Z",
           "version": "13.6.0"
         },
         {
           "gpu": true,
-          "perf": 99,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 111,
+          "lcpMs": 1531,
+          "tbtMs": 60,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T22:16:36.195Z",
+          "fetched": "2026-12-22T17:05:33.719Z",
           "version": "13.6.0"
         },
         {
           "gpu": true,
-          "perf": 96,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 243,
+          "lcpMs": 1530,
+          "tbtMs": 63,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-09T22:16:50.802Z",
+          "fetched": "2026-12-22T17:05:47.165Z",
           "version": "13.6.0"
         }
       ]
@@ -4862,27 +4862,27 @@
       "flags": "--headless=new --disable-gpu",
       "median": {
         "runs": 1,
-        "perf": 97,
+        "perf": 100,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 2554,
-        "tbtMs": 47,
+        "lcpMs": 753,
+        "tbtMs": 53,
         "cls": 0,
         "weightKB": 272
       },
       "runs": [
         {
           "gpu": false,
-          "perf": 97,
+          "perf": 100,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 2554,
-          "tbtMs": 47,
+          "lcpMs": 753,
+          "tbtMs": 53,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-09T22:17:06.172Z",
+          "fetched": "2026-12-22T17:06:00.760Z",
           "version": "13.6.0"
         }
       ],
@@ -4891,7 +4891,7 @@
   },
   "history": [
     {
-      "date": "2026-12-09T22:14:26.480Z",
+      "date": "2026-12-22T17:03:26.333Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4902,7 +4902,7 @@
       ]
     },
     {
-      "date": "2026-12-09T22:14:26.480Z",
+      "date": "2026-12-22T17:03:26.333Z",
       "modes": [
         "desktop",
         "mobile",

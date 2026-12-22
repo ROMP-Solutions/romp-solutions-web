@@ -36,7 +36,7 @@ const rich = (s: string) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
 const lines = (s: string) => s.split('|').map((l) => `<span class="ln">${rich(l)}</span>`).join(' ');
 ---
 <Base title={t.title} description={t.description} lang={t.lang} calm calmLabel={t.calmLabel}>
-  <a slot="logo" class="site-logo" href={withBase(t.path)}><Logo title={t.logoAlt} /><span class="site-wordmark" aria-hidden="true">omp<span> Solutions</span></span></a>
+  <a slot="logo" class="site-logo" href={withBase(t.path)}><Logo title={t.logoAlt} /><span class="site-wordmark" aria-hidden="true">ROMP<span> Solutions</span></span></a>
   <Fragment slot="nav">{t.nav.map((n) => <a href={n.href}>{n.label}</a>)}</Fragment>
   <Fragment slot="cta">
     <LangSwitch {...t.langSwitch} href={withBase(t.langSwitch.href)} />

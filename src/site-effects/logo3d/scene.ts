@@ -3,7 +3,7 @@
  *  - bílé P: vytažený tvar se zkosením, při scrollu se otočí o 360°;
  *  - červené proudy: N tenkých trubiček (jedna geometrie, jeden draw call), které jako proudy vody krouží proti
  *    otáčení P kolem jeho dolní části, vlní se, pak oběhnou před písmeno a stáhnou se do středu nohy R;
- *  - noha R: před dobarvením neviditelná; červená plocha (kruh ∩ rovnoběžník, počítaná ve workeru, stejný materiál
+ *  - noha R: před dobarvením neviditelná; červená plocha (kruh ∩ tvar nohy, počítaná ve workeru, stejný materiál
  *    jako hotové čelo) se rozlije ze středu ke krajům, proudy v ní mizí; pak ji nahradí vytažená 3D noha.
  *    Hotová noha = přesná barva značky.
  * Dráha je sdílená s 2D vrstvami (motionAt v logo.ts). Přední stěny hotových dílů = emissive v barvě značky
@@ -43,18 +43,25 @@ function shapeP() {
   for (const pt of P.foot) s.lineTo(...v(pt));
   s.closePath();
   const h = new Path();
+  // otvor opačným směrem než obrys: ExtrudeGeometry směr děr u obrysu po směru hodin neopravuje → stěny otvoru
+  // by měly normály dovnitř, backface culling by je skryl a díra by vypadala namalovaná
   h.moveTo(...v(P.hole.from));
-  h.lineTo(...v(P.hole.to));
-  const [hx, hy] = v(P.hole.c);
-  h.absarc(hx, hy, P.hole.r / K, Math.PI / 2, -Math.PI / 2, true);
   h.lineTo(...v(P.hole.end));
+  const [hx, hy] = v(P.hole.c);
+  h.lineTo(hx, hy - P.hole.r / K);
+  h.absarc(hx, hy, P.hole.r / K, -Math.PI / 2, Math.PI / 2, false);
   h.closePath();
   s.holes.push(h);
   return s;
 }
 function shapeR() {
   const s = new Shape();
-  LOGO.shape.r.forEach((pt, i) => (i ? s.lineTo(...v(pt)) : s.moveTo(...v(pt))));
+  const L = LOGO.shape.r;
+  s.moveTo(...v(L.start));
+  s.lineTo(...v(L.flat));
+  const [ax, ay] = v(L.arc.c), [ex, ey] = v(L.arc.end);
+  s.absarc(ax, ay, L.arc.r / K, -Math.PI / 2, Math.atan2(ey - ay, ex - ax), false);
+  for (const pt of L.foot) s.lineTo(...v(pt));
   s.closePath();
   return s;
 }
@@ -68,7 +75,7 @@ function shapeR() {
  * žádný odlesk, jen emisivní #FF3355 (přesně). Boky a proudy: color = násobek červené (odlesky v jejím odstínu)
  * + emisivita tak, aby součet nepřetekl 1. Stejný MeshStandardMaterial = žádný nový program shaderu.
  */
-const RED = { side: { k: 0.75, emissive: 0.3, env: 0.6, rough: 0.45 }, stream: { k: 0.9, emissive: 0.6, env: 0.35, rough: 0.32 } };
+const RED = { side: { k: 0.75, emissive: 0.3, env: 0.6, rough: 0.45 }, stream: { k: 0.9, emissive: 0.6, env: 0.35, rough: 0.32 }, drop: { k: 0.55, emissive: 0.45, env: 0.2, rough: 0.85 } };
 
 /** vytažený díl s pivotem v těžišti; přední stěna v z = 0; red = červený díl (barva hlídaná proti přetečení) */
 function part(shape: Shape, pivot: readonly [number, number], color: string, mobile: boolean, red = false) {
@@ -85,7 +92,7 @@ function part(shape: Shape, pivot: readonly [number, number], color: string, mob
       color: c.clone().multiplyScalar(RED.side.k), emissive: c, emissiveIntensity: RED.side.emissive,
       roughness: RED.side.rough, metalness: 1, envMapIntensity: RED.side.env,
     })
-    : new MeshStandardMaterial({ color: c, roughness: 0.42, metalness: 0.05, envMapIntensity: 1 });
+    : new MeshStandardMaterial({ color: c.clone().multiplyScalar(0.5), roughness: 0.6, metalness: 0.05, envMapIntensity: 0.7 }) // boky tmavší než čelo, jinak hloubka (i otvoru) splyne;
   const mesh = new Mesh(geo, [cap, side]);
   const home = new Vector3(px, py, 0);
   mesh.position.copy(home);
@@ -127,10 +134,15 @@ function streams(color: string, mobile: boolean) {
   const mesh = new Mesh(geo, mat);
   mesh.frustumCulled = false;
 
-  // kapka na začátku (vlní se měřítkem v JS, stejný materiál jako proudy), proudy z ní vytečou
-  const drop = new Mesh(new IcosahedronGeometry(0.26, mobile ? 3 : 5), mat);
+  // kapka matná (bez lesklých bodů), stejný typ materiálu = žádný nový program shaderu
+  const dropMat = new MeshStandardMaterial({
+    color: col.clone().multiplyScalar(RED.drop.k), emissive: col, emissiveIntensity: RED.drop.emissive,
+    roughness: RED.drop.rough, metalness: 1, envMapIntensity: RED.drop.env,
+  });
+  // kapka na začátku (vlní se měřítkem v JS), proudy z ní vytečou
+  const drop = new Mesh(new IcosahedronGeometry(0.26, mobile ? 3 : 5), dropMat);
 
-  // osa víru = osa otáčení P (x = pivot P, z = pZ), výška = pás dolní části P; cíl = šikmé pruhy v noze R
+  // osa víru = osa otáčení P (x = pivot P, z = pZ), výška = pás dolní části P; cíl = střed nohy R
   const [pcx] = v(LOGO.pivot.p);
   const [, rcy] = v(LOGO.pivot.r);
   const [rcx] = v(LOGO.pivot.r); // střed nohy R = cíl proudů
@@ -219,18 +231,20 @@ function streams(color: string, mobile: boolean) {
 }
 
 /**
- * Dobarvení čela nohy: kruh o poloměru r se středem v těžišti nohy, ořezaný rovnoběžníkem (Sutherland–Hodgman),
- * vějíř trojúhelníků ze středu. Souřadnice dílu (pivot = těžiště, čelo v z = 0); plocha leží těsně před čelem.
+ * Dobarvení čela nohy: tvar nohy (horní hrana = oblouk podél bříška P, tedy konkávní) ořezaný kruhem o poloměru r
+ * se středem v těžišti nohy (Sutherland–Hodgman: ořezávat se musí konvexním tvarem, proto kruhem), vějíř
+ * trojúhelníků ze středu (výsledek ořezu je hvězdicový kolem těžiště). Souřadnice dílu (pivot = těžiště, čelo v z = 0); plocha leží těsně před čelem.
  */
 function legFill(pivot: readonly [number, number], mat: MeshStandardMaterial) {
   const SEG = 64;
   const [px, py] = v(pivot);
-  let poly = LOGO.shape.r.map((pt) => { const [x, y] = v(pt); return [x - px, y - py] as [number, number]; });
+  let poly = shapeR().getPoints(24).map((q) => [q.x - px, q.y - py] as [number, number]);
   // orientace proti směru hodinových ručiček (vnitřek vlevo od hrany)
   const area = poly.reduce((a, [x, y], i) => { const [x2, y2] = poly[(i + 1) % poly.length]; return a + x * y2 - x2 * y; }, 0);
   if (area < 0) poly = poly.reverse();
   const rMax = Math.max(...poly.map(([x, y]) => Math.hypot(x, y)));
-  const MAXV = (SEG + 8) * 3;
+  const MAXN = SEG + poly.length + 8;
+  const MAXV = MAXN * 3;
   const pos = new BufferAttribute(new Float32Array(MAXV * 3), 3).setUsage(DynamicDrawUsage);
   const nor = new BufferAttribute(new Float32Array(MAXV * 3), 3);
   for (let i = 0; i < MAXV; i++) nor.setXYZ(i, 0, 0, 1);
@@ -251,9 +265,11 @@ function legFill(pivot: readonly [number, number], mat: MeshStandardMaterial) {
     const r = f * rMax * 1.02;
     mesh.visible = f > 0.001;
     if (!mesh.visible) return;
-    let out: number[][] = Array.from({ length: SEG }, (_, i) => { const a = (i / SEG) * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r]; });
-    for (let e = 0; e < poly.length && out.length; e++) {
-      const a = poly[e], b = poly[(e + 1) % poly.length];
+    // noha je nahoře konkávní → ořezává se noha kruhem (kruh je konvexní), ne naopak
+    let out: number[][] = poly;
+    const at = (i: number) => { const a = ((i % SEG) / SEG) * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r]; };
+    for (let e = 0; e < SEG && out.length; e++) {
+      const a = at(e), b = at(e + 1);
       const inp = out;
       out = [];
       for (let i = 0; i < inp.length; i++) {
@@ -262,7 +278,7 @@ function legFill(pivot: readonly [number, number], mat: MeshStandardMaterial) {
         if (ci) { if (!pi) out.push(cut(a, b, prev, cur)); out.push(cur); } else if (pi) out.push(cut(a, b, prev, cur));
       }
     }
-    const n = Math.min(out.length, SEG + 8);
+    const n = Math.min(out.length, MAXN);
     for (let i = 0; i < n; i++) {
       const q = out[i], w = out[(i + 1) % n];
       pos.setXYZ(i * 3, 0, 0, 0);
