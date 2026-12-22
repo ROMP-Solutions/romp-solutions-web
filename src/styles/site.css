@@ -119,10 +119,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .btn:disabled { cursor: default; opacity: 0.7; }
 @media (max-width: 899.98px) {
   .site-header-nav { display: none; }
-  /* mobil: logo nese hero, v hlavičce jen přepínač animací, jazyk a CTA (vejde se do 360 px) */
-  .site-header-logo { display: none; }
+  /* mobil (10. kolo): vlevo logo + „ROMP“ (odkaz na začátek; „Solutions“ jen na desktopu), vpravo vypínač animací,
+     jazyk a CTA. Vypínač bez viditelného textu: „Bez animací“ / „Reduce motion“ zůstává v tlačítku (přístupný název),
+     šířka 44 px ho za dráhou vypínače ořízne (overflow hidden; obrys fokusu se neořezává). */
   .site-header { gap: 0.25rem; }
-  .site-header .calm-toggle { margin-right: auto; padding-left: 0; font-size: 0.8125rem; }
+  .site-wordmark { margin-left: 0.5rem; font-size: 1.5rem; }
+  .site-wordmark span { display: none; }
+  .site-header .calm-toggle { width: 44px; padding: 0 0 0 calc((44px - 1.75rem) / 2); gap: 2rem; justify-content: flex-start; overflow: hidden; }
   .site-header-cta { gap: 0.25rem; }
 }
 

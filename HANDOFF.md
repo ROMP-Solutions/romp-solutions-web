@@ -16,7 +16,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 8. weby (Sladovna, Pan Kravata, Kellman), pak MADMONQ a Blendscan na konci; apecka.com vyřazena | 7d5dabb | 23:42 | 00:15 | ~35 min (agent; 1× plná brána, 1× zastavená kvůli další úpravě) | __ h |
 | 9. obsah podle nových pravidel: služba 04 „3D konfigurátory produktů“, služby 02 a 03 přejmenované, tým, typy projektu, text o osobních údajích, patička se společnou značkou, meta description (pravidla zvlášť: 312a3d1; mezi tím starter:update 6b18020) | (tento) | 2026-12-08 21:35 | 2026-12-09 23:40 | ~1 h 15 min (agent; 2× plná brána à 14 min – 1. NEPROŠLA na rozpočet scrollu = chyba měření stohu, opraveno ve starteru F6; čekání na starter mimo čas agenta) | Tonyho čas: __ h |
 | 10.0 rozdělané změny v repu před logem: nic k commitu (jen netrackované `src-originals/`, zůstává mimo git – Tony) | – | 2026-12-22 16:55 | 17:05 | ~10 min (agent; kontrola stavu repa, plán) | Tonyho čas: __ h |
-| 10.1 logo v2 (patch od Tonyho): noha kopíruje bříško P, díra v P se stěnami, matná kapka, tmavší boky P, „ROMP Solutions“ v hlavičce | (tento) | 17:05 | 18:20 | ~1 h 15 min (agent; 3× plná brána – 1. a 2. NEPROŠLA na TBT = výkyv stroje, viz Měření; A/B před / po patchem) | Tonyho čas: __ h |
+| 10.1 logo v2 (patch od Tonyho): noha kopíruje bříško P, díra v P se stěnami, matná kapka, tmavší boky P, „ROMP Solutions“ v hlavičce | 79085eb | 17:05 | 18:18 | ~1 h 15 min (agent; 3× plná brána – 1. a 2. NEPROŠLA na TBT = výkyv stroje, viz Měření; A/B před / po patchem) | Tonyho čas: __ h |
+| 10.2 značka v mobilní hlavičce: logo + „ROMP“ vlevo, vypínač animací bez viditelného textu | (tento) | 18:18 | 18:36 | ~20 min (agent; 1× plná brána) | Tonyho čas: __ h |
 
 ## Hotovo
 ### 10. kolo: logo v2 podle feedbacku zvenku (2026-12-22, Tony)
@@ -35,6 +36,13 @@ Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je 
   uvnitř nohy, p 0,8 výplň v tvaru nohy, v mezeře pod P 0 červených px; p 1 čelo nohy #FF3355, mezera pod bříškem
   2D 20–22 px / 3D 9–11 px, čelo nohy 3D × 2D 0–2 px (289/423/544/610 vs 289/423/542/610), čelo P 1–2 px;
   ukazatel vlevo / vpravo: noha P neprotíná (min. mezera 9 / 3 px). `?nogl`, reduced, klidný režim, bez JS = nové 2D logo, 0 chyb.
+- **2. Značka v mobilní hlavičce** (`site.css`, blok `max-width: 899.98px`): pod 900 px vlevo logo 30 px + „ROMP“
+  (odkaz na začátek stránky, „Solutions“ skryté, nápis 1,5rem), pak vypínač animací, jazyk a CTA beze změny. Vypínač
+  jen jako vypínač: text „Bez animací“ / „Reduce motion“ zůstává v tlačítku jako přístupný název, šířka 44 px ho za
+  dráhou ořízne (`overflow: hidden`; komponenta knihovny se nemění). `--header-h` 64 px beze změny. „ROMP“ se vejde
+  i na 360 px. Ověřeno `/` a `/en/` na 360 / 390 / 412 / 899 px (+ reduced a bez JS na 360 px): vodorovné přetečení
+  0 px, hlavička 64 px, prvky se nepřekrývají a nejsou mimo hlavičku, všechny cíle ≥ 44 × 44 px, vypínač dohledatelný
+  podle názvu (role button), bez JS skrytý; snímky `screens/header-mobile/`. Probe `header` OK (1440, 390, 360 px).
 - **Nálezy (neměněno, čeká na Tonyho):** ve 3D je mezera pod bříškem poloviční proti 2D – zkosení (`bevelSize` 0,022 =
   ~4 px) rozšíří obrys P i nohy (tak i před patchem). Horní zkosená hrana nohy má tenký růžový odlesk (p 1: 196 px,
   s ukazatelem až 345 px; před patchem 203 px) – boky nohy (`RED.side`) by šly zmatnit jako kapka.
@@ -235,6 +243,11 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 9. `/en/` | 99 · 100 · 100 · 100 | 92 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr. (nové měření), délka 14,54 obr. | PROŠLO |
 | 10.1 `/` | 100 · 100 · 100 · 100 | 61 / 150 ms | 1530 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | PROŠLO |
 | 10.1 `/en/` | 100 · 100 · 100 · 100 | 56 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
+| 10.2 `/` | 100 · 100 · 100 · 100 | 86 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | PROŠLO |
+| 10.2 `/en/` | 100 · 100 · 100 · 100 | 54 / 150 ms | 752 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
+
+Úkol 10.2: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK (header bez nálezu na 1440 / 390 / 360 px), invariants
+18 varování pokrytí (min / a /en/ desktop 38,3 %, mobil 59,5 / 65,1 % bez varování), brána 13 min 45 s (2026-12-22 18:34), GPU ano.
 
 Úkol 10.1: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí (min / desktop 38,3 %,
 /en/ desktop 38,3 %, mobil 59,5 / 65,1 % bez varování), brána 13 min 46 s (2026-12-22 18:17), GPU ano. **1. a 2. brána

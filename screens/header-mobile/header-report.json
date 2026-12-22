@@ -1,0 +1,520 @@
+[
+ {
+  "path": "/",
+  "w": 360,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    123,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    171,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    219,
+    10,
+    121,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/",
+  "calmText": "Bez animací",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/",
+  "w": 360,
+  "mode": "reduced",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    123,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    171,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    219,
+    10,
+    121,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/",
+  "calmText": "Bez animací",
+  "calmHidden": false,
+  "calmPressed": "true",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/",
+  "w": 360,
+  "mode": "nojs",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": null,
+   "lang": [
+    171,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    219,
+    10,
+    121,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/",
+  "calmText": "Bez animací",
+  "calmHidden": true,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": null,
+  "errors": 0
+ },
+ {
+  "path": "/",
+  "w": 390,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    153,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    201,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    249,
+    10,
+    121,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/",
+  "calmText": "Bez animací",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/",
+  "w": 412,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    175,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    223,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    271,
+    10,
+    121,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/",
+  "calmText": "Bez animací",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/",
+  "w": 899,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    36,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    646,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    694,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    742,
+    10,
+    121,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/",
+  "calmText": "Bez animací",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/en/",
+  "w": 360,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    122,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    170,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    218,
+    10,
+    122,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/en/",
+  "calmText": "Reduce motion",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/en/",
+  "w": 360,
+  "mode": "reduced",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    122,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    170,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    218,
+    10,
+    122,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/en/",
+  "calmText": "Reduce motion",
+  "calmHidden": false,
+  "calmPressed": "true",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/en/",
+  "w": 360,
+  "mode": "nojs",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": null,
+   "lang": [
+    170,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    218,
+    10,
+    122,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/en/",
+  "calmText": "Reduce motion",
+  "calmHidden": true,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": null,
+  "errors": 0
+ },
+ {
+  "path": "/en/",
+  "w": 390,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    152,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    200,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    248,
+    10,
+    122,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/en/",
+  "calmText": "Reduce motion",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/en/",
+  "w": 412,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    20,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    174,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    222,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    270,
+    10,
+    122,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/en/",
+  "calmText": "Reduce motion",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ },
+ {
+  "path": "/en/",
+  "w": 899,
+  "mode": "js",
+  "overflowX": 0,
+  "headerH": 64,
+  "headerHVar": "64px",
+  "items": {
+   "logo": [
+    36,
+    6,
+    97,
+    44
+   ],
+   "calm": [
+    645,
+    10,
+    44,
+    44
+   ],
+   "lang": [
+    693,
+    10,
+    44,
+    44
+   ],
+   "cta": [
+    741,
+    10,
+    122,
+    44
+   ]
+  },
+  "wordmark": "ROMP",
+  "logoHref": "/en/",
+  "calmText": "Reduce motion",
+  "calmHidden": false,
+  "calmPressed": "false",
+  "overlaps": [],
+  "outside": [],
+  "small": [],
+  "calmAccessibleByName": 1,
+  "errors": 0
+ }
+]

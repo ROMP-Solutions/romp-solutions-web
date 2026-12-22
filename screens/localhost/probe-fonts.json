@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22T17:13:18.996Z",
+  "date": "2026-12-22T17:30:59.874Z",
   "delayMs": 3000,
   "label": "",
   "runs": {
@@ -25,7 +25,7 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 218,
+        "reference": 144,
         "slow": 3124
       },
       "fontRequestsDelayed": 4,
@@ -36,18 +36,18 @@
     },
     " mobile": {
       "clsLoadReference": 0,
-      "clsLoadSlowFont": 0.004,
+      "clsLoadSlowFont": 0.0041,
       "slowShifts": [
         {
           "v": 0.0027,
-          "t": 3040,
+          "t": 3039,
           "src": [
             "#text"
           ]
         },
         {
           "v": 0.0013,
-          "t": 3120,
+          "t": 3103,
           "src": [
             "#text",
             "DIV.site-header-cta"
@@ -55,8 +55,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 137,
-        "slow": 3126
+        "reference": 135,
+        "slow": 3111
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,
@@ -65,12 +65,12 @@
       "errors": []
     },
     "en/ desktop": {
-      "clsLoadReference": 0,
+      "clsLoadReference": 0.0054,
       "clsLoadSlowFont": 0.0029,
       "slowShifts": [
         {
           "v": 0.0015,
-          "t": 3122,
+          "t": 3105,
           "src": [
             "P.hero-lead",
             "NAV.site-header-nav"
@@ -78,7 +78,7 @@
         },
         {
           "v": 0.0014,
-          "t": 3041,
+          "t": 3054,
           "src": [
             "#text",
             "#text"
@@ -86,8 +86,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 129,
-        "slow": 3146
+        "reference": 122,
+        "slow": 3135
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,
@@ -101,7 +101,7 @@
       "slowShifts": [
         {
           "v": 0.0539,
-          "t": 3033,
+          "t": 3047,
           "src": [
             "#text",
             "#text"
@@ -109,8 +109,8 @@
         }
       ],
       "fontsReadyMs": {
-        "reference": 120,
-        "slow": 3130
+        "reference": 132,
+        "slow": 3115
       },
       "fontRequestsDelayed": 4,
       "triggers": 3,

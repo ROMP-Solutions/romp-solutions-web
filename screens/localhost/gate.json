@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-22T17:17:08.124Z",
-  "totalMs": 825557,
+  "date": "2026-12-22T17:34:48.406Z",
+  "totalMs": 824917,
   "times": {
-    "build": 3441,
-    "analyze /": 164674,
-    "analyze /en/": 165179,
-    "preloader /": 3604,
-    "preloader /en/": 3579,
-    "probe registry": 14606,
-    "probe cls": 49032,
-    "probe header": 120850,
-    "probe calm": 69877,
-    "probe fonts": 26521,
-    "probe invariants": 204173
+    "build": 3298,
+    "analyze /": 164253,
+    "analyze /en/": 165328,
+    "preloader /": 3630,
+    "preloader /en/": 3587,
+    "probe registry": 14589,
+    "probe cls": 49080,
+    "probe header": 122608,
+    "probe calm": 69644,
+    "probe fonts": 25141,
+    "probe invariants": 203741
   },
   "rows": [
     {
       "page": "/",
       "type": "web",
       "lh": "100 · 100 · 100 · 100",
-      "tbt": "61 / 150 ms",
-      "lcp": "1530 ms h1.hero-title > span.ht",
+      "tbt": "86 / 150 ms",
+      "lcp": "753 ms h1.hero-title > span.ht",
       "errs": 0,
       "cls": 0,
       "nojs": "0 skrytých",
@@ -34,8 +34,8 @@
       "page": "/en/",
       "type": "web",
       "lh": "100 · 100 · 100 · 100",
-      "tbt": "56 / 150 ms",
-      "lcp": "753 ms h1.hero-title > span.ht",
+      "tbt": "54 / 150 ms",
+      "lcp": "752 ms h1.hero-title > span.ht",
       "errs": 0,
       "cls": 0,
       "nojs": "0 skrytých",
@@ -50,37 +50,37 @@
     {
       "name": "registry",
       "ok": true,
-      "ms": 14606,
+      "ms": 14589,
       "detail": ""
     },
     {
       "name": "cls",
       "ok": true,
-      "ms": 49032,
+      "ms": 49080,
       "detail": ""
     },
     {
       "name": "header",
       "ok": true,
-      "ms": 120850,
+      "ms": 122608,
       "detail": ""
     },
     {
       "name": "calm",
       "ok": true,
-      "ms": 69877,
+      "ms": 69644,
       "detail": ""
     },
     {
       "name": "fonts",
       "ok": true,
-      "ms": 26521,
+      "ms": 25141,
       "detail": ""
     },
     {
       "name": "invariants",
       "ok": true,
-      "ms": 204173,
+      "ms": 203741,
       "detail": "(varování pokrytí 18)"
     }
   ],
