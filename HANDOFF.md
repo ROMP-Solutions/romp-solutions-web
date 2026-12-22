@@ -43,6 +43,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
   NEPROŠLA). Tony: nechat 99 / 0,8 MB / 0 s datem a zdrojem z brány 2026-12-09, převzít čísla až z čisté brány.
   V `src/data/site.ts` jen komentář u zdroje (proč neaktualizováno).
 - **4. HANDOFF:** nálezy loga přesunuté ze Zbývá sem (body 1 a 2), mezera před / po a čísla bran v Měření.
+- **`src-originals/team/`** v gitu (Tony 2026-12-22): originály portrétů `antonin.jpg`, `simon.jpg` a skripty úprav
+  `enhance.py` (Real-ESRGAN + GFPGAN), `cut2.py` (rembg), `compose2.py` (portrét na pozadí #16171B); modely v repu nejsou.
 
 ### 10. kolo: logo v2 podle feedbacku zvenku (2026-12-22, Tony)
 Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je moc lesklá.
@@ -361,5 +363,3 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
 - Čísla v Ukázce aktualizovat po každém měření (ručně z brány, horší z obou stránek; zvážit generování z `gate.json`).
 - Zástupné výšky `.cv` sekcí v `site.css` přeměřit při velké změně obsahu.
 - 3D logo na skutečném iPhonu / Safari neověřené (Playwright WebKit nemá OffscreenCanvas → 2D skládání).
-- `src-originals/` (originály portrétů a skripty úprav, 77 KB; modely v ní nejsou) není v gitu – 2026-12-22 Tony: zatím
-  necommitovat; rozhodnout, kam patří.
