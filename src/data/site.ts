@@ -126,6 +126,7 @@ const cs = {
     // čísla z brány tohoto webu (npm run gate, screens/localhost/gate.md); aktualizovat po každém měření, jen ověřená
     metricsTitle: 'Naměřeno na tomto webu',
     // zdroj: screens/localhost/gate.md 2026-12-09 22:28 (CZ i EN 99 · 100 · 100 · 100; 798 KB po scrollu; CLS 0) – horší z obou stránek
+    // 11. kolo (2026-12-22): brány zkreslené aplikacemi na GPU (NEPROŠLY na TBT, / 81–91) → Tony: nechat 99, převzít z čisté brány
     metricsSource: 'Měřeno 9. 12. 2026 na mobilu nástrojem Google Lighthouse (medián 3 měření), stažená data a posun obsahu při projetí celé stránky.',
     metrics: [
       { value: '99', unit: '/100', label: 'bodů za rychlost na mobilu podle měření Googlu. Rychlý web lidé nezavřou dřív, než se načte. Přístupnost i hodnocení pro vyhledávače 100/100.' },

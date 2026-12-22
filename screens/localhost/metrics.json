@@ -1,7 +1,7 @@
 {
   "url": "http://localhost:4400/",
   "host": "localhost",
-  "date": "2026-12-22T21:39:22.287Z",
+  "date": "2026-12-22T22:01:30.053Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 894,
+      "loadMs": 925,
       "lcp": {
-        "ms": 744,
+        "ms": 720,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -55,18 +55,18 @@
             "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
-            "c": "písma",
-            "kb": 76,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
             "c": "JS",
             "kb": 19,
             "t": "Script",
             "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
+            "c": "písma",
+            "kb": 76,
+            "t": "Font",
+            "m": "font/woff2"
           },
           {
             "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
@@ -128,8 +128,8 @@
         "byTypeKB": {
           "Document": 9,
           "Stylesheet": 9,
-          "Font": 183,
           "Script": 71,
+          "Font": 183,
           "Other": 0,
           "script": 142,
           "Image": 374
@@ -409,7 +409,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 800,
+      "loadMs": 839,
       "lcp": {
         "ms": 136,
         "el": "SPAN.ht ht-b"
@@ -486,16 +486,16 @@
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
             "c": "obrázky",
-            "kb": 78,
+            "kb": 195,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
             "c": "obrázky",
-            "kb": 195,
+            "kb": 78,
             "t": "Image",
             "m": "image/avif"
           },
@@ -774,9 +774,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 663,
+      "loadMs": 674,
       "lcp": {
-        "ms": 96,
+        "ms": 132,
         "el": "P.hero-lead"
       },
       "consent": null,
@@ -844,6 +844,13 @@
             "m": "font/woff2"
           },
           {
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "c": "obrázky",
+            "kb": 78,
+            "t": "Image",
+            "m": "image/avif"
+          },
+          {
             "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
             "c": "obrázky",
             "kb": 195,
@@ -854,13 +861,6 @@
             "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
             "c": "obrázky",
             "kb": 90,
-            "t": "Image",
-            "m": "image/avif"
-          },
-          {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
-            "c": "obrázky",
-            "kb": 78,
             "t": "Image",
             "m": "image/avif"
           }
@@ -968,7 +968,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0055,
+        "load": 0.0015,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -1075,9 +1075,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 628,
+      "loadMs": 643,
       "lcp": {
-        "ms": 3692,
+        "ms": 3696,
         "el": "P"
       },
       "consent": null,
@@ -1424,7 +1424,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 652,
+      "loadMs": 687,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -1883,7 +1883,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 637,
+      "loadMs": 642,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -2370,9 +2370,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1228,
+      "loadMs": 1339,
       "lcp": {
-        "ms": 660,
+        "ms": 756,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -2384,18 +2384,18 @@
         "afterScroll": 788,
         "requests": [
           {
-            "u": "http://localhost:4400/en/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
             "u": "http://localhost:4400/assets/site.Cll13vB3.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
           },
           {
             "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.D8UEDU93.js",
@@ -2469,8 +2469,8 @@
           }
         ],
         "byTypeKB": {
-          "Document": 9,
           "Stylesheet": 9,
+          "Document": 9,
           "Script": 71,
           "Font": 183,
           "Other": 0,
@@ -2556,18 +2556,18 @@
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/en/",
-            "c": "HTML",
-            "kb": 9,
-            "t": "Document",
-            "m": "text/html"
-          },
-          {
             "u": "http://localhost:4400/assets/site.Cll13vB3.css",
             "c": "CSS",
             "kb": 9,
             "t": "Stylesheet",
             "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4400/en/",
+            "c": "HTML",
+            "kb": 9,
+            "t": "Document",
+            "m": "text/html"
           }
         ]
       },
@@ -2579,7 +2579,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0.0015,
+        "load": 0,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -2752,7 +2752,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 775,
+      "loadMs": 751,
       "lcp": {
         "ms": 88,
         "el": "SPAN.ht ht-b"
@@ -2829,16 +2829,16 @@
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
             "c": "obrázky",
-            "kb": 78,
+            "kb": 195,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "u": "http://localhost:4400/assets/sladovna.CGeneeCr_1RUWL4.avif",
             "c": "obrázky",
-            "kb": 195,
+            "kb": 78,
             "t": "Image",
             "m": "image/avif"
           },
@@ -3117,9 +3117,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 774,
+      "loadMs": 719,
       "lcp": {
-        "ms": 220,
+        "ms": 128,
         "el": "SPAN.ln"
       },
       "consent": null,
@@ -3152,18 +3152,18 @@
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
-            "c": "JS",
-            "kb": 47,
-            "t": "Script",
-            "m": "text/javascript"
-          },
-          {
             "u": "http://localhost:4400/assets/bricolage-grotesque-latin-wdth-normal.Dtb2a5nO.woff2",
             "c": "písma",
             "kb": 76,
             "t": "Font",
             "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/calm.DLTS53rl.js",
+            "c": "JS",
+            "kb": 47,
+            "t": "Script",
+            "m": "text/javascript"
           },
           {
             "u": "http://localhost:4400/assets/instrument-sans-latin-wdth-normal.BVScPF0l.woff2",
@@ -3194,16 +3194,16 @@
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
+            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
             "c": "obrázky",
-            "kb": 90,
+            "kb": 195,
             "t": "Image",
             "m": "image/avif"
           },
           {
-            "u": "http://localhost:4400/assets/pankravata.2gOvU7lV_qzSnK.avif",
+            "u": "http://localhost:4400/assets/kellman.CkHlBQEO_Z2qqJCF.avif",
             "c": "obrázky",
-            "kb": 195,
+            "kb": 90,
             "t": "Image",
             "m": "image/avif"
           }
@@ -3311,7 +3311,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0,
+        "load": 0.0015,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -3418,9 +3418,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 786,
+      "loadMs": 805,
       "lcp": {
-        "ms": 219,
+        "ms": 223,
         "el": "H1.hero-title"
       },
       "consent": null,
@@ -3767,7 +3767,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 633,
+      "loadMs": 638,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4226,7 +4226,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 634,
+      "loadMs": 627,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -4719,36 +4719,36 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 753,
-        "tbtMs": 191,
+        "lcpMs": 755,
+        "tbtMs": 180,
         "cls": 0,
         "weightKB": 414
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 97,
+          "perf": 85,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 191,
+          "lcpMs": 755,
+          "tbtMs": 609,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T21:44:15.543Z",
+          "fetched": "2026-12-22T22:06:21.509Z",
           "version": "13.6.0"
         },
         {
           "gpu": true,
-          "perf": 93,
+          "perf": 97,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 753,
-          "tbtMs": 321,
+          "lcpMs": 1424,
+          "tbtMs": 180,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T21:44:30.871Z",
+          "fetched": "2026-12-22T22:06:39.489Z",
           "version": "13.6.0"
         },
         {
@@ -4758,10 +4758,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 128,
+          "tbtMs": 133,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T21:44:46.074Z",
+          "fetched": "2026-12-22T22:06:55.773Z",
           "version": "13.6.0"
         }
       ]
@@ -4775,7 +4775,7 @@
         "bp": 100,
         "seo": 100,
         "lcpMs": 753,
-        "tbtMs": 24,
+        "tbtMs": 13,
         "cls": 0,
         "weightKB": 272
       },
@@ -4787,10 +4787,10 @@
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 24,
+          "tbtMs": 13,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-22T21:45:01.465Z",
+          "fetched": "2026-12-22T22:07:11.921Z",
           "version": "13.6.0"
         }
       ],
@@ -4802,58 +4802,58 @@
     "form": "mobile",
     "url": "http://localhost:4400/",
     "seoInGate": true,
-    "gate": "nesplněno",
+    "gate": "splněno",
     "gpu": {
       "flags": "--headless=new --enable-gpu --use-angle=d3d11",
       "median": {
         "runs": 3,
-        "perf": 81,
+        "perf": 91,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
         "lcpMs": 754,
-        "tbtMs": 764,
+        "tbtMs": 389,
         "cls": 0,
         "weightKB": 414
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 81,
+          "perf": 94,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
           "lcpMs": 753,
-          "tbtMs": 764,
+          "tbtMs": 296,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T21:41:20.286Z",
+          "fetched": "2026-12-22T22:03:26.123Z",
           "version": "13.6.0"
         },
         {
           "gpu": true,
-          "perf": 80,
+          "perf": 91,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 755,
+          "tbtMs": 389,
+          "cls": 0,
+          "weightKB": 414,
+          "fetched": "2026-12-22T22:03:41.560Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 84,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
           "lcpMs": 754,
-          "tbtMs": 843,
+          "tbtMs": 646,
           "cls": 0,
           "weightKB": 414,
-          "fetched": "2026-12-22T21:41:35.817Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 100,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 756,
-          "tbtMs": 74,
-          "cls": 0,
-          "weightKB": 414,
-          "fetched": "2026-12-22T21:41:51.673Z",
+          "fetched": "2026-12-22T22:03:57.094Z",
           "version": "13.6.0"
         }
       ]
@@ -4866,8 +4866,8 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 754,
-        "tbtMs": 114,
+        "lcpMs": 753,
+        "tbtMs": 113,
         "cls": 0,
         "weightKB": 272
       },
@@ -4878,11 +4878,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 754,
-          "tbtMs": 114,
+          "lcpMs": 753,
+          "tbtMs": 113,
           "cls": 0,
           "weightKB": 272,
-          "fetched": "2026-12-22T21:42:06.952Z",
+          "fetched": "2026-12-22T22:04:12.526Z",
           "version": "13.6.0"
         }
       ],
@@ -4891,7 +4891,7 @@
   },
   "history": [
     {
-      "date": "2026-12-22T21:39:22.287Z",
+      "date": "2026-12-22T22:01:30.053Z",
       "modes": [
         "desktop",
         "mobile",
@@ -4902,7 +4902,7 @@
       ]
     },
     {
-      "date": "2026-12-22T21:39:22.287Z",
+      "date": "2026-12-22T22:01:30.053Z",
       "modes": [
         "desktop",
         "mobile",

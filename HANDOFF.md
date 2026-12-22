@@ -19,7 +19,8 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
 | 10.1 logo v2 (patch od Tonyho): noha kopíruje bříško P, díra v P se stěnami, matná kapka, tmavší boky P, „ROMP Solutions“ v hlavičce | 79085eb | 17:05 | 18:18 | ~1 h 15 min (agent; 3× plná brána – 1. a 2. NEPROŠLA na TBT = výkyv stroje, viz Měření; A/B před / po patchem) | Tonyho čas: __ h |
 | 10.2 značka v mobilní hlavičce: logo + „ROMP“ vlevo, vypínač animací bez viditelného textu | 64e6a35 | 18:18 | 18:36 | ~20 min (agent; 1× plná brána) | Tonyho čas: __ h |
 | 10.3 úklid: BRIEF (10. kolo), HANDOFF (hashe, popis hlavičky a nohy, nález pro starter, Zbývá) | cc86bd7 | 18:36 | 18:52 | ~15 min (agent; 1× plná brána) | Tonyho čas: __ h |
-| 11.1 logo 3D: mezera pod bříškem (`BEVEL.s` 0,022 → 0,008) a matné boky nohy (`RED.side`) – **commit s výjimkou bez prošlé brány (Tony)** | (tento) | 21:42 | 23:00 | ~1 h 20 min (agent; 2× plná brána NEPROŠLA na TBT = stroj, A/B 5× před / po) | Tonyho čas: __ h |
+| 11.1 logo 3D: mezera pod bříškem (`BEVEL.s` 0,022 → 0,008) a matné boky nohy (`RED.side`) – **commit s výjimkou bez prošlé brány (Tony)** | 7f3570b | 21:42 | 23:00 | ~1 h 20 min (agent; 2× plná brána NEPROŠLA na TBT = stroj, A/B 5× před / po) | Tonyho čas: __ h |
+| 11.2 čísla v Ukázce: beze změny (99, Tony – brány zkreslené), HANDOFF – **commit s výjimkou bez prošlé brány (Tony)** | (tento) | 23:00 | 23:25 | ~25 min (agent; 1× plná brána) | Tonyho čas: __ h |
 
 ## Hotovo
 ### 11. kolo: rozhodnutí k nálezům loga 3D (2026-12-22, Tony)
@@ -36,7 +37,12 @@ Web vznikl ze starteru (`.starter-version`). Časy úkolů jsou z commitů; **To
   #C63549 (0,151, zřetelně tmavší). Čelo nohy ve všech polohách přesně #FF3355; 0 chyb konzole.
 - Snímky a čísla `screens/logo-11/` (`3d-p1-ukazatel-stred / vlevo / vpravo`, `3d-p086` / `3d-p087` přechod, `zoom-*`
   = výřez nohy 3×; `pred-zoom-*` = staré `RED.side`, `pred-bevel-*` = staré zkosení; `report*.json`).
-- **Brána NEPROŠLA 2× na TBT** (viz Měření), commit s výjimkou na pokyn Tonyho.
+- **Brána NEPROŠLA 2× na TBT** (viz Měření), commit s výjimkou na pokyn Tonyho (7f3570b).
+- **3. Čísla v Ukázce: beze změny (Tony).** Z brány po úkolech 1–2 (2026-12-22 22:53) by vyšlo 81/100 (horší z mediánů:
+  `/` 81, `/en/` 97), 0,8 MB, posun 0, přístupnost a SEO 100 – změřeno na stroji s hrou a aplikacemi na GPU (brána
+  NEPROŠLA). Tony: nechat 99 / 0,8 MB / 0 s datem a zdrojem z brány 2026-12-09, převzít čísla až z čisté brány.
+  V `src/data/site.ts` jen komentář u zdroje (proč neaktualizováno).
+- **4. HANDOFF:** nálezy loga přesunuté ze Zbývá sem (body 1 a 2), mezera před / po a čísla bran v Měření.
 
 ### 10. kolo: logo v2 podle feedbacku zvenku (2026-12-22, Tony)
 Feedback: logo se čte jako „Pomp“, díra v P vypadá namalovaná, kapka je moc lesklá.
@@ -277,6 +283,8 @@ chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, rozpočet s
 | 10.3 `/en/` | 100 · 100 · 100 · 100 | 53 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | PROŠLO |
 | 11.1 `/` | 81 · 100 · 100 · 100 | 764 / 150 ms | 754 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | NEPROŠLO (výjimka Tony) |
 | 11.1 `/en/` | 97 · 100 · 100 · 100 | 191 / 150 ms | 753 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | NEPROŠLO (výjimka Tony) |
+| 11.2 `/` | 91 · 100 · 100 · 100 | 389 / 150 ms | 754 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,1/10 obr., délka 14,33 obr. | NEPROŠLO |
+| 11.2 `/en/` | 97 · 100 · 100 · 100 | 180 / 150 ms | 755 ms `h1 span.ht` | 798 KB / 6 MB | piny 0/2, řízený 3,2/10 obr., délka 14,54 obr. | NEPROŠLO |
 
 Úkol 11.1: tabulka = 2. brána (2026-12-22 22:53, 14 min 18 s). 1. brána (22:02, 14 min 10 s): `/` 88 · 100 · 100 · 100,
 TBT 465 ms; `/en/` 99 · 100 · 100 · 100, TBT 117 ms. Obě: CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK,
@@ -286,6 +294,11 @@ Na stroji běžela hra (FishaoGame), WebView `sidekick.exe` (15 % GPU), Wallpape
 nezavřel. **A/B Lighthouse 5× na stránku, střídavě:** A = `cc86bd7` (před) `/` medián 274 ms (47–555), `/en/` 133 ms
 (31–189); B = se změnou `/` 353 ms (89–604), `/en/` 155 ms (115–461) → rozsahy se překrývají, rozpočet nesplní ani A,
 který v 10.3 prošel s 63 ms. **Commit s výjimkou (Tony 2026-12-22): bránu zopakovat na stroji bez aplikací na GPU.**
+
+Úkol 11.2 (brána 2026-12-22 23:15, 14 min 16 s, s Ukázkou 81/100 – pak na pokyn Tonyho vráceno na 99, zbyl jen
+komentář; commit s výjimkou): CLS 0, 0 chyb, bez JS
+0 skrytých, všechny probe OK, invariants 19 varování pokrytí, GPU ano. TBT běhů s GPU `/` 296 / 389 / 646 ms,
+`/en/` 609 / 180 / 133 ms; bez GPU 113 / 13 ms. Stejná příčina jako 11.1 (aplikace na GPU běžely dál).
 
 Úkol 10.3 (jen dokumentace): CLS 0, 0 chyb, bez JS 0 skrytých, všechny probe OK, invariants 18 varování pokrytí (min
 / a /en/ desktop 38,3 %, mobil 59,5 / 65,1 %), brána 13 min 46 s (2026-12-22 18:50), GPU ano.
@@ -342,8 +355,9 @@ prvního vykreslení). Před nasazením změřit znovu, u nových sekcí hlídat
   Projektová stránka → web na `https://romp-solutions.github.io/romp-solutions-web/`. Nastavit v repu (Tony):
   Pages → Source: GitHub Actions; proměnné `SITE_URL=https://romp-solutions.github.io`, `BASE_PATH=/romp-solutions-web/`;
   pak Actions → Run workflow. S vlastní doménou později `SITE_URL=https://domena.cz`, `BASE_PATH=/`.
-- **Brána bez výjimky:** commit 11.1 prošel bez PROŠLO (TBT = stroj s hrou a aplikacemi na GPU). Před nasazením
-  `npm run gate` znovu na stroji bez aplikací na GPU (nebo na jiném stroji).
+- **Brána bez výjimky:** commity 11.1 a 11.2 bez PROŠLO (TBT = stroj s hrou a aplikacemi na GPU). Před nasazením
+  `npm run gate` znovu na stroji bez aplikací na GPU (nebo na jiném stroji) a z ní čísla v Ukázce (teď 99 z brány
+  2026-12-09; brány 11. kola zkreslené, Tony: nepřebírat).
 - Čísla v Ukázce aktualizovat po každém měření (ručně z brány, horší z obou stránek; zvážit generování z `gate.json`).
 - Zástupné výšky `.cv` sekcí v `site.css` přeměřit při velké změně obsahu.
 - 3D logo na skutečném iPhonu / Safari neověřené (Playwright WebKit nemá OffscreenCanvas → 2D skládání).
